@@ -12,7 +12,7 @@
 
 ## 文件
 
-- `static/banking.css`：当前实际加载的全局主题，取代原 `overview.css` 的页面引用。
+- `static/banking.css`：当前实际加载的全局主题。
 - `templates/index.html`：页头、导航及全局结构。
 - `templates/overview.html`：统计及业务入口布局。
 - `static/overview.js`：图表颜色与当前主题统一，交互及数据口径保留。

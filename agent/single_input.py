@@ -1,6 +1,6 @@
 """单笔输入契约：校验数据，不修改规则阈值、评分权重或风险分层。
 
-依赖取自 features.py、scoring.py 和 rules.py 的实际读取路径。
+依赖取自 features.py、known_samples.py 和 rules.py 的实际读取路径。
 历史信息不足允许完成数据质量判断，但不得把未知历史当成零风险。
 """
 from __future__ import annotations
