@@ -1,0 +1,250 @@
+{
+  "meta": {
+    "rule_set_version": "1.6",
+    "description": "信用卡欺诈监测 Agent 业务规则配置（示例阈值，来自《信用卡欺诈监测Agent业务规则逻辑》，投产前需业务/合规/模型团队联合校准）",
+    "updated_at": "2026-11-07",
+    "approver": "联调示例",
+    "last_self_adapt": "2026-11-07 21:17:50",
+    "adapt_seq": 8,
+    "param_changes": {
+      "P2_HIGH_RISK_MCC.high_risk_mcc_7d": {
+        "seq": 1,
+        "at": "2026-10-19 20:51:53",
+        "from": 2.0,
+        "to": 3,
+        "direction": "放宽"
+      },
+      "P2_ONLINE_REGION.cross_region_30d": {
+        "seq": 4,
+        "at": "2026-10-19 21:32:33",
+        "from": 7.0,
+        "to": 8,
+        "direction": "放宽"
+      },
+      "P2_ONLINE_REGION.online_30d": {
+        "seq": 7,
+        "at": "2026-11-07 19:53:43",
+        "from": 17.0,
+        "to": 16,
+        "direction": "收紧"
+      },
+      "P2_NIGHT.night_30d": {
+        "seq": 5,
+        "at": "2026-11-01 15:49:13",
+        "from": 24.0,
+        "to": 25,
+        "direction": "放宽"
+      },
+      "P1_RISK_COMBO.night_30d": {
+        "seq": 5,
+        "at": "2026-11-01 15:49:13",
+        "from": 12.0,
+        "to": 13,
+        "direction": "放宽"
+      },
+      "P1_RISK_COMBO.cross_region_30d": {
+        "seq": 6,
+        "at": "2026-11-05 17:22:46",
+        "from": 6.0,
+        "to": 7,
+        "direction": "放宽"
+      },
+      "P1_FUND_FLOW.in_out_ratio_min": {
+        "seq": 8,
+        "at": "2026-11-07 21:17:50",
+        "from": 2.0,
+        "to": 1.8,
+        "direction": "收紧"
+      }
+    }
+  },
+  "rules": [
+    {
+      "rule_id": "P0_BLACKLIST",
+      "priority": "P0",
+      "name": "硬约束-黑名单或禁止交易主体",
+      "rule_type": "hard",
+      "enabled": true,
+      "params": {
+        "blacklist_fields": [
+          "客户ID",
+          "商户名称",
+          "手机号可用标识"
+        ],
+        "blacklist_hit_values": [
+          "黑名单"
+        ]
+      },
+      "description": "黑名单或明确禁止交易主体命中，命中即进入人工审核/维持管控，不以低模型分覆盖。生产名单与匹配规则未在报告中披露，此处为可配置占位。"
+    },
+    {
+      "rule_id": "P0_DATA_QUALITY",
+      "priority": "P0",
+      "name": "硬约束-数据质量保护",
+      "rule_type": "hard",
+      "enabled": true,
+      "params": {
+        "required_fields": [
+          "交易ID",
+          "客户ID",
+          "交易金额",
+          "交易时间"
+        ],
+        "time_window_check": true
+      },
+      "description": "关键字段缺失、时间窗口异常或模型分不可用时不得自动放行，进入数据补全或人工核验流程。"
+    },
+    {
+      "rule_id": "P1_FUND_FLOW",
+      "priority": "P1",
+      "name": "高风险资金流-入出账比显著升高",
+      "rule_type": "strengthen",
+      "enabled": true,
+      "params": {
+        "in_out_ratio_min": 1.8,
+        "require_high_risk_mcc_or_cross_region": true
+      },
+      "description": "入出账比显著升高（示例阈值 >= 2.0），且伴随高风险MCC或跨区域交易，标记高风险，核验资金来源和用途。"
+    },
+    {
+      "rule_id": "P1_RISK_COMBO",
+      "priority": "P1",
+      "name": "高风险组合-新开卡/休眠激活+异常行为",
+      "rule_type": "strengthen",
+      "enabled": true,
+      "params": {
+        "new_card_days": 90,
+        "sleep_reactivate_status": "休眠后激活",
+        "abnormal_types": [
+          "night_high",
+          "cross_region",
+          "online_cardless"
+        ],
+        "min_abnormal_count": 2,
+        "night_7d": 5,
+        "night_30d": 13,
+        "cross_region_30d": 7
+      },
+      "description": "新开卡或休眠后激活，且夜间高频、跨区域、线上无卡中任意两项异常，标记高风险，建议即时止付或维持管控，并转人工复核。其中跨区域异常与P2线上和地域异常口径一致（近30日跨区域笔数 >= 6）。"
+    },
+    {
+      "rule_id": "P2_CROSS_REGION",
+      "priority": "P2",
+      "name": "跨区域交易关注-当前交易跨区域",
+      "rule_type": "enhance",
+      "enabled": true,
+      "params": {
+        "cross_region_values": [
+          "是"
+        ]
+      },
+      "description": "当前交易标记为跨区域交易（交易城市与常驻城市不同），作为中风险跨区域关注信号。"
+    },
+    {
+      "rule_id": "P2_FUND_RATIO",
+      "priority": "P2",
+      "name": "资金流关注-入出账比温和上升",
+      "rule_type": "enhance",
+      "enabled": true,
+      "params": {
+        "in_out_ratio_min": 1.0,
+        "in_out_ratio_max": 2.0
+      },
+      "description": "近7日入出账比处于 1.0-2.0 区间（资金流入出账比温和上升，区别于>=2.0的显著异常），作为中风险资金流关注信号。"
+    },
+    {
+      "rule_id": "P2_HIGH_RISK_MCC",
+      "priority": "P2",
+      "name": "高风险商户-高风险MCC交易关注",
+      "rule_type": "enhance",
+      "enabled": true,
+      "params": {
+        "high_risk_mcc_7d": 3
+      },
+      "description": "近7日高风险MCC交易 >= 2，作为增强信号，与模型分及其他规则合并判断。"
+    },
+    {
+      "rule_id": "P2_NIGHT",
+      "priority": "P2",
+      "name": "夜间异常-极端夜间高频交易",
+      "rule_type": "enhance",
+      "enabled": true,
+      "params": {
+        "night_7d": 8,
+        "night_30d": 25
+      },
+      "description": "近7日夜间交易次数 >= 8 或近30日夜间交易次数 >= 24（极端夜间高频），提升风险等级并补充夜间异常原因。普通夜间高频由中风险轨道P2资金流/跨区域等组合规则体现。"
+    },
+    {
+      "rule_id": "P2_ONLINE_REGION",
+      "priority": "P2",
+      "name": "线上和地域异常-线上/跨区域显著增加",
+      "rule_type": "enhance",
+      "enabled": true,
+      "params": {
+        "online_30d": 16,
+        "cross_region_30d": 8
+      },
+      "description": "近30日线上交易 >= 15 或近30日跨区域交易 >= 6，进入加强认证或人工复核队列。"
+    },
+    {
+      "rule_id": "P3_LOW_RECOVERY",
+      "priority": "P3",
+      "name": "低风险恢复-低分且行为稳定",
+      "rule_type": "review",
+      "enabled": true,
+      "params": {
+        "score_max": 0.4,
+        "remote_control_field": "e支付开通标识",
+        "remote_control_normal_values": [
+          "是"
+        ],
+        "amount_stable": true,
+        "stable_cross_region_7d": 3
+      },
+      "description": "模型低分（< 0.40）、交易金额及频率稳定，且远程操控风险低，建议恢复正常业务权限，最终由后台授权操作。"
+    },
+    {
+      "rule_id": "P3_MID_REVIEW",
+      "priority": "P3",
+      "name": "中风险复核-中间区间+增强规则",
+      "rule_type": "review",
+      "enabled": true,
+      "params": {
+        "score_low": 0.4,
+        "score_high": 0.8,
+        "require_enhance_rule": true
+      },
+      "description": "模型风险分处于 0.40-0.80 中间区间，且命中至少一项增强规则（P1/P2），建议加强认证、补充核验或人工复核。"
+    }
+  ],
+  "risk_level_config": {
+    "high": {
+      "score_threshold": 0.8,
+      "logic": "P0命中；或模型分 >= 0.80 且命中强化规则；或高风险组合规则命中。"
+    },
+    "mid": {
+      "score_low": 0.4,
+      "score_high": 0.8,
+      "logic": "模型分在0.40至0.80之间且至少命中一项增强规则，或规则风险与模型结论不一致。"
+    },
+    "low": {
+      "score_max": 0.4,
+      "logic": "模型分 < 0.40，未命中硬规则，且行为稳定、远程操控风险低。"
+    }
+  },
+  "output_mapping": {
+    "disposal_suggestion": {
+      "高": "人工复核并维持管控",
+      "中": "加强认证并复核",
+      "低": "正常放行",
+      "数据不完整": "补齐数据或转人工核验"
+    },
+    "simulated_label": {
+      "高": "疑似欺诈",
+      "中": "待复核",
+      "低": "正常",
+      "数据不完整": "数据不完整"
+    }
+  }
+}

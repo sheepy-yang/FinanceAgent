@@ -1,0 +1,31 @@
+<div class="ov-page-head">
+  <div><h1>风险总览</h1><p>交易风险统计、规则命中及处置建议查询</p></div>
+  <div class="ov-head-actions"><span class="ov-snapshot" id="ov-snapshot"><span data-ov-icon="calendar"></span>数据快照 —</span><button class="ov-btn" id="ov-refresh"><span data-ov-icon="refresh"></span>刷新数据</button><button class="ov-btn ov-primary" id="ov-export" disabled><span data-ov-icon="download"></span>导出分析</button></div>
+</div>
+<div id="ov-status" class="ov-notice" role="status">正在读取样本并按当前规则计算风险…</div>
+<section class="ov-stats" aria-label="风险统计" id="ov-stats" aria-busy="true">
+  <button class="ov-stat" data-ov-filter="all"><span class="ov-stat-top">监测交易总数<span class="ov-stat-icon"><span data-ov-icon="transactions"></span></span></span><span class="ov-stat-value" id="ov-total">—</span><span class="ov-stat-bottom" id="ov-total-note">内置样本与上传交易 · 按交易 ID 去重</span><span class="ov-stat-decoration" aria-hidden="true"></span></button>
+  <button class="ov-stat ov-tone-red" data-ov-filter="高"><span class="ov-stat-top">高风险交易<span class="ov-stat-icon"><span data-ov-icon="shield"></span></span></span><span class="ov-stat-value" id="ov-high">—</span><span class="ov-stat-bottom" id="ov-high-note">按当前规则判定</span><span class="ov-stat-decoration" aria-hidden="true"></span></button>
+  <button class="ov-stat ov-tone-amber" data-ov-filter="attention"><span class="ov-stat-top">需关注交易<span class="ov-stat-icon"><span data-ov-icon="alert"></span></span></span><span class="ov-stat-value" id="ov-attention">—</span><span class="ov-stat-bottom" id="ov-attention-note">中风险与数据不完整</span><span class="ov-stat-decoration" aria-hidden="true"></span></button>
+  <button class="ov-stat ov-tone-green" data-ov-tab="rules"><span class="ov-stat-top">生效规则<span class="ov-stat-icon"><span data-ov-icon="checkCircle"></span></span></span><span class="ov-stat-value" id="ov-enabled">—</span><span class="ov-stat-bottom" id="ov-rule-note">P0–P3 分级业务规则</span><span class="ov-stat-decoration" aria-hidden="true"></span></button>
+</section>
+<section class="ov-main-grid">
+  <article class="ov-card"><div class="ov-card-head"><div><h2>风险等级分布</h2><p>根据当前本地规则与样本参考评分计算</p></div><span class="ov-label">全部交易</span></div><div class="ov-chart-layout"><div id="ov-bars" class="ov-bars"><div class="ov-placeholder">正在生成风险分布…</div></div><div class="ov-donut" id="ov-donut" role="img" aria-label="风险分布加载中"><div><strong id="ov-donut-total">—</strong><span>监测交易 / 笔</span></div></div></div><div class="ov-chart-foot"><span data-ov-icon="info"></span>高风险表示需要关注与核验，风险等级不等同于人工确认欺诈。</div></article>
+  <article class="ov-card bank-operations">
+    <div class="ov-card-head"><h2>业务办理</h2><span class="ov-label">常用操作</span></div>
+    <ul class="bank-action-list">
+      <li><button data-ov-tab="assess"><strong>单笔交易判定</strong><span>录入或载入交易，查询风险结果</span><i>进入 ›</i></button></li>
+      <li><button data-ov-tab="batch"><strong>批量交易导入</strong><span>上传交易文件，执行批量判定</span><i>进入 ›</i></button></li>
+      <li><button data-ov-tab="rules"><strong>规则维护</strong><span>查询规则参数、启停状态及变更</span><i>进入 ›</i></button></li>
+    </ul>
+    <div class="bank-operation-note">判定结果用于风险分析，请结合实际业务核验。</div>
+  </article>
+</section>
+<article class="ov-card ov-table-card" id="ov-transactions">
+  <div class="ov-card-head"><div><h2>交易监测明细<span class="ov-count-badge" id="ov-high-badge">— 笔高风险</span></h2><p>按风险等级、模型风险分排序，点击查看命中规则与交易证据</p></div><button class="ov-text-btn" id="ov-show-all">查看全部<span data-ov-icon="arrow"></span></button></div>
+  <div class="ov-table-tools"><label class="ov-search"><span data-ov-icon="search"></span><input type="search" id="ov-search" placeholder="搜索客户、交易编号或地区" aria-label="搜索总览交易"></label><select id="ov-level-filter" aria-label="筛选风险等级"><option value="all">全部风险等级</option><option value="高">高风险</option><option value="中">中风险</option><option value="低">低风险</option><option value="数据不完整">数据不完整</option><option value="attention">需关注（中风险 / 数据不完整）</option></select><span class="ov-filter-count" id="ov-filter-count"></span></div>
+  <div class="ov-table-scroll"><table class="ov-table"><thead><tr><th>客户 / 交易编号</th><th>交易金额</th><th>交易地区</th><th>风险等级</th><th>模型风险分</th><th>命中规则</th><th>操作</th></tr></thead><tbody id="ov-table-body"><tr><td colspan="7" class="ov-empty">正在读取交易…</td></tr></tbody></table></div>
+  <div class="ov-table-footer"><span id="ov-table-note">数据来源：内置样本与批量上传交易</span><div class="ov-pagination" id="ov-pagination"></div></div>
+</article>
+
+<div class="ov-source-note"><span>统计范围：内置样本与批量上传交易 · 按交易 ID 去重 · 本地规则计算</span><span id="ov-computed-at">—</span></div>

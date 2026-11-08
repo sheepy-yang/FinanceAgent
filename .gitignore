@@ -1,0 +1,14 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.runtime-tmp/
+config/.history/
+.env
+.env.*
+!.env.example
+output/
+outputs/
+*.pt
+*.pth

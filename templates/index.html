@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>信用卡风险监测系统</title>
+<link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+<style>
+  :root {
+    --navy: #1f4e78;
+    --navy-dark: #173a5b;
+    --navy-light: #2e6da4;
+    --bg: #f2f5f9;
+    --card: #ffffff;
+    --text: #2c3e50;
+    --muted: #6b7b8d;
+    --border: #dbe3ec;
+    --red: #c00000;
+    --orange: #9c6500;
+    --green: #1e7e34;
+    --gray: #6c757d;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+  }
+  .topbar {
+    background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+    color: #fff;
+    padding: 16px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(0,0,0,.15);
+  }
+  .topbar h1 { font-size: 20px; font-weight: 600; }
+  .topbar .sub { font-size: 12px; opacity: .85; margin-top: 4px; }
+  .topbar .badge { background: rgba(255,255,255,.18); padding: 4px 12px; border-radius: 12px; font-size: 12px; }
+  .tabs {
+    display: flex;
+    gap: 4px;
+    padding: 0 28px;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 4px rgba(0,0,0,.05);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    padding: 14px 20px;
+    font-size: 14px;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all .15s;
+  }
+  .tab-btn:hover { color: var(--navy); }
+  .tab-btn.active { color: var(--navy); border-bottom-color: var(--navy); font-weight: 600; }
+  .main { padding: 20px 28px 40px; max-width: 1400px; margin: 0 auto; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.04);
+  }
+  .card h3 { font-size: 15px; color: var(--navy-dark); margin-bottom: 12px; }
+  .stat-row { display: flex; gap: 16px; flex-wrap: wrap; }
+  .stat {
+    flex: 1;
+    min-width: 150px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    text-align: center;
+  }
+  .stat .num { font-size: 26px; font-weight: 700; color: var(--navy); }
+  .stat .lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .stat .num.red { color: var(--red); }
+  .stat .num.orange { color: var(--orange); }
+  .stat .num.green { color: var(--green); }
+  .form-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 12px; }
+  .form-row .fld { display: flex; flex-direction: column; gap: 4px; }
+  .form-row label { font-size: 12px; color: var(--muted); }
+  .required-star { color:#c62828; margin-left:3px; }
+  #panel-assess .field-invalid { border:2px solid #c62828; background:#fff5f5; }
+  .field-error { color:#c62828; font-size:12px; margin-top:3px; }
+  #assess-validation { color:#c62828; margin:10px 0; }
+  #assess-validation:empty { display:none; }
+  input, select, textarea {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 13px;
+    font-family: inherit;
+    color: var(--text);
+    background: #fff;
+    outline: none;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--navy-light); }
+  input[type=number] { width: 90px; }
+  input[type=text] { width: 220px; }
+  select { min-width: 180px; }
+  textarea { width: 100%; resize: vertical; min-height: 60px; }
+  .btn {
+    border: none;
+    border-radius: 6px;
+    padding: 8px 18px;
+    font-size: 13px;
+    cursor: pointer;
+    background: var(--navy);
+    color: #fff;
+    transition: opacity .15s;
+  }
+  .btn:hover { opacity: .9; }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .btn.secondary { background: #eef2f7; color: var(--navy-dark); border: 1px solid var(--border); }
+  .btn.danger { background: var(--red); }
+  .btn.green { background: var(--green); }
+  .tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .tag.high { background: #fdecea; color: var(--red); }
+  .tag.mid { background: #fff3e0; color: var(--orange); }
+  .tag.low { background: #e8f5e9; color: var(--green); }
+  .tag.unknown { background: #eef0f3; color: var(--gray); }
+  .tag.red-src { background: #fdecea; color: var(--red); border: 1px solid #f5b5b0; }
+  .tag.manual { background: #e3f2fd; color: var(--navy); border: 1px solid #b3d4f2; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { background: var(--navy); color: #fff; font-weight: 600; white-space: nowrap; }
+  tr:hover td { background: #f8fafc; }
+  .table-wrap { overflow: auto; max-height: 560px; }
+  .hit-list { margin: 8px 0 0 0; padding-left: 18px; }
+  .hit-list li { margin-bottom: 6px; font-size: 13px; }
+  .hit-list .reason { color: var(--muted); font-size: 12px; }
+  .rule-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 14px;
+    background: #fbfcfe;
+    overflow: hidden;
+  }
+  .rule-card.rule-off { background: #f7f8fa; opacity: .78; }
+  .rule-state { font-size: 11px; border-radius: 10px; padding: 2px 8px; white-space: nowrap; }
+  .rule-state.on { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+  .rule-state.off { background: #eceff1; color: #607d8b; border: 1px solid #cfd8dc; }
+  .rule-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    background: #f2f6fb;
+    border-bottom: 1px solid var(--border);
+  }
+  .rule-head .prio {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .rule-head .rname { font-weight: 600; flex: 1; }
+  .rule-body { padding: 12px 16px; }
+  .param-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px 18px; margin: 8px 0; }
+  .param-item { display: flex; flex-direction: column; gap: 3px; }
+  .param-item label { font-size: 11px; color: var(--muted); word-break: break-all; }
+  .param-item input, .param-item select { font-size: 12px; }
+  .desc { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+  .switch { position: relative; width: 40px; height: 20px; display: inline-block; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background: #cbd5e0;
+    border-radius: 20px;
+    transition: .2s;
+  }
+  .slider:before {
+    content: "";
+    position: absolute;
+    height: 14px;
+    width: 14px;
+    left: 3px;
+    bottom: 3px;
+    background: #fff;
+    border-radius: 50%;
+    transition: .2s;
+  }
+  .switch input:checked + .slider { background: var(--green); }
+  .switch input:checked + .slider:before { transform: translateX(20px); }
+  .result-box {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--navy);
+    border-radius: 6px;
+    padding: 14px 16px;
+    margin-top: 10px;
+    background: #fbfcfe;
+  }
+  .metric-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+  }
+  .metric-card .m-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 16px; margin-bottom: 8px; }
+  .metric-card .m-name { font-weight: 600; }
+  .metric-card .m-rate { font-size: 26px; font-weight: 700; }
+  .mrate-100 { color: var(--green); }
+  .mrate-other { color: var(--orange); }
+  .toast {
+    position: fixed;
+    top: 70px;
+    right: 24px;
+    background: var(--navy-dark);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-size: 13px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.25);
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: all .25s;
+    z-index: 99;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+  .muted { color: var(--muted); }
+  .mt10 { margin-top: 10px; }
+  .mt16 { margin-top: 16px; }
+  .custom-box {
+    border-top: 1px dashed var(--border);
+    padding-top: 12px;
+  }
+  .custom-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: 10px 18px;
+    margin-top: 10px;
+  }
+  .custom-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 10px;
+  }
+  .custom-row input.c-key { width: 42%; min-width: 80px; font-size: 12px; }
+  .custom-row input.c-val { flex: 1; min-width: 60px; font-size: 12px; }
+  .custom-row .c-del {
+    border: none;
+    background: transparent;
+    color: var(--red);
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    padding: 2px 4px;
+  }
+  .custom-row .c-del:hover { opacity: .7; }
+  .loading { color: var(--muted); font-size: 13px; padding: 12px 0; }
+</style>
+<link rel="stylesheet" href="{{ url_for('static', filename='banking.css') }}">
+</head>
+<body>
+
+<a class="ov-skip" href="#main-content">跳至主要内容</a>
+<header class="bank-masthead">
+  <div class="bank-masthead-inner">
+    <a class="bank-brand" href="#overview" data-ov-tab="overview"><span class="bank-emblem" aria-hidden="true">信</span><span><strong>信用卡风险监测系统</strong><small>风险管理工作台</small></span></a>
+    <div class="bank-head-meta"><strong>信用卡业务 · 风险监测</strong><br>交易分析 / 规则管理 / 评估验证</div>
+  </div>
+</header>
+<aside class="workspace-sidebar" aria-label="业务功能导航">
+  <nav class="tabs" aria-label="主要功能">
+    <button class="tab-btn active" data-tab="overview" aria-current="page"><span data-ov-icon="grid"></span>风险总览</button>
+    <button class="tab-btn" data-tab="assess"><span data-ov-icon="search"></span>单笔判定</button>
+    <button class="tab-btn" data-tab="batch"><span data-ov-icon="list"></span>批量判定<span class="workspace-count" id="ov-nav-count">—</span></button>
+    <button class="tab-btn" data-tab="llm"><span data-ov-icon="sparkles"></span>模型与记录<span class="workspace-dot"></span></button>
+    <button class="tab-btn" data-tab="rules"><span data-ov-icon="sliders"></span>规则管理</button>
+    <button class="tab-btn" data-tab="evaluate"><span data-ov-icon="chart"></span>模型评估</button>
+  </nav>
+</aside>
+
+<div class="topbar">
+  <div class="workspace-breadcrumb">
+    <span data-ov-icon="building"></span><span>业务工作台</span><span class="workspace-divider">/</span><strong id="workspace-title">风险总览</strong>
+  </div>
+  <div class="workspace-badges">
+    <div class="badge" id="rule-badge">规则集加载中…</div>
+    <button class="badge" id="model-badge" title="点击进入模型选择">模型：加载中…</button>
+  </div>
+</div>
+
+<main class="main" id="main-content" tabindex="-1">
+
+  <!-- 概览 -->
+  <div class="panel active" id="panel-overview">
+    {% include 'overview.html' %}
+  </div>
+
+  <!-- 单笔判定 -->
+  <div class="panel" id="panel-assess">
+    <div class="card">
+      <h3>单笔判定</h3>
+      <div class="form-row">
+        <div class="fld">
+          <label>从样本选择交易</label>
+          <select id="assess-select"><option value="">-- 选择样本交易 --</option></select>
+        </div>
+        <button class="btn secondary" id="btn-load-sample">载入字段到表单</button>
+        <button class="btn" id="btn-assess">判定</button>
+        <button class="btn secondary" id="btn-reset-form">清空表单</button>
+      </div>
+      <div class="muted" style="font-size:12px;margin-bottom:12px">可选择样本载入，也可不选样本，直接填写全新的客户和交易信息。红色 <span class="required-star">*</span> 表示当前场景必填；必填项随历史数据状态、发卡天数和生效规则更新。模型风险分由 Agent 生成，无需输入。载入样本会覆盖表单及自定义字段。</div>
+      <div class="muted" id="assess-model-hint" style="font-size:12px;margin-bottom:10px">当前使用的模型：加载中…</div>
+      <div class="form-row"><div class="fld">
+        <label for="history-status">历史数据状态<span class="required-star">*</span></label>
+        <select id="history-status" aria-required="true">
+          <option value="未提供历史数据">未提供历史数据</option>
+          <option value="已提供历史数据">已提供历史数据</option>
+          <option value="无历史记录">无历史记录</option>
+        </select>
+      </div></div>
+      <div id="history-hint" class="muted" style="font-size:12px;margin-bottom:10px"></div>
+      <div id="assess-validation" role="alert" aria-live="polite"></div>
+      <div id="assess-form" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px 18px"></div>
+
+      <div class="custom-box mt16">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <div>
+            <b>自定义字段</b>
+            <span class="muted" style="font-size:12px">可自行增加固定字段之外的信息（如 设备指纹、登录IP、收货城市、近24小时交易笔数 等），字段名自定义，将随交易信息一并提交给规则引擎与大模型判定</span>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn secondary" id="btn-add-custom">+ 添加字段</button>
+            <button class="btn secondary" id="btn-clear-custom">清空自定义</button>
+          </div>
+        </div>
+        <div id="custom-fields" class="custom-grid"></div>
+        <div class="muted" id="custom-empty" style="font-size:12px;margin-top:6px">尚未添加自定义字段</div>
+      </div>
+    </div>
+    <div id="assess-result"></div>
+  </div>
+
+  <!-- 批量判定 -->
+  <div class="panel" id="panel-batch">
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <h3 style="margin:0">内置样本测试（<span id="batch-sample-count">72</span>笔）</h3>
+        <button class="btn" id="btn-batch">开始样本测试</button>
+      </div>
+      <div class="muted mt10" style="font-size:12px">所选大模型参考72条已知样本库生成风险分，实际规则决定等级、命中数和处置建议；缓存按模型、样本库与规则版本隔离。默认规则引擎使用相似已知案例的加权参考分。点击行可展开命中规则。</div>
+      <div class="muted mt10" style="font-size:12px">用于重新判定项目内置样本，不包含后续上传的交易，也不会增加风险总览的监测交易总数。</div>
+      <div class="muted" id="batch-model-hint" style="font-size:12px">当前使用的模型：加载中…</div>
+    </div>
+    <div class="card">
+      <h3>上传交易并批量判定</h3>
+      <div class="form-row">
+        <div class="fld" style="flex:1;min-width:280px">
+          <label>选择数据文件（Excel .xlsx 或 CSV，表头需含交易ID等字段，选项字段取值须在枚举范围内）</label>
+          <input type="file" id="import-file" accept=".xlsx,.csv,.txt" style="width:100%">
+        </div>
+        <button class="btn green" id="btn-import">上传并批量判定</button>
+      </div>
+      <div class="muted" style="font-size:12px">按表头导入交易输入字段；预设分数和标签仅作对照，不参与新交易预测。大模型参考已知样本评分，规则引擎决定最终结果；大模型不可用时使用相似已知样本参考分。</div>
+      <div class="muted mt10" style="font-size:12px">导入成功的交易将保存至风险总览：新交易 ID 增加总数，相同 ID 更新原记录，同一文件中重复 ID 以最后一行为准。刷新页面或重启服务后保留。</div>
+      <div id="import-status"></div>
+    </div>
+    <div id="batch-status"></div>
+    <div class="card table-wrap" id="batch-table-wrap" style="display:none">
+      <table>
+        <thead>
+          <tr>
+            <th>交易ID</th><th>来源</th><th>模型风险分</th><th>大模型参考等级</th><th>大模型参考结论</th>
+            <th>调整前规则等级</th><th>最终规则等级</th><th>规则命中数</th><th>处置建议</th><th>标签</th><th>最终结论</th><th>判定来源</th><th>规则明细</th>
+          </tr>
+        </thead>
+        <tbody id="batch-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 大模型判定 -->
+  <div class="panel" id="panel-llm">
+    <div class="card">
+      <h3>模型选择与配置</h3>
+      <div class="muted mt10" style="font-size:12px">
+        下拉选项来自工程配置文件 <code>config/llm_config.json</code> 的 <code>models</code>。
+        第一项 <b>「默认（原始规则引擎）」</b> 表示<b>不调用大模型</b>，按当前生效的本地规则判定；
+        其余选项为配置文件中已配置的模型，选中后点「保存配置」持久化（写入 <code>active_model</code>，重启后仍是它），
+        之后单笔判定 / 批量判定 / 导入判定都使用该模型。
+      </div>
+      <div class="form-row mt10">
+        <div class="fld" style="flex:1;min-width:360px">
+          <label>模型选择</label>
+          <select id="llm-model-select"></select>
+        </div>
+        <button class="btn" id="btn-llm-save-model" style="align-self:flex-end">保存配置</button>
+        <button class="btn secondary" id="btn-llm-refresh-config" style="align-self:flex-end">刷新模型列表</button>
+      </div>
+      <div id="llm-config-status"></div>
+    </div>
+
+    <div class="card">
+      <h3>开始交易研判</h3>
+      <p class="muted">已保存的模型用于单笔判定和批量上传；判定后的规则自适配记录在下方查看。</p>
+      <div class="form-row mt10">
+        <button class="btn" data-ov-tab="assess">进入单笔判定</button>
+        <button class="btn secondary" data-ov-tab="batch">进入批量上传</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <h3 style="margin:0">规则自适配 · 白盒变更记录（rules.md）</h3>
+        <button class="btn secondary" id="btn-llm-refresh-log">刷新</button>
+      </div>
+      <div class="muted mt10" style="font-size:12px">72条已知样本提供评分参考和回归保护。本批新交易的大模型独立参考结论用于检验候选参数：固定模型分数重算规则，只有本批参考一致率提升、且原已知样本没有新增退步的调整才会保存。模型参考意见与最终规则判定分别展示；参考一致率不代表真实欺诈准确率。</div>
+      <div id="llm-adapt-records" class="mt10"></div>
+      <details class="mt10">
+        <summary style="cursor:pointer;font-size:13px;color:var(--navy)">查看 rules.md 全文（仅展示，实际文件在工程根目录）</summary>
+        <pre id="llm-rules-log" style="background:#f7f9fc;border:1px solid var(--border);border-radius:6px;padding:12px;font-size:12px;max-height:420px;overflow:auto;white-space:pre-wrap"></pre>
+      </details>
+    </div>
+  </div>
+
+  <!-- 规则管理 -->
+  <div class="panel" id="panel-rules">
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <h3 style="margin:0">规则管理（P0 / P1 / P2 / P3 · 当前生效规则）</h3>
+        <div style="display:flex;align-items:center;gap:14px">
+          <label class="muted" style="font-size:12px;display:flex;align-items:center;gap:6px;cursor:pointer">
+            <input type="checkbox" id="only-effective" style="width:auto"> 只看生效中的规则
+          </label>
+          <button class="btn" id="btn-save-rules">保存全部修改</button>
+        </div>
+      </div>
+      <div class="muted mt10" style="font-size:12px" id="rules-summary">规则集加载中…</div>
+      <div class="muted" style="font-size:12px">此处展示的是<b>引擎当前实际生效的规则</b>（阈值取自 <code>config/rules_config.json</code>，含自适配后的最新值）。修改阈值、启停规则或规则名称后点击「保存全部修改」，对后续判定立即生效。</div>
+    </div>
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <h3 style="margin:0">最近自适配 · 参数优化记录</h3>
+        <div style="display:flex;align-items:center;gap:10px">
+          <button class="btn secondary" id="btn-adapt-rerun">用已有反馈样本重新校准</button>
+          <button class="btn secondary" id="btn-refresh-adapt">刷新</button>
+        </div>
+      </div>
+      <div class="muted mt10" style="font-size:12px">
+        判定结束后，自适配引擎使用<b>本批新交易的大模型独立参考结论</b>检验参数，同时回归原72条已知标签；
+        本批改善且原样本不退步时才保存并写入 <code>rules.md</code>。旧反馈缺少独立参考结论时会跳过，需重新判定。
+        下表为最近的批次结果（与 <code>rules.md</code> 的「自适配批次记录」一致）。
+        若某次判定因为<b>全部命中缓存</b>没有触发自适配，可点「用已有反馈样本重新校准」，直接用反馈池里已判定的样本重新校准（<b>不调用大模型</b>、不额外消耗 token）。
+      </div>
+      <div id="adapt-log" class="mt10"></div>
+    </div>
+    <div id="rule-list"></div>
+  </div>
+
+  <!-- 模型评估 -->
+  <div class="panel" id="panel-evaluate">
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <h3 style="margin:0">规则与参考评分评估</h3>
+        <button class="btn" id="btn-evaluate">刷新评估</button>
+      </div>
+      <div class="muted mt10" style="font-size:12px">基准样本回测与上传交易参考评估分别展示。评估使用当前本地规则和相似样本参考评分，不调用所选大模型；一致率表示与参考值的吻合程度，不代表 DeepSeek 等大模型的实测准确率。</div>
+    </div>
+    <div id="evaluate-result"></div>
+  </div>
+
+</main>
+<footer class="workspace-footer"><span>信用卡风险监测系统 · 本地工作台</span><span id="app-version">版本 —</span></footer>
+<dialog class="ov-dialog" id="ov-dialog" aria-labelledby="ov-dialog-title"></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="{{ url_for('static', filename='single_form_validation.js') }}"></script>
+<script src="{{ url_for('static', filename='overview.js') }}"></script>
+<script>
+"use strict";
+
+const $ = (sel) => document.querySelector(sel);
+const LIMIT = 2000;
+let RULE_BASE = [];
+let RULE_META = null;
+
+function esc(v) {
+  if (v === null || v === undefined) return "";
+  return String(v).replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[c]);
+}
+
+function toast(msg, ms) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove("show"), ms || 2600);
+}
+
+function levelTag(level) {
+  const map = { "高": "high", "中": "mid", "低": "low" };
+  const cls = map[level] || "unknown";
+  return `<span class="tag ${cls}">${esc(level)}</span>`;
+}
+
+function srcTag(src) {
+  return src === "未选择类别(标红)"
+    ? `<span class="tag red-src">标红·未选择类别</span>`
+    : `<span class="tag manual">${esc(src)}</span>`;
+}
+
+/* ---------- fetch helpers ---------- */
+async function api(url, opts) {
+  const resp = await fetch(url, opts);
+  const data = await resp.json().catch(() => ({}));
+  if (!resp.ok) {
+    const error = new Error(data.error || `HTTP ${resp.status}`);
+    error.fieldErrors = data.field_errors || null;
+    throw error;
+  }
+  return data;
+}
+
+/* ---------- tabs ---------- */
+document.querySelectorAll(".tab-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+    btn.classList.add("active");
+    $("#panel-" + btn.dataset.tab).classList.add("active");
+    document.querySelectorAll(".tab-btn").forEach((b) => {
+      if (b === btn) b.setAttribute("aria-current", "page");
+      else b.removeAttribute("aria-current");
+    });
+    $("#workspace-title").textContent = btn.textContent.trim().replace(/\d+$/, "").trim();
+    if (btn.dataset.tab === "overview") loadSummary();
+    if (btn.dataset.tab === "evaluate") loadEvaluate();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  });
+});
+
+/* ---------- 概览 ---------- */
+async function loadSummary() {
+  return RiskOverview.load();
+}
+
+/* ---------- 单笔判定字段表单 ---------- */
+// 布尔字段下拉选择；其余分类提供样本候选，并允许输入新值。
+const OPTION_FIELDS = [
+  "职业", "婚姻状态", "教育程度", "卡片产品", "卡片状态",
+  "交易币种", "交易渠道", "交易类型",
+  "是否高风险MCC", "是否跨区域", "是否夜间交易",
+  "电话银行开通标识", "e支付开通标识", "ATM可用标识", "POS可用标识",
+];
+// 可输入字段：其余业务字段（文本/数字输入）
+const INPUT_FIELDS = [
+  ["交易ID", "text", "交易ID"], ["客户ID", "text", "客户ID"],
+  ["客户年龄", "number", "客户年龄"], ["客户分群", "text", "客户分群"],
+  ["发卡距今天数", "number", "发卡距今天数"],
+  ["信用额度", "number", "信用额度"], ["账户资产余额", "number", "账户资产余额"],
+  ["账户负债余额", "number", "账户负债余额"],
+  ["交易时间", "text", "交易时间"], ["交易金额", "number", "交易金额"],
+  ["商户名称", "text", "商户名称"], ["商户MCC", "text", "商户MCC"],
+  ["交易城市", "text", "交易城市"], ["常驻城市", "text", "常驻城市"],
+  ["近7日夜间交易笔数", "number", "近7日夜间笔数"], ["近30日夜间交易笔数", "number", "近30日夜间笔数"],
+  ["近7日线上交易笔数", "number", "近7日线上笔数"], ["近30日线上交易笔数", "number", "近30日线上笔数"],
+  ["近7日跨区域笔数", "number", "近7日跨区域笔数"], ["近30日跨区域笔数", "number", "近30日跨区域笔数"],
+  ["近7日高风险MCC笔数", "number", "近7日高风险MCC笔数"], ["近7日入出账比", "number", "近7日入出账比"],
+  ["手机号可用标识", "text", "手机号可用标识"],
+];
+
+let FIELD_OPTIONS = {};
+let SINGLE_SCHEMA = null;
+
+/* ---------- 自定义字段（固定字段之外的补充信息） ---------- */
+// 固定字段集合：样本载入时其余字段自动落到自定义字段区，避免信息丢失
+const KNOWN_FIELDS = new Set([
+  ...INPUT_FIELDS.map((f) => f[0]),
+  ...OPTION_FIELDS,
+  // 判定结果列不属于输入信息，载入样本时不作为自定义字段带出
+  "模型风险分", "规则命中数", "模拟风险等级", "模拟处置建议", "模拟标签",
+  "来源", "样本来源", "结论", "依据",
+  "历史数据状态",
+]);
+
+function refreshCustomEmpty() {
+  const rows = document.querySelectorAll("#custom-fields .custom-row").length;
+  $("#custom-empty").style.display = rows ? "none" : "block";
+}
+
+function addCustomRow(key, value) {
+  const box = $("#custom-fields");
+  const row = document.createElement("div");
+  row.className = "custom-row";
+
+  const k = document.createElement("input");
+  k.type = "text";
+  k.className = "c-key";
+  k.placeholder = "字段名，如 设备指纹";
+  k.value = key == null ? "" : String(key);
+
+  const v = document.createElement("input");
+  v.type = "text";
+  v.className = "c-val";
+  v.placeholder = "字段值";
+  v.value = value == null ? "" : String(value);
+
+  const del = document.createElement("button");
+  del.type = "button";
+  del.className = "c-del";
+  del.title = "删除该字段";
+  del.textContent = "×";
+  del.addEventListener("click", () => {
+    row.remove();
+    refreshCustomEmpty();
+    clearSingleErrors(); refreshSingleRequirements();
+  });
+
+  // 回车在最后一行时自动追加一行，便于连续录入
+  v.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      const rows = document.querySelectorAll("#custom-fields .custom-row");
+      if (rows[rows.length - 1] === row) addCustomRow("", "");
+      else row.nextElementSibling?.querySelector(".c-val")?.focus();
+    }
+  });
+
+  row.append(k, v, del);
+  box.appendChild(row);
+  refreshCustomEmpty();
+  return k;
+}
+
+function collectCustomFields() {
+  const out = {};
+  document.querySelectorAll("#custom-fields .custom-row").forEach((row) => {
+    const key = row.querySelector(".c-key").value.trim();
+    const raw = row.querySelector(".c-val").value.trim();
+    if (!key || raw === "") return;
+    // 纯数字值转数值，便于规则引擎按数值比较
+    out[key] = /^-?\d+(\.\d+)?$/.test(raw) ? Number(raw) : raw;
+  });
+  return out;
+}
+
+function clearCustomRows() {
+  $("#custom-fields").innerHTML = "";
+  refreshCustomEmpty();
+}
+
+$("#btn-add-custom").addEventListener("click", () => {
+  const k = addCustomRow("", "");
+  k.focus();
+});
+
+$("#btn-clear-custom").addEventListener("click", () => {
+  clearCustomRows();
+  clearSingleErrors(); refreshSingleRequirements();
+  toast("已清空自定义字段");
+});
+
+async function loadFieldOptions() {
+  try {
+    const d = await api("/api/field_options");
+    FIELD_OPTIONS = d.options || {};
+    SINGLE_SCHEMA = d.single_schema;
+    return !!SINGLE_SCHEMA;
+  } catch (e) {
+    toast("加载选项字段失败：" + e.message);
+    return false;
+  }
+}
+
+function buildForm() {
+  const box = $("#assess-form");
+  box.innerHTML = "";
+
+  // 可输入字段（文本/数字）
+  for (const [key, type, label] of INPUT_FIELDS) {
+    const wrap = document.createElement("div");
+    wrap.className = "param-item";
+    const lab = document.createElement("label");
+    lab.textContent = label;
+    lab.dataset.label = label;
+    wrap.appendChild(lab);
+    if (type === "number") {
+      const inp = document.createElement("input");
+      inp.type = "number";
+      const spec = SINGLE_SCHEMA?.fields[key] || {};
+      inp.step = spec.type === "integer" ? "1" : "any";
+      if (spec.min !== undefined) inp.min = String(spec.min);
+      inp.dataset.field = key;
+      wrap.appendChild(inp);
+    } else {
+      const inp = document.createElement("input");
+      inp.type = "text";
+      inp.dataset.field = key;
+      if (key === "交易时间") inp.placeholder = "2026-11-05 14:30:00";
+      wrap.appendChild(inp);
+    }
+    box.appendChild(wrap);
+  }
+  // 布尔选项与可扩展的分类候选。
+  for (const key of OPTION_FIELDS) {
+    const wrap = document.createElement("div");
+    wrap.className = "param-item";
+    const lab = document.createElement("label");
+    lab.textContent = key;
+    lab.dataset.label = key;
+    wrap.appendChild(lab);
+    // 分类字段保留候选列表，同时支持样本枚举之外的新值。
+    const boolean = SINGLE_SCHEMA?.fields[key]?.type === "boolean";
+    const sel = document.createElement(boolean ? "select" : "input");
+    sel.dataset.field = key;
+    const opts = boolean ? ["是", "否"] : FIELD_OPTIONS[key] || [];
+    if (boolean) {
+      sel.innerHTML = `<option value="">-- 请选择 --</option>` +
+        opts.map((v) => `<option value="${esc(v)}">${esc(v)}</option>`).join("");
+    } else {
+      const list = document.createElement("datalist");
+      list.id = "assess-options-" + box.children.length;
+      list.innerHTML = opts.map((v) => `<option value="${esc(v)}"></option>`).join("");
+      sel.type = "text";
+      sel.setAttribute("list", list.id);
+      wrap.appendChild(list);
+    }
+    wrap.appendChild(sel);
+    box.appendChild(wrap);
+  }
+}
+
+function collectFields() {
+  const fields = {};
+  document.querySelectorAll("#assess-form [data-field]").forEach((el) => {
+    let val = el.value.trim();
+    if (el.type === "number" && val !== "") {
+      val = Number(val);
+      fields[el.dataset.field] = Number.isFinite(val) ? val : el.value;
+    } else if (val !== "") {
+      fields[el.dataset.field] = val;
+    }
+  });
+  // 追加自定义字段（与固定字段同名时以自定义填写值为准）
+  Object.assign(fields, collectCustomFields());
+  fields["历史数据状态"] = $("#history-status").value;
+  return fields;
+}
+
+function fillFields(fields) {
+  clearSingleErrors();
+  document.querySelectorAll("#assess-form [data-field]").forEach((el) => {
+    const v = fields[el.dataset.field];
+    if (v === undefined || v === null) {
+      el.value = "";
+      return;
+    }
+    el.value = String(v);
+  });
+  // 固定字段之外的字段（自定义信息）回填到自定义字段区
+  clearCustomRows();
+  for (const [k, v] of Object.entries(fields || {})) {
+    if (KNOWN_FIELDS.has(k)) continue;
+    if (v === undefined || v === null || v === "") continue;
+    addCustomRow(k, v);
+  }
+  $("#history-status").value = fields["历史数据状态"] ||
+    (SINGLE_SCHEMA?.history_required.every((k) => fields[k] !== undefined && fields[k] !== null && fields[k] !== "")
+      ? "已提供历史数据" : "未提供历史数据");
+  refreshSingleRequirements();
+}
+
+async function loadSamples() {
+  try {
+    const samples = await api("/api/samples");
+    const sel = $("#assess-select");
+    sel.innerHTML = "<option value=''>-- 选择样本交易 --</option>";
+    for (const s of samples) {
+      const opt = document.createElement("option");
+      opt.value = s["交易ID"];
+      opt.textContent = s["客户ID"] ? `${s["交易ID"]} · ${s["客户ID"]}` : s["交易ID"];
+      sel.appendChild(opt);
+    }
+    window._samples = samples;
+    $("#batch-sample-count").textContent = samples.length;
+  } catch (e) {
+    toast("加载样本列表失败：" + e.message);
+  }
+}
+
+$("#btn-load-sample").addEventListener("click", async () => {
+  const txn = $("#assess-select").value;
+  if (!txn) { toast("请先选择样本交易"); return; }
+  try {
+    const s = await api(`/api/sample/${encodeURIComponent(txn)}`);
+    fillFields(s["字段"]);
+    toast(`已载入 ${txn} 的字段`);
+  } catch (e) {
+    toast("载入失败：" + e.message);
+  }
+});
+
+$("#btn-reset-form").addEventListener("click", () => {
+  fillFields({});
+  $("#assess-select").value = "";
+  $("#assess-result").innerHTML = "";
+  toast("表单已清空");
+});
+
+$("#btn-assess").addEventListener("click", async () => {
+  const btn = $("#btn-assess");
+  btn.disabled = true;
+  try {
+    if (!await loadFieldOptions()) { toast("字段校验配置加载失败，请重试"); return; }
+    refreshSingleRequirements();
+    const fields = collectFields();
+    const errors = validateSingleFields(fields);
+    if (Object.keys(errors).length) { showSingleErrors(errors); return; }
+    clearSingleErrors();
+    const result = await api("/api/assess", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ fields }),
+    });
+    renderAssessResult(result);
+  } catch (e) {
+    if (e.fieldErrors) showSingleErrors(e.fieldErrors);
+    else toast("判定失败：" + e.message);
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+function sourceTagHtml(src) {
+  if (!src) return "-";
+  const style = src.indexOf("缓存") === 0
+    ? "background:#e8f5e9;color:#2e7d32;border:1px solid #a5d6a7"
+    : src.indexOf("大模型") === 0
+      ? "background:#e3f2fd;color:#1f4e78;border:1px solid #b3d4f2"
+      : "background:#fff3e0;color:#9c6500;border:1px solid #ffcc80";
+  return `<span class="tag" style="${style}">${esc(src)}</span>`;
+}
+
+function renderAssessResult(r) {
+  const box = $("#assess-result");
+  const hits = r["命中规则清单"] || [];
+  const hitList = hits.length
+    ? `<ul class="hit-list">${hits.map((h) =>
+        `<li><b>[${esc(h.priority)}] ${esc(h.name)}</b><br><span class="reason">命中原因：${esc(h.reason)}</span></li>`
+      ).join("")}</ul>`
+    : `<div class="muted mt10">未命中任何业务规则</div>`;
+
+  // 样本对照（验证依据）：Excel「模型风险分」至「模拟标签」列
+  const sc = r["样本对照"] || {};
+  const hasSim = Object.values(sc).some((v) => v !== undefined && v !== null && v !== "");
+  const simRows = hasSim
+    ? `<div class="mt10" style="font-size:12px;color:var(--muted)">
+        <b>验证依据（Excel「模型风险分」至「模拟标签」列）：</b>
+        模型风险分 ${esc(sc["模型风险分"] ?? "-")} ｜ 规则命中数 ${esc(sc["规则命中数"] ?? "-")} ｜
+        模拟风险等级 ${esc(sc["模拟风险等级"] ?? "-")} ｜
+        模拟处置建议 ${esc(sc["模拟处置建议"] ?? "-")} ｜ 模拟标签 ${esc(sc["模拟标签"] ?? "-")}
+      </div>`
+    : "";
+
+  const metaNote = (r["判定笔数"] !== undefined)
+    ? `<div class="muted mt10" style="font-size:12px">本次请求共判定 ${esc(r["判定笔数"])} 笔：缓存命中 ${esc(r["缓存命中数"] ?? 0)} 笔，本次大模型调用 ${esc(r["大模型调用次数"] ?? 0)} 次${r["模型"] ? ` · 模型 ${esc(r["模型"])}` : ""}</div>`
+    : "";
+
+  box.innerHTML = `
+    <div class="card result-box">
+      <h3>判定结果：${esc(r["交易ID"])}　${sourceTagHtml(r["判定来源"])}</h3>
+      <div class="stat-row" style="margin-bottom:12px">
+        <div class="stat"><div class="num">${esc(r["模型风险分"] ?? "暂不可用")}</div><div class="lbl">模型风险分</div></div>
+        <div class="stat"><div class="num" style="color:${levelColor(r["模拟风险等级"])}">${esc(r["模拟风险等级"] ?? "-")}</div><div class="lbl">模拟风险等级</div></div>
+        <div class="stat"><div class="num" style="font-size:18px">${esc(r["规则命中数"] ?? "-")}</div><div class="lbl">规则命中数</div></div>
+        <div class="stat"><div class="num" style="font-size:18px">${esc(r["模拟处置建议"] ?? "-")}</div><div class="lbl">模拟处置建议</div></div>
+        <div class="stat"><div class="num" style="font-size:18px">${esc(r["模拟标签"] ?? "-")}</div><div class="lbl">模拟标签</div></div>
+      </div>
+      <div class="muted" style="font-size:12px">结论：${conclusionTag(r["结论"])}　依据：${esc(r["依据"] || "-")}</div>
+      ${r["历史数据状态"] ? `<div class="muted mt10">历史数据状态：${esc(r["历史数据状态"])}</div>` : ""}
+      ${r["大模型参考结论"] ? `<div class="muted mt10">大模型独立参考：${levelTag(r["大模型参考风险等级"])} ／ ${conclusionTag(r["大模型参考结论"])}；最终结果以实际规则判定为准。</div>` : ""}
+      ${r["样本学习信息"] ? `<div class="muted mt10">评分参考库：${esc(r["样本学习信息"]["已知样本总数"])}条已知样本 · ${esc(r["样本学习信息"]["评分来源"])} · 已排除当前交易自身答案</div>` : ""}
+      ${(r["未评估规则"] || []).length ? `<details class="mt10"><summary>数据不足，以下规则尚未评估（不代表未命中）</summary><ul>${r["未评估规则"].map((rule) => `<li>${esc(rule.rule_id)} ${esc(rule.name)}：${esc(rule.reason)}</li>`).join("")}</ul></details>` : ""}
+      ${metaNote}
+      <div class="mt10"><b>命中规则清单：</b></div>
+      ${hitList}
+      ${simRows}
+    </div>`;
+  box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function levelColor(level) {
+  if (level === "高") return "#c00000";
+  if (level === "中") return "#9c6500";
+  if (level === "低") return "#1e7e34";
+  return "#6c757d";
+}
+
+/* ---------- 批量判定 ---------- */
+$("#btn-batch").addEventListener("click", async () => {
+  const btn = $("#btn-batch");
+  btn.disabled = true;
+  $("#batch-status").innerHTML = `<div class="loading">内置样本测试中（未配置大模型则自动降级本地规则引擎），请稍候…</div>`;
+  $("#batch-table-wrap").style.display = "none";
+  try {
+    const data = await api("/api/assess_batch", { method: "POST" });
+    renderBatch(data["results"] || []);
+    const hit = data["缓存命中数"] || 0;
+    const calls = data["大模型调用次数"] || 0;
+    const src = data["llm_used"]
+      ? "本次调用大模型判定"
+      : `${data["status"] || "本地规则引擎判定"}`;
+    const modelTxt = data["model_display"] ? ` · 模型 ${esc(data["model_display"])}` : "";
+    $("#batch-status").innerHTML =
+      `<div class="muted mt10" style="color:#2e7d32">内置样本测试完成：${esc(data["判定笔数"])} 笔 · ` +
+      `${src}${modelTxt} · 缓存命中 <b>${hit}</b> 笔（不重复调用大模型）· 本次大模型调用 <b>${calls}</b> 次</div>` +
+      (data["adapt_batch"]
+        ? renderAdaptBatchHtml(data["adapt_batch"])
+        : (data["adapt_note"] ? `<div class="muted mt10" style="font-size:12px">${esc(data["adapt_note"])}</div>` : ""));
+    if (data["adapt_batch"]) {
+      await loadRules();
+      loadRulesLog();
+      loadAdaptLog();
+    }
+  } catch (e) {
+    $("#batch-status").innerHTML = `<div class="loading" style="color:#c00000">内置样本测试失败：${esc(e.message)}</div>`;
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+$("#btn-import").addEventListener("click", async () => {
+  const fileInput = $("#import-file");
+  const file = fileInput.files && fileInput.files[0];
+  if (!file) { toast("请先选择要导入的文件"); return; }
+  const btn = $("#btn-import");
+  const status = $("#import-status");
+  btn.disabled = true;
+  status.innerHTML = `<div class="loading">文件解析与批量判定中，请稍候…</div>`;
+  $("#batch-table-wrap").style.display = "none";
+  try {
+    const fd = new FormData();
+    fd.append("file", file);
+    const resp = await fetch("/api/assess_import", { method: "POST", body: fd });
+    const data = await resp.json().catch(() => ({}));
+    if (!resp.ok) throw new Error(data.error || `HTTP ${resp.status}`);
+    const skipTxt = (data["跳过明细"] || []).map((s) => `第${s["行号"]}行：${esc(s["原因"])}`).join("；");
+    status.innerHTML =
+      `<div class="muted mt10">文件「${esc(data["文件名"])}」：总行数 ${esc(data["总行数"])}，` +
+      `有效记录 <b>${esc(data["有效记录"])}</b>，合并重复 ${esc(data["重复记录"] ?? 0)}，跳过 ${esc(data["跳过"])}` +
+      (skipTxt ? `（${skipTxt}）` : "") + `</div>`
+      + `<div class="muted" style="font-size:12px">判定来源：${esc(data["status"] || "-")} · ` +
+        `缓存命中 ${esc(data["缓存命中数"] ?? 0)} 笔 · 本次大模型调用 ${esc(data["大模型调用次数"] ?? 0)} 次 · ` +
+        `规则集版本 v${esc(data["rule_set_version"] || "-")}</div>`
+      + `<div class="muted mt10">已同步风险总览：新增 <b>${esc(data["新增"] ?? 0)}</b> 笔，更新 <b>${esc(data["更新"] ?? 0)}</b> 笔，监测交易总数 <b>${esc(data["监测交易总数"] ?? "-")}</b> 笔。</div>`
+      + (data["adapt_batch"]
+          ? renderAdaptBatchHtml(data["adapt_batch"])
+          : (data["adapt_note"] ? `<div class="muted mt10" style="font-size:12px">${esc(data["adapt_note"])}</div>` : ""));
+    renderBatch(data["结果"] || []);
+    await Promise.all([loadSummary(), loadEvaluate()]);
+    if (data["adapt_batch"]) {
+      await loadRules();
+      loadRulesLog();
+      loadAdaptLog();
+    }
+    toast(`导入判定完成：有效 ${data["有效记录"]} 笔`);
+  } catch (e) {
+    status.innerHTML = `<div class="loading" style="color:#c00000">导入判定失败：${esc(e.message)}</div>`;
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+function renderBatch(results) {
+  const tbody = $("#batch-tbody");
+  tbody.innerHTML = "";
+  for (const r of results) {
+    const tr = document.createElement("tr");
+    const hits = (r["命中规则清单"] || []);
+    const hitDetail = hits.length
+      ? `<div class="hit-detail" style="display:none;background:#f7fafd;border-top:1px dashed #dbe3ec;padding:10px">
+          <ul class="hit-list" style="margin:0">${hits.map((h) =>
+            `<li><b>[${esc(h.priority)}] ${esc(h.name)}</b><br><span class="reason">${esc(h.reason)}</span></li>`
+          ).join("")}</ul>
+          ${r["引擎对照"]
+            ? `<div class="muted" style="font-size:12px;margin-top:6px">引擎对照：模型风险分 ${esc(r["引擎对照"]["模型风险分"] ?? "-")} ｜ 等级 ${esc(r["引擎对照"]["模拟风险等级"] ?? "-")} ｜ 命中 ${esc(r["引擎对照"]["规则命中数"] ?? "-")} 条</div>`
+            : ""}</div>`
+      : `<div class="hit-detail" style="display:none;background:#f7fafd;border-top:1px dashed #dbe3ec;padding:10px">
+          未命中任何业务规则
+          ${r["引擎对照"]
+            ? `<div class="muted" style="font-size:12px;margin-top:6px">引擎对照：模型风险分 ${esc(r["引擎对照"]["模型风险分"] ?? "-")} ｜ 等级 ${esc(r["引擎对照"]["模拟风险等级"] ?? "-")} ｜ 命中 ${esc(r["引擎对照"]["规则命中数"] ?? "-")} 条</div>`
+            : ""}</div>`;
+    tr.innerHTML = `
+      <td>${esc(r["交易ID"])}</td>
+      <td>${srcTag(r["样本来源"])}</td>
+      <td>${esc(r["模型风险分"] ?? "-")}</td>
+      <td>${levelTag(r["大模型参考风险等级"] || "-")}</td>
+      <td>${r["大模型参考结论"] ? conclusionTag(r["大模型参考结论"]) : "-"}</td>
+      <td>${levelTag(r["调整前规则判定"]?.["模拟风险等级"] || r["模拟风险等级"])}</td>
+      <td>${levelTag(r["模拟风险等级"])}</td>
+      <td>${esc(r["规则命中数"] ?? "-")}</td>
+      <td>${esc(r["模拟处置建议"] ?? "-")}</td>
+      <td>${esc(r["模拟标签"] ?? "-")}</td>
+      <td>${conclusionTag(r["结论"])}</td>
+      <td>${sourceTagHtml(r["判定来源"])}</td>`;
+    const hitTd = document.createElement("td");
+    hitTd.innerHTML = `▼`;
+    hitTd.style.cssText = "cursor:pointer;text-align:center;color:#1f4e78;font-size:12px";
+    hitTd.title = "查看命中规则";
+    tr.appendChild(hitTd);
+    const detailTr = document.createElement("tr");
+    detailTr.innerHTML = `<td colspan="13">${hitDetail}</td>`;
+    tr.addEventListener("click", (ev) => {
+      if (ev.target === hitTd) {
+        const d = detailTr.querySelector(".hit-detail");
+        d.style.display = d.style.display === "none" ? "block" : "none";
+        hitTd.textContent = d.style.display === "none" ? "▼" : "▲";
+      }
+    });
+    tbody.appendChild(tr);
+    tbody.appendChild(detailTr);
+  }
+  const wrap = $("#batch-table-wrap");
+  wrap.style.display = "block";
+  wrap.scrollTop = 0;
+}
+
+/* ---------- 规则管理 ---------- */
+function paramInputFor(name, value) {
+  const wrap = document.createElement("div");
+  wrap.className = "param-item";
+  const lab = document.createElement("label");
+  lab.textContent = name;
+  wrap.appendChild(lab);
+
+  if (typeof value === "boolean") {
+    const sel = document.createElement("select");
+    sel.dataset.pkey = name;
+    sel.dataset.ptype = "bool";
+    sel.innerHTML = `<option value="true">true</option><option value="false">false</option>`;
+    sel.value = String(value);
+    wrap.appendChild(sel);
+  } else if (typeof value === "number") {
+    const inp = document.createElement("input");
+    inp.type = "number";
+    inp.step = "any";
+    inp.dataset.pkey = name;
+    inp.dataset.ptype = "number";
+    inp.value = String(value);
+    wrap.appendChild(inp);
+  } else if (Array.isArray(value)) {
+    const inp = document.createElement("input");
+    inp.type = "text";
+    inp.dataset.pkey = name;
+    inp.dataset.ptype = "list";
+    inp.value = value.join(",");
+    inp.placeholder = "逗号分隔";
+    wrap.appendChild(inp);
+  } else {
+    const inp = document.createElement("input");
+    inp.type = "text";
+    inp.dataset.pkey = name;
+    inp.dataset.ptype = typeof value === "number" ? "number" : "text";
+    if (typeof value === "number") { inp.type = "number"; inp.step = "any"; }
+    inp.value = String(value);
+    wrap.appendChild(inp);
+  }
+  return wrap;
+}
+
+async function loadRules() {
+  try {
+    const [rules, meta] = await Promise.all([api("/api/rules"), api("/api/rules_meta")]);
+    RULE_BASE = rules;
+    RULE_META = meta;
+    const enabled = rules.filter((r) => r.enabled).length;
+    const ver = meta.version || "1.0";
+    $("#rule-badge").textContent = `生效规则 ${enabled}/${rules.length} 条 · v${ver}`;
+    $("#rules-summary").innerHTML =
+      `当前生效 <b>${enabled}</b> 条，已停用 <b>${rules.length - enabled}</b> 条 · 规则集版本 <b>v${esc(ver)}</b>`
+      + (meta.updated_at ? ` · 最近更新 ${esc(meta.updated_at)}` : "")
+      + ` · 来源 <code>${esc(meta.config_path || "config/rules_config.json")}</code>`;
+    const vEl = $("#app-version");
+    if (vEl && meta.app_version) vEl.textContent = `版本 ${meta.app_version}`;
+    renderRules(visibleRules());
+  } catch (e) {
+    toast("加载规则失败：" + e.message);
+  }
+}
+
+/* 只显示启用中的规则（规则管理页默认展示全部，可勾选只看生效） */
+function visibleRules() {
+  const only = $("#only-effective");
+  return only && only.checked ? RULE_BASE.filter((r) => r.enabled) : RULE_BASE;
+}
+
+$("#only-effective").addEventListener("change", () => renderRules(visibleRules()));
+
+function renderRules(rules) {
+  const box = $("#rule-list");
+  box.innerHTML = "";
+  if (!rules.length) {
+    box.innerHTML = `<div class="card loading">没有符合条件的规则（可能全部被停用，或勾选了「只看生效中的规则」）。</div>`;
+    return;
+  }
+  for (const r of rules) {
+    const card = document.createElement("div");
+    card.className = "rule-card" + (r.enabled ? "" : " rule-off");
+    card.dataset.ruleId = r.rule_id;
+
+    const head = document.createElement("div");
+    head.className = "rule-head";
+    const nameInput = document.createElement("input");
+    nameInput.type = "text";
+    nameInput.value = r.name;
+    nameInput.dataset.ruleName = "1";
+    nameInput.style.cssText = "flex:1;border:none;background:transparent;font-weight:600;font-size:13px;color:#173a5b";
+    const switchWrap = document.createElement("label");
+    switchWrap.className = "switch";
+    switchWrap.title = r.enabled ? "点击停用规则" : "点击启用规则";
+    const sw = document.createElement("input");
+    sw.type = "checkbox";
+    sw.checked = r.enabled;
+    sw.dataset.ruleEnabled = "1";
+    const slider = document.createElement("span");
+    slider.className = "slider";
+    switchWrap.appendChild(sw);
+    switchWrap.appendChild(slider);
+
+    head.innerHTML = `<span class="prio">${esc(r.priority)}</span>`;
+    const chip = document.createElement("span");
+    chip.className = "rule-state " + (r.enabled ? "on" : "off");
+    chip.textContent = r.enabled ? "生效中" : "已停用";
+    chip.title = r.enabled ? "该规则参与当前判定" : "该规则已停用，不参与判定";
+    head.appendChild(nameInput);
+    head.appendChild(chip);
+    head.appendChild(switchWrap);
+    card.appendChild(head);
+
+    const body = document.createElement("div");
+    body.className = "rule-body";
+    const grid = document.createElement("div");
+    grid.className = "param-grid";
+    for (const [k, v] of Object.entries(r.params || {})) {
+      grid.appendChild(paramInputFor(k, v));
+    }
+    body.appendChild(grid);
+    const desc = document.createElement("div");
+    desc.className = "desc";
+    desc.textContent = `${r.rule_type} · ${r.description || ""}`;
+    body.appendChild(desc);
+    card.appendChild(body);
+    box.appendChild(card);
+  }
+}
+
+function collectRuleChanges() {
+  const changes = [];
+  for (const card of document.querySelectorAll(".rule-card")) {
+    const ruleId = card.dataset.ruleId;
+    const base = RULE_BASE.find((r) => r.rule_id === ruleId);
+    if (!base) continue;
+    const params = {};
+    card.querySelectorAll("[data-pkey]").forEach((el) => {
+      const key = el.dataset.pkey;
+      const type = el.dataset.ptype;
+      let val;
+      if (type === "bool") val = el.value === "true";
+      else if (type === "number") val = el.value === "" ? null : Number(el.value);
+      else if (type === "list") val = el.value.split(/[,，]/).map((s) => s.trim()).filter(Boolean);
+      else val = el.value;
+      if (typeof val === "number" && !Number.isFinite(val)) val = null;
+      params[key] = val;
+    });
+    const nameEl = card.querySelector("[data-rule-name]");
+    const enEl = card.querySelector("[data-rule-enabled]");
+    const payload = { rule_id: ruleId };
+    const paramChanged = JSON.stringify(params) !== JSON.stringify(base.params || {});
+    if (paramChanged) payload.params = params;
+    if (nameEl && nameEl.value !== base.name) payload.name = nameEl.value;
+    if (enEl && enEl.checked !== base.enabled) payload.enabled = enEl.checked;
+    if (payload.params || payload.name !== undefined || payload.enabled !== undefined) {
+      changes.push(payload);
+    }
+  }
+  return changes;
+}
+
+$("#btn-save-rules").addEventListener("click", async () => {
+  const changes = collectRuleChanges();
+  if (!changes.length) { toast("没有需要保存的修改"); return; }
+  const btn = $("#btn-save-rules");
+  btn.disabled = true;
+  try {
+    await api("/api/rules/update", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({changes}),
+    });
+    toast(`已保存规则修改（${changes.length} 条规则），后续判定立即生效`);
+    await loadRules();
+    await loadSummary();
+  } catch (e) {
+    toast("保存失败：" + e.message);
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+/* ---------- 大模型判定 + 规则自适配 ---------- */
+let LLM_MODELS = [];
+let LLM_ACTIVE = "";
+let LLM_ENGINE = null;
+let LLM_CONFIG_PATH = "config/llm_config.json";
+let LLM_CONFIG_ERROR = "";
+let LLM_CONFIG_SOURCE = "";
+
+function isEngineActive() {
+  return !!(LLM_ENGINE && LLM_ACTIVE === LLM_ENGINE.name);
+}
+
+function modelLabelOf(name) {
+  if (LLM_ENGINE && name === LLM_ENGINE.name) return LLM_ENGINE.label;
+  const m = LLM_MODELS.find((x) => x.name === name);
+  return m ? (m.label || m.name) : (name || "未选择");
+}
+
+/* 顶部徽标 + 单笔/批量页的「当前模型」提示：始终反映【已保存】的模型 */
+function updateModelBadges() {
+  const engine = isEngineActive();
+  const label = modelLabelOf(LLM_ACTIVE);
+  $("#model-badge").textContent = engine ? "模型：默认（原始规则引擎）" : `模型：${label}`;
+  const hint = engine
+    ? "当前使用：相似已知样本参考分 + P0–P3规则（不调用大模型）"
+    : `当前使用：${LLM_ACTIVE ? label : "配置中的大模型"} · 参考72条已知样本评分，规则决定最终结果`;
+  ["#assess-model-hint", "#batch-model-hint"].forEach((s) => {
+    const el = $(s);
+    if (el) el.textContent = hint;
+  });
+}
+
+function renderLLMStatus() {
+  const sel = $("#llm-model-select");
+  const cur = LLM_MODELS.find((m) => m.name === sel.value);
+  const enginePicked = LLM_ENGINE && sel.value === LLM_ENGINE.name;
+  const readyCount = LLM_MODELS.filter((m) => m.ready).length;
+  const errBox = LLM_CONFIG_ERROR
+    ? `<div class="muted mt10" style="font-size:12px;color:#c00000">配置文件读取失败：${esc(LLM_CONFIG_ERROR)}</div>`
+      + `<div class="muted" style="font-size:12px;color:#c00000">当前可能仍在用旧配置（${esc(LLM_CONFIG_SOURCE || "历史配置")}）里的模型，请修正 JSON 格式（常见原因：多余的逗号、注释、中文引号）后点「刷新模型列表」。</div>`
+    : "";
+  const head = `<div class="muted mt10" style="font-size:12px">配置来源：<code>${esc(LLM_CONFIG_PATH)}</code> · 可选模型 ${LLM_MODELS.length} 个（其中 ${readyCount} 个已配置 api_key）+ 1 个默认规则引擎</div>`;
+  let curLine = "";
+  if (enginePicked) {
+    curLine = `<div class="muted" style="font-size:12px;color:#1a4b7c">当前选择：<b>默认（原始规则引擎）</b> —— 判定与批量判定不调用大模型，直接按工程原始规则集（<code>config/rules_config.json</code>）执行</div>`;
+  } else if (cur) {
+    curLine = cur.ready
+      ? `<div class="muted" style="font-size:12px;color:#2e7d32">当前选择：<b>${esc(cur.label || cur.name)}</b> · ${esc(cur.model)} · ${esc(cur.base_url)}（大模型判定可用）</div>`
+      : `<div class="muted" style="font-size:12px;color:#9c6500">当前选择：<b>${esc(cur.label || cur.name)}</b> · ${esc(cur.model)} 的 api_key 未配置或格式不合法（base_url: ${esc(cur.base_url || "-")}），判定会自动降级本地规则引擎</div>`;
+  }
+  const saved = `<div class="muted" style="font-size:12px">已保存并生效：<b>${esc(modelLabelOf(LLM_ACTIVE))}</b>（单笔判定 / 批量判定 / 导入判定均使用它）</div>`;
+  $("#llm-config-status").innerHTML = errBox + head + curLine + saved;
+}
+
+async function loadLLMModels() {
+  const sel = $("#llm-model-select");
+  try {
+    const d = await api("/api/llm_models");
+    LLM_CONFIG_PATH = d.config_path || "config/llm_config.json";
+    LLM_CONFIG_ERROR = d.config_error || "";
+    LLM_CONFIG_SOURCE = d.config_source || "";
+    LLM_MODELS = d.models || [];
+    LLM_ENGINE = d.engine_option || { name: "__engine__", label: "默认（原始规则引擎，不调用大模型）" };
+    LLM_ACTIVE = d.active || d.default || "";
+    sel.innerHTML = "";
+    // 第一项：默认（原始规则引擎）
+    const eopt = document.createElement("option");
+    eopt.value = LLM_ENGINE.name;
+    eopt.textContent = LLM_ENGINE.label;
+    eopt.title = "不调用大模型，使用工程原始规则集判定";
+    sel.appendChild(eopt);
+    LLM_MODELS.forEach((m) => {
+      const opt = document.createElement("option");
+      opt.value = m.name;
+      opt.textContent = `${m.label || m.name} · ${m.model}${m.ready ? "" : "（未配置 Key）"}`;
+      opt.title = `配置名：${m.name} · 地址：${m.base_url || "未填写 base_url"}`;
+      sel.appendChild(opt);
+    });
+    sel.disabled = false;
+    sel.value = LLM_ACTIVE || LLM_ENGINE.name;
+    renderLLMStatus();
+    updateModelBadges();
+  } catch (e) {
+    sel.innerHTML = "";
+    sel.disabled = true;
+    $("#llm-config-status").innerHTML =
+      `<div class="loading" style="color:#c00000">模型列表加载失败：${esc(e.message)}</div>`
+      + `<div class="muted" style="font-size:12px;color:#9c6500">若之前开着旧版服务，请关闭后重新执行 <code>python web_app.py</code> 再刷新本页（旧进程没有 <code>/api/llm_models</code> 接口，下拉会是空的）。</div>`;
+  }
+}
+
+/* 保存配置：把下拉所选模型写入 config/llm_config.json 的 active_model */
+async function saveModelConfig(picked, quiet) {
+  const sel = $("#llm-model-select");
+  if (!picked) { toast("请先选择模型"); return false; }
+  const prevActive = LLM_ACTIVE;
+  sel.disabled = true;
+  try {
+    const d = await api("/api/llm_models", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ model: picked }),
+    });
+    LLM_ACTIVE = d.active || picked;
+    sel.value = LLM_ACTIVE;
+    renderLLMStatus();
+    updateModelBadges();
+    if (!quiet) toast(d.message || `已保存模型配置：${modelLabelOf(LLM_ACTIVE)}`);
+    return true;
+  } catch (e) {
+    toast("保存模型配置失败：" + e.message);
+    sel.value = prevActive || "";  // 回退到已保存的模型，避免下拉与实际不一致
+    renderLLMStatus();
+    return false;
+  } finally {
+    sel.disabled = false;
+  }
+}
+
+$("#btn-llm-refresh-config").addEventListener("click", loadLLMModels);
+$("#btn-llm-save-model").addEventListener("click", async () => {
+  const btn = $("#btn-llm-save-model");
+  btn.disabled = true;
+  await saveModelConfig($("#llm-model-select").value);
+  btn.disabled = false;
+});
+// 选择后立即保存，避免「选了但没保存、判定仍用旧模型」的错位
+$("#llm-model-select").addEventListener("change", () => saveModelConfig($("#llm-model-select").value));
+$("#model-badge").addEventListener("click", () => {
+  document.querySelector('[data-tab="llm"]').click();
+});
+
+function conclusionTag(conclusion) {
+  const c = String(conclusion || "");
+  if (c === "电诈风险") return `<span class="tag" style="background:#fdecea;color:#c62828;border:1px solid #ef9a9a">电诈风险</span>`;
+  if (c === "正常") return `<span class="tag" style="background:#e8f5e9;color:#2e7d32;border:1px solid #a5d6a7">正常</span>`;
+  return `<span class="tag" style="background:#fff3e0;color:#e65100;border:1px solid #ffcc80">人工复核</span>`;
+}
+
+function pct(v) {
+  const n = Number(v);
+  return Number.isFinite(n) ? (n * 100).toFixed(1) + "%" : "-";
+}
+
+function renderAdaptBatchHtml(b, opts) {
+  if (!b) return "";
+  const o = opts || {};
+  const adjs = b["adjustments"] || [];
+  const rej = b["rejected"] || [];
+  const up = Number(b["agreement_after"] || 0) > Number(b["agreement_before"] || 0);
+  const before = Number(b["agreement_before"] || 0);
+  const after = Number(b["agreement_after"] || 0);
+  const delta = after - before;
+  const color = adjs.length ? (up ? "#2e7d32" : "#9c6500") : "#1a4b7c";
+  const statChip = (label, value, tone) =>
+    `<span class="tag" style="background:#f4f7fb;color:${tone || "#173a5b"};border:1px solid #dbe3ec">${label} <b>${esc(value)}</b></span>`;
+
+  let rows = adjs.map((a) => `<tr>
+      <td>${esc(a["rule_id"])}</td>
+      <td>${esc(a["param"])}</td>
+      <td>${esc(a["old_value"])} → <b>${esc(a["new_value"])}</b></td>
+      <td>${esc(a["direction"])}</td>
+      <td>${esc(a["evidence_count"] ?? "-")}</td>
+      <td>${pct(a["agreement_before"])} → ${pct(a["agreement_after"])}</td>
+      <td style="text-align:left">${esc(a["evidence"] || "-")}</td>
+    </tr>`).join("");
+
+  let rejHtml = "";
+  if (rej.length) {
+    rejHtml = `<details class="mt10"><summary style="cursor:pointer;font-size:12px;color:var(--navy)">
+        未采纳的候选调整（${rej.length} 项：未满足改善或回归保护条件）</summary>
+      <div class="table-wrap mt10" style="max-height:200px">
+        <table><thead><tr><th>规则</th><th>参数</th><th>候选值</th><th>方向</th><th>本批一致率</th><th>未采纳原因</th></tr></thead>
+        <tbody>${rej.map((r) => `<tr>
+          <td>${esc(r["rule_id"])}</td><td>${esc(r["param"])}</td>
+          <td>${esc(r["old_value"])} → ${esc(r["new_value"])}</td>
+          <td>${esc(r["direction"])}</td>
+          <td>${pct(r["agreement_before"])} → ${pct(r["agreement_after"])}</td>
+          <td style="text-align:left">${esc(r["reason"])}</td></tr>`).join("")}</tbody>
+        </table></div></details>`;
+  }
+
+  const tableHtml = adjs.length
+    ? `<div class="table-wrap mt10" style="max-height:280px">
+        <table><thead><tr>
+          <th>规则ID</th><th>参数</th><th>旧值 → 新值</th><th>方向</th><th>触发样本数</th>
+          <th>本批一致率</th><th>依据样本（前5）</th>
+        </tr></thead><tbody>${rows}</tbody></table></div>`
+    : `<div class="muted mt10" style="font-size:12px">本批未采纳参数调整：需同时满足参考一致率提升与已知样本回归不退步。具体原因见本批说明和未采纳候选。</div>`;
+
+  return `<div class="card" style="border-left:4px solid ${color}">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <div style="font-size:13px;font-weight:600;color:#173a5b">
+        自适配批次 ${esc(b["time"] || "")} · ${esc(b["trigger"] || "判定后自适配")}
+        ${b["model"] ? `<span class="muted" style="font-weight:400"> · 模型 ${esc(b["model"])}</span>` : ""}
+      </div>
+      <span class="tag" style="background:${adjs.length ? "#e8f5e9" : "#e3f2fd"};color:${color};border:1px solid ${adjs.length ? "#a5d6a7" : "#b3d4f2"}">
+        ${esc(b["status"] || (adjs.length ? "已优化参数" : "检查通过"))}
+      </span>
+    </div>
+    <div class="mt10" style="display:flex;gap:8px;flex-wrap:wrap;font-size:12px">
+      ${statChip("分析样本", (b["analyzed"] ?? 0) + " 笔")}
+      ${statChip("本批新判定", (b["new_count"] ?? 0) + " 笔")}
+      ${statChip("缓存复用", (b["cached"] ?? 0) + " 笔")}
+      ${statChip("一致", b["agree"] ?? 0)}
+      ${statChip("漏报", b["fn"] ?? 0, "#c62828")}
+      ${statChip("误报", b["fp"] ?? 0, "#e65100")}
+      ${statChip("其他不一致", b["other"] ?? 0, "#6c757d")}
+      ${statChip(b["reference_source"]?.includes("大模型") ? "本批参考一致率" : b["reference_source"] ? "已知样本一致率" : "本批一致率", pct(before) + " → " + pct(after), color)}
+      ${delta > 0 ? statChip("提升", "+" + (delta * 100).toFixed(1) + " pp", "#2e7d32") : ""}
+      ${statChip("规则集版本", "v" + (b["version_before"] || "-") + " → v" + (b["version_after"] || "-"))}
+      ${statChip("参数调整", adjs.length + " 项")}
+    </div>
+    <div class="muted mt10" style="font-size:12px">${esc(b["reason"] || "")}</div>
+    ${b["reference_source"] ? `<div class="muted mt10">校准参照：${esc(b["reference_source"])} · 未参与校准 ${esc(b["excluded_count"] ?? 0)} 笔</div>` : ""}
+    ${b["regression"] ? `<div class="muted mt10">已知样本回归：${esc(b["regression"]["sample_count"])} 笔，一致 ${esc(b["regression"]["agree_before"])} → ${esc(b["regression"]["agree_after"])}；新增退步 ${esc((b["regression"]["regressed_ids"] || []).length)} 笔；${b["regression"]["passed"] ? "通过" : "未通过"}</div>` : ""}
+    ${tableHtml}
+    ${rejHtml}
+    ${o.showPath === false ? "" : `<div class="muted" style="font-size:12px;margin-top:6px">白盒记录：<code>rules.md → 自适配批次记录</code></div>`}
+  </div>`;
+}
+
+function renderAdaptRecords(records) {
+  const box = $("#llm-adapt-records");
+  const list = records || [];
+  box.dataset.filled = "1";
+  if (!list.length) {
+    box.innerHTML = `<div class="muted">暂无自适配记录（尚未执行过大模型判定）</div>`;
+    return;
+  }
+  const batches = list.filter((e) => e && e.kind === "batch");
+  if (batches.length) {
+    box.innerHTML = batches.map((b) => renderAdaptBatchHtml(b)).join("");
+    return;
+  }
+  // 兼容旧格式（逐条调整 / 检查通过）
+  const rows = list.map((e) => `<tr>
+      <td>${esc(e["time"])}</td>
+      <td>${esc(e["direction"] || "检查通过")}</td>
+      <td>${e["rule_id"] ? esc(e["rule_id"]) + "." + esc(e["param"]) : "-"}</td>
+      <td>${e["rule_id"] ? esc(e["old_value"]) + " → " + esc(e["new_value"]) : "-"}</td>
+      <td>${esc(e["evidence"] || "-")}</td>
+      <td style="text-align:left">${esc(e["reason"] || "-")}</td>
+    </tr>`).join("");
+  box.innerHTML = `<div class="table-wrap" style="max-height:280px">
+    <table><thead><tr><th>时间</th><th>方向</th><th>规则/参数</th><th>旧值→新值</th><th>依据数据</th><th>理由</th></tr></thead>
+    <tbody>${rows}</tbody></table></div>`;
+}
+
+/* 规则管理页：最近批次自适配记录 */
+async function loadAdaptLog() {
+  const box = $("#adapt-log");
+  if (!box) return;
+  box.innerHTML = `<div class="loading">加载自适配记录…</div>`;
+  try {
+    const d = await api("/api/adapt_log?limit=5");
+    const list = d["entries"] || [];
+    box.innerHTML = list.length
+      ? list.map((b) => renderAdaptBatchHtml(b)).join("")
+      : `<div class="muted" style="font-size:12px">暂无批次记录：执行一次大模型批量判定 / 导入判定后，这里会显示本批的一致率与参数优化结果。</div>`;
+    // 大模型判定页若还没渲染过，先用最近一条批次记录占位，避免空白
+    const llmBox = $("#llm-adapt-records");
+    if (llmBox && !llmBox.dataset.filled && list.length) {
+      llmBox.innerHTML = list.slice(0, 2).map((b) => renderAdaptBatchHtml(b)).join("");
+    }
+  } catch (e) {
+    box.innerHTML = `<div class="loading" style="color:#c00000">加载失败：${esc(e.message)}</div>`;
+  }
+}
+
+
+async function loadRulesLog() {
+  try {
+    const d = await api("/api/rules_log");
+    $("#llm-rules-log").textContent = d.text || "";
+  } catch (e) {
+    $("#llm-rules-log").textContent = "加载失败：" + e.message;
+  }
+}
+
+$("#btn-llm-refresh-log").addEventListener("click", loadRulesLog);
+$("#btn-refresh-adapt").addEventListener("click", loadAdaptLog);
+
+/* 用已有反馈样本重新校准（不调用大模型） */
+async function rerunAdapt(btn) {
+  if (!btn) return;
+  btn.disabled = true;
+  const old = btn.textContent;
+  btn.textContent = "校准中…";
+  try {
+    const d = await api("/api/adapt_rerun", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ limit: 300 }),
+    });
+    toast(d["message"] || "重新校准完成");
+    if (d["adapt_batch"]) {
+      $("#llm-adapt-records").innerHTML = renderAdaptBatchHtml(d["adapt_batch"]);
+    }
+    await loadRules();
+    await loadRulesLog();
+    await loadAdaptLog();
+  } catch (e) {
+    toast("重新校准失败：" + e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = old;
+  }
+}
+$("#btn-adapt-rerun").addEventListener("click", () => rerunAdapt($("#btn-adapt-rerun")));
+
+/* ---------- 模型评估 ---------- */
+$("#btn-evaluate").addEventListener("click", loadEvaluate);
+
+let evaluateRequest = 0;
+async function loadEvaluate() {
+  const currentRequest = ++evaluateRequest;
+  const box = $("#evaluate-result");
+  $("#btn-evaluate").disabled = true;
+  box.innerHTML = `<div class="loading">评估计算中，请稍候…</div>`;
+  try {
+    const report = await api("/api/evaluate");
+    if (currentRequest === evaluateRequest) renderEvaluate(report, box);
+  } catch (e) {
+    if (currentRequest === evaluateRequest) box.innerHTML = `<div class="loading" style="color:#c00000">评估失败：${esc(e.message)}</div>`;
+  } finally {
+    if (currentRequest === evaluateRequest) $("#btn-evaluate").disabled = false;
+  }
+}
+
+function evaluationMetricsHtml(metrics) {
+  return metrics.map(m => {
+    let html = `<div class="metric-card"><div class="m-head"><span class="m-name">${esc(m["维度"])}</span>`;
+    if (m["一致率"] !== null && m["样本数"] > 0) {
+      const rateCls = m["一致率"] >= 1 ? "mrate-100" : "mrate-other";
+      const pct = (m["一致率"] * 100).toFixed(1);
+      html += `<span class="m-rate ${rateCls}">${pct}%</span>`;
+      html += `<span class="muted">一致 ${esc(m["一致数"])} / ${esc(m["样本数"])}</span></div>`;
+      const diff = m["不一致明细(前10)"] || [];
+      if (diff.length) {
+        html += `<div class="muted" style="font-size:12px">不一致明细：`;
+        html += diff.map((d) => `当前规则=${esc(d["Agent"])} / 参考值=${esc(d["模拟"])} ×${esc(d["次数"])}`).join("；");
+        html += `</div>`;
+      }
+    } else {
+      html += `<span class="muted">暂不可评估 · 缺少该项有效参考值</span></div>`;
+    }
+    if (m["待补参考值"] > 0) html += `<div class="muted mt10" style="font-size:12px">${esc(m["待补参考值"])} 笔缺少该项有效参考值，未计入本项分母。</div>`;
+    return html + `</div>`;
+  }).join("");
+}
+
+function evaluationDistributionHtml(distribution) {
+  return `<div class="stat-row">${["低", "中", "高", "数据不完整"].map(level =>
+    `<div class="stat"><div class="num">${esc(distribution?.[level] ?? 0)}</div><div class="lbl">${esc(level === "数据不完整" ? level : level + "风险")}</div></div>`
+  ).join("")}</div>`;
+}
+
+function renderEvaluate(report, box) {
+  const comp = report["样本构成"] || {};
+  const baseline = report["基准评估"] || {};
+  const uploaded = report["上传评估"] || {};
+  let html = `<div class="card" id="evaluate-counts"><div class="stat-row">
+    <div class="stat"><div class="num" id="eval-total">${esc(comp["监测交易总数"] ?? 0)}</div><div class="lbl">监测交易总数（已去重）</div></div>
+    <div class="stat"><div class="num" id="eval-baseline-count">${esc(comp["基准评估样本数"] ?? 0)}</div><div class="lbl">基准评估样本数</div></div>
+    <div class="stat"><div class="num" id="eval-imported-count">${esc(comp["上传交易数"] ?? 0)}</div><div class="lbl">上传交易数</div></div>
+    </div><p class="muted mt10" style="font-size:12px">监测总数按交易 ID 去重；基准固定保留原始样本，上传相同 ID 不会修改基准，因此基准与上传数量不一定相加等于监测总数。</p></div>`;
+  html += `<section id="evaluate-baseline"><div class="card"><h3>基准样本回测</h3>
+    <p class="muted">原始 ${esc(baseline["样本数"] ?? 0)} 笔有标签样本用于固定基准对照。参考估分排除查询自身及完全相同特征案例；这是参考库的留一案例回测，不能视为独立生产验证。</p></div>`;
+  html += evaluationMetricsHtml(baseline["指标"] || []);
+  if (!baseline["样本数"]) html += `<div class="card muted">暂无可对照的基准样本。</div>`;
+  if (baseline["未标注数"] > 0) {
+    html += `<div class="card"><h3>内置未标注样本 · ${esc(baseline["未标注数"])} 笔</h3>${evaluationDistributionHtml(baseline["未标注风险等级分布"])}</div>`;
+  }
+  html += `</section><section id="evaluate-upload"><div class="card"><h3>上传交易参考评估</h3><div class="stat-row">
+    <div class="stat"><div class="num" id="eval-labeled-count">${esc(uploaded["有参考标签"] ?? 0)}</div><div class="lbl">有参考标签 · 可参与对照</div></div>
+    <div class="stat"><div class="num orange" id="eval-unlabeled-count">${esc(uploaded["未标注"] ?? 0)}</div><div class="lbl">未标注 · 仅统计风险分布</div></div></div>
+    <p class="muted mt10" style="font-size:12px">仅当上传文件的“模拟风险等级”为高、中、低时参与参考对照；其他指标分别要求对应参考值完整。上传文件参考值未经人工核验，模型预测不会自动成为参考标签，文件对照一致率不能直接作为真实准确率。</p></div>`;
+  if (!uploaded["交易数"]) {
+    html += `<div class="card muted">暂无上传交易，完成批量上传后自动更新。</div>`;
+  } else {
+    if (!uploaded["有参考标签"]) html += `<div class="card muted">暂无可对照标签，当前上传交易仅展示风险分布。</div>`;
+    html += evaluationMetricsHtml(uploaded["指标"] || []);
+    html += `<div class="card" id="eval-upload-distribution"><h3>全部上传交易风险分布 · ${esc(uploaded["交易数"])} 笔</h3>${evaluationDistributionHtml(uploaded["风险等级分布"])}</div>`;
+    if (uploaded["未标注"] > 0 && uploaded["有参考标签"] > 0) {
+      html += `<div class="card"><h3>其中未标注交易风险分布 · ${esc(uploaded["未标注"])} 笔</h3>${evaluationDistributionHtml(uploaded["未标注风险等级分布"])}</div>`;
+    }
+  }
+  const computed = new Date(report["计算时间"]);
+  html += `</section><div class="muted mt10" style="font-size:12px">计算于 ${esc(computed.toLocaleString("zh-CN", {timeZone:"Asia/Shanghai", hour12:false}))} · 当前本地规则评估</div>`;
+  box.innerHTML = html;
+}
+
+/* ---------- init ---------- */
+(async function init() {
+  await loadFieldOptions();
+  buildForm();
+  initSingleValidation();
+  refreshCustomEmpty();
+  loadSummary();
+  loadSamples();
+  loadRules();
+  loadEvaluate();
+  loadLLMModels();
+  loadRulesLog();
+  loadAdaptLog();
+})();
+</script>
+</body>
+</html>
