@@ -1,0 +1,4233 @@
+{
+  "analysis_period": {
+    "current": "2026年5月",
+    "previous_chain": "2026年4月",
+    "previous_year": "2025年5月"
+  },
+  "metrics": [
+    {
+      "name": "有交易客户数",
+      "formula": "本期发生至少1次交易的去重客户ID数",
+      "current": "2030.23万人",
+      "previous_chain": "2055.1万人",
+      "previous_year": "1997.11万人",
+      "chain_growth_rate": "-1.21%",
+      "yoy_growth_rate": "1.66%"
+    },
+    {
+      "name": "户均交易金额",
+      "formula": "交易总额 / 有交易客户数",
+      "current": "5940.08元",
+      "previous_chain": "5954.75元",
+      "previous_year": "6605.8元",
+      "chain_growth_rate": "-0.25%",
+      "yoy_growth_rate": "-10.08%"
+    },
+    {
+      "name": "笔均交易金额",
+      "formula": "交易总额 / 交易笔数",
+      "current": "403.88元",
+      "previous_chain": "406.02元",
+      "previous_year": "485.7元",
+      "chain_growth_rate": "-0.53%",
+      "yoy_growth_rate": "-16.85%"
+    },
+    {
+      "name": "户均交易频次",
+      "formula": "交易笔数 / 有交易客户数",
+      "current": 14.71,
+      "previous_chain": 14.67,
+      "previous_year": 13.6,
+      "chain_growth_rate": "0.27%",
+      "yoy_growth_rate": "8.16%"
+    }
+  ],
+  "overall_partition": [
+    {
+      "channel": "overall",
+      "channel_label": "总体",
+      "current_period": "2026年5月",
+      "current_amt": "1205.92亿元",
+      "amt_chain_growth_rate": "-0.46%",
+      "amt_yoy_growth_rate": "-3.63%",
+      "current_tx_cnt": "2.99亿笔",
+      "tx_cnt_chain_growth_rate": "-1.35%",
+      "tx_cnt_yoy_growth_rate": "2.36%"
+    },
+    {
+      "channel": "bk",
+      "channel_label": "绑卡消费",
+      "current_period": "2026年5月",
+      "current_amt": "676.97亿元",
+      "amt_chain_growth_rate": "-1.87%",
+      "amt_yoy_growth_rate": "-4.01%",
+      "current_tx_cnt": "2.71亿笔",
+      "tx_cnt_chain_growth_rate": "-1.34%",
+      "tx_cnt_yoy_growth_rate": "2.09%"
+    },
+    {
+      "channel": "kaji",
+      "channel_label": "卡基消费",
+      "current_period": "2026年5月",
+      "current_amt": "458.57亿元",
+      "amt_chain_growth_rate": "1.94%",
+      "amt_yoy_growth_rate": "-4.26%",
+      "current_tx_cnt": "2363.4万笔",
+      "tx_cnt_chain_growth_rate": "-1.94%",
+      "tx_cnt_yoy_growth_rate": "4.95%"
+    },
+    {
+      "channel": "else",
+      "channel_label": "其他",
+      "current_period": "2026年5月",
+      "current_amt": "70.38亿元",
+      "amt_chain_growth_rate": "-2.07%",
+      "amt_yoy_growth_rate": "4.76%",
+      "current_tx_cnt": "445.68万笔",
+      "tx_cnt_chain_growth_rate": "1.54%",
+      "tx_cnt_yoy_growth_rate": "5.75%"
+    }
+  ],
+  "channel_metrics": [
+    {
+      "channel_name": "微信",
+      "current_money": "432亿元",
+      "last_month_money": "391亿元",
+      "last_year_money": "436亿元",
+      "chain_growth_rate": "10.49%",
+      "yoy_growth_rate": "-0.92%",
+      "current_share": 83.04,
+      "previous_year_share": 84.52
+    },
+    {
+      "channel_name": "支付宝",
+      "current_money": "55.1亿元",
+      "last_month_money": "50.2亿元",
+      "last_year_money": "50.5亿元",
+      "chain_growth_rate": "9.76%",
+      "yoy_growth_rate": "9.11%",
+      "current_share": 10.59,
+      "previous_year_share": 9.79
+    },
+    {
+      "channel_name": "抖音",
+      "current_money": "15.2亿元",
+      "last_month_money": "13.8亿元",
+      "last_year_money": "13.8亿元",
+      "chain_growth_rate": "10.14%",
+      "yoy_growth_rate": "10.14%",
+      "current_share": 2.93,
+      "previous_year_share": 2.68
+    },
+    {
+      "channel_name": "美团",
+      "current_money": "7.81亿元",
+      "last_month_money": "7.18亿元",
+      "last_year_money": "8.3亿元",
+      "chain_growth_rate": "8.77%",
+      "yoy_growth_rate": "-5.90%",
+      "current_share": 1.5,
+      "previous_year_share": 1.61
+    },
+    {
+      "channel_name": "京东",
+      "current_money": "6.19亿元",
+      "last_month_money": "6.35亿元",
+      "last_year_money": "2.64亿元",
+      "chain_growth_rate": "-2.52%",
+      "yoy_growth_rate": "134.47%",
+      "current_share": 1.19,
+      "previous_year_share": 0.51
+    },
+    {
+      "channel_name": "拼多多",
+      "current_money": "3.95亿元",
+      "last_month_money": "4.57亿元",
+      "last_year_money": "4.56亿元",
+      "chain_growth_rate": "-13.57%",
+      "yoy_growth_rate": "-13.38%",
+      "current_share": 0.76,
+      "previous_year_share": 0.88
+    }
+  ],
+  "tier_consump_trend": [
+    {
+      "tier": "M5",
+      "gmv_current": "383亿元",
+      "gmv_last_month": "390.5亿元",
+      "gmv_previous_year": "408.5亿元",
+      "gmv_mom_pct": -1.92,
+      "gmv_yoy_pct": -6.24,
+      "active_users_current": "665.29万人",
+      "active_users_last_month": "674.85万人",
+      "active_users_previous_year": "652.31万人",
+      "active_users_mom_pct": -1.42,
+      "active_users_yoy_pct": 1.99,
+      "top_transac_growth_industry_mom": "专业服务类,超市类,一般服务类",
+      "top_transac_decline_industry_mom": "汽车销售类,大型家电专卖类,医疗、烟酒类",
+      "top_transac_growth_rate_mom": [
+        "2.29",
+        "1.99",
+        "1.69"
+      ],
+      "top_transac_decline_rate_mom": [
+        "-1.80",
+        "-1.60",
+        "-1.50"
+      ],
+      "top_transac_growth_industry_yoy": "保险类,加油类,旅游售票类",
+      "top_transac_decline_industry_yoy": "批发类,超市类,慈善与社会服务类",
+      "top_transac_growth_rate_yoy": [
+        "9.11",
+        "8.09",
+        "8.09"
+      ],
+      "top_transac_decline_rate_yoy": [
+        "5.97",
+        "6.08",
+        "6.30"
+      ]
+    },
+    {
+      "tier": "M6",
+      "gmv_current": "383亿元",
+      "gmv_last_month": "390.5亿元",
+      "gmv_previous_year": "408.5亿元",
+      "gmv_mom_pct": -1.92,
+      "gmv_yoy_pct": -6.24,
+      "active_users_current": "665.29万人",
+      "active_users_last_month": "674.85万人",
+      "active_users_previous_year": "652.31万人",
+      "active_users_mom_pct": -1.42,
+      "active_users_yoy_pct": 1.99,
+      "top_transac_growth_industry_mom": "专业服务类,超市类,一般服务类",
+      "top_transac_decline_industry_mom": "汽车销售类,大型家电专卖类,医疗、烟酒类",
+      "top_transac_growth_rate_mom": [
+        "2.29",
+        "1.99",
+        "1.69"
+      ],
+      "top_transac_decline_rate_mom": [
+        "-1.80",
+        "-1.60",
+        "-1.50"
+      ],
+      "top_transac_growth_industry_yoy": "保险类,加油类,旅游售票类",
+      "top_transac_decline_industry_yoy": "批发类,超市类,慈善与社会服务类",
+      "top_transac_growth_rate_yoy": [
+        "9.11",
+        "8.09",
+        "8.09"
+      ],
+      "top_transac_decline_rate_yoy": [
+        "5.97",
+        "6.08",
+        "6.30"
+      ]
+    },
+    {
+      "tier": "M7",
+      "gmv_current": "190亿元",
+      "gmv_last_month": "190亿元",
+      "gmv_previous_year": "193亿元",
+      "gmv_mom_pct": 0,
+      "gmv_yoy_pct": -1.55,
+      "active_users_current": "221.96万人",
+      "active_users_last_month": "221.09万人",
+      "active_users_previous_year": "198.8万人",
+      "active_users_mom_pct": 0.39,
+      "active_users_yoy_pct": 11.65,
+      "top_transac_growth_industry_mom": "专业服务类,超市类,一般服务类",
+      "top_transac_decline_industry_mom": "典当拍卖信托类,汽车销售类,大型家电专卖类",
+      "top_transac_growth_rate_mom": [
+        "1.06",
+        "0.76",
+        "0.47"
+      ],
+      "top_transac_decline_rate_mom": [
+        "-3.24",
+        "-2.98",
+        "-2.78"
+      ],
+      "top_transac_growth_industry_yoy": "保险类,典当拍卖信托类,加油类",
+      "top_transac_decline_industry_yoy": "批发类,超市类,慈善与社会服务类",
+      "top_transac_growth_rate_yoy": [
+        "6.80",
+        "6.20",
+        "5.81"
+      ],
+      "top_transac_decline_rate_yoy": [
+        "3.73",
+        "3.84",
+        "4.06"
+      ]
+    },
+    {
+      "tier": "M1",
+      "gmv_current": "62亿元",
+      "gmv_last_month": "62.75亿元",
+      "gmv_previous_year": "76.75亿元",
+      "gmv_mom_pct": -1.2,
+      "gmv_yoy_pct": -19.22,
+      "active_users_current": "131.84万人",
+      "active_users_last_month": "133.97万人",
+      "active_users_previous_year": "135.62万人",
+      "active_users_mom_pct": -1.6,
+      "active_users_yoy_pct": -2.79,
+      "top_transac_growth_industry_mom": "专业服务类,超市类,一般服务类",
+      "top_transac_decline_industry_mom": "典当拍卖信托类,汽车销售类,大型家电专卖类",
+      "top_transac_growth_rate_mom": [
+        "1.47",
+        "1.17",
+        "0.88"
+      ],
+      "top_transac_decline_rate_mom": [
+        "-2.85",
+        "-2.58",
+        "-2.39"
+      ],
+      "top_transac_growth_industry_yoy": "保险类,典当拍卖信托类,加油类",
+      "top_transac_decline_industry_yoy": "批发类,超市类,慈善与社会服务类",
+      "top_transac_growth_rate_yoy": [
+        "7.57",
+        "6.96",
+        "6.57"
+      ],
+      "top_transac_decline_rate_yoy": [
+        "4.48",
+        "4.59",
+        "4.81"
+      ]
+    },
+    {
+      "tier": "M2",
+      "gmv_current": "62亿元",
+      "gmv_last_month": "62.75亿元",
+      "gmv_previous_year": "76.75亿元",
+      "gmv_mom_pct": -1.2,
+      "gmv_yoy_pct": -19.22,
+      "active_users_current": "131.84万人",
+      "active_users_last_month": "133.97万人",
+      "active_users_previous_year": "135.62万人",
+      "active_users_mom_pct": -1.6,
+      "active_users_yoy_pct": -2.79,
+      "top_transac_growth_industry_mom": "专业服务类,超市类,一般服务类",
+      "top_transac_decline_industry_mom": "典当拍卖信托类,汽车销售类,大型家电专卖类",
+      "top_transac_growth_rate_mom": [
+        "1.47",
+        "1.17",
+        "0.87"
+      ],
+      "top_transac_decline_rate_mom": [
+        "-2.85",
+        "-2.58",
+        "-2.39"
+      ],
+      "top_transac_growth_industry_yoy": "保险类,典当拍卖信托类,加油类",
+      "top_transac_decline_industry_yoy": "批发类,超市类,慈善与社会服务类",
+      "top_transac_growth_rate_yoy": [
+        "7.56",
+        "6.96",
+        "6.57"
+      ],
+      "top_transac_decline_rate_yoy": [
+        "4.48",
+        "4.59",
+        "4.81"
+      ]
+    },
+    {
+      "tier": "M3",
+      "gmv_current": "62亿元",
+      "gmv_last_month": "62.75亿元",
+      "gmv_previous_year": "76.75亿元",
+      "gmv_mom_pct": -1.2,
+      "gmv_yoy_pct": -19.22,
+      "active_users_current": "131.84万人",
+      "active_users_last_month": "133.97万人",
+      "active_users_previous_year": "135.62万人",
+      "active_users_mom_pct": -1.6,
+      "active_users_yoy_pct": -2.79,
+      "top_transac_growth_industry_mom": "专业服务类,超市类,一般服务类",
+      "top_transac_decline_industry_mom": "典当拍卖信托类,汽车销售类,大型家电专卖类",
+      "top_transac_growth_rate_mom": [
+        "1.47",
+        "1.17",
+        "0.87"
+      ],
+      "top_transac_decline_rate_mom": [
+        "-2.85",
+        "-2.58",
+        "-2.39"
+      ],
+      "top_transac_growth_industry_yoy": "保险类,典当拍卖信托类,加油类",
+      "top_transac_decline_industry_yoy": "批发类,超市类,慈善与社会服务类",
+      "top_transac_growth_rate_yoy": [
+        "7.57",
+        "6.97",
+        "6.57"
+      ],
+      "top_transac_decline_rate_yoy": [
+        "4.48",
+        "4.59",
+        "4.81"
+      ]
+    },
+    {
+      "tier": "M4",
+      "gmv_current": "62亿元",
+      "gmv_last_month": "62.75亿元",
+      "gmv_previous_year": "76.75亿元",
+      "gmv_mom_pct": -1.2,
+      "gmv_yoy_pct": -19.22,
+      "active_users_current": "131.84万人",
+      "active_users_last_month": "133.97万人",
+      "active_users_previous_year": "135.62万人",
+      "active_users_mom_pct": -1.6,
+      "active_users_yoy_pct": -2.79,
+      "top_transac_growth_industry_mom": "专业服务类,超市类,一般服务类",
+      "top_transac_decline_industry_mom": "典当拍卖信托类,汽车销售类,大型家电专卖类",
+      "top_transac_growth_rate_mom": [
+        "1.47",
+        "1.17",
+        "0.88"
+      ],
+      "top_transac_decline_rate_mom": [
+        "-2.84",
+        "-2.58",
+        "-2.39"
+      ],
+      "top_transac_growth_industry_yoy": "保险类,典当拍卖信托类,加油类",
+      "top_transac_decline_industry_yoy": "批发类,超市类,慈善与社会服务类",
+      "top_transac_growth_rate_yoy": [
+        "7.57",
+        "6.97",
+        "6.57"
+      ],
+      "top_transac_decline_rate_yoy": [
+        "4.48",
+        "4.59",
+        "4.81"
+      ]
+    },
+    {
+      "tier": "M7+",
+      "gmv_current": "1.83亿元",
+      "gmv_last_month": "1.77亿元",
+      "gmv_previous_year": "2.03亿元",
+      "gmv_mom_pct": 3.39,
+      "gmv_yoy_pct": -9.85,
+      "active_users_current": "2028人",
+      "active_users_last_month": "2085人",
+      "active_users_previous_year": "2187人",
+      "active_users_mom_pct": -2.73,
+      "active_users_yoy_pct": -7.27,
+      "top_transac_growth_industry_mom": "专业服务类,超市类,一般服务类",
+      "top_transac_decline_industry_mom": "典当拍卖信托类,汽车销售类,大型家电专卖类",
+      "top_transac_growth_rate_mom": [
+        "1.47",
+        "1.17",
+        "0.88"
+      ],
+      "top_transac_decline_rate_mom": [
+        "-2.85",
+        "-2.58",
+        "-2.39"
+      ],
+      "top_transac_growth_industry_yoy": "保险类,典当拍卖信托类,加油类",
+      "top_transac_decline_industry_yoy": "批发类,超市类,慈善与社会服务类",
+      "top_transac_growth_rate_yoy": [
+        "7.57",
+        "6.97",
+        "6.57"
+      ],
+      "top_transac_decline_rate_yoy": [
+        "4.48",
+        "4.59",
+        "4.81"
+      ]
+    }
+  ],
+  "generation_consump_trend_descrip": "各年龄段消费额和活跃客户数的环比、同比变化。",
+  "generation_consump_trend": [
+    {
+      "generation": "80后 (1980-1989)",
+      "gmv_mom_pct": -1.28,
+      "gmv_yoy_pct": -7.2,
+      "active_users_mom_pct": -1.05,
+      "active_users_yoy_pct": 3.91,
+      "top_transac_growth_industry_mom": "专业服务类,超市类,一般服务类",
+      "top_transac_decline_industry_mom": "典当拍卖信托类,汽车销售类,大型家电专卖类",
+      "top_transac_growth_rate_mom": [
+        "3.11",
+        "2.81",
+        "2.51"
+      ],
+      "top_transac_decline_rate_mom": [
+        "-1.27",
+        "-1.01",
+        "-0.81"
+      ],
+      "top_transac_growth_industry_yoy": "保险类,典当拍卖信托类,加油类",
+      "top_transac_decline_industry_yoy": "批发类,超市类,慈善与社会服务类",
+      "top_transac_growth_rate_yoy": [
+        "10.64",
+        "10.02",
+        "9.62"
+      ],
+      "top_transac_decline_rate_yoy": [
+        "7.47",
+        "7.58",
+        "7.80"
+      ]
+    },
+    {
+      "generation": "90后 (1990-1999)",
+      "gmv_mom_pct": -1.04,
+      "gmv_yoy_pct": -15.18,
+      "active_users_mom_pct": -2.49,
+      "active_users_yoy_pct": -7.14,
+      "top_transac_growth_industry_mom": "专业服务类,超市类,一般服务类",
+      "top_transac_decline_industry_mom": "典当拍卖信托类,汽车销售类,大型家电专卖类",
+      "top_transac_growth_rate_mom": [
+        "2.29",
+        "1.99",
+        "1.69"
+      ],
+      "top_transac_decline_rate_mom": [
+        "-2.06",
+        "-1.80",
+        "-1.60"
+      ],
+      "top_transac_growth_industry_yoy": "保险类,典当拍卖信托类,加油类",
+      "top_transac_decline_industry_yoy": "批发类,超市类,慈善与社会服务类",
+      "top_transac_growth_rate_yoy": [
+        "9.11",
+        "8.49",
+        "8.09"
+      ],
+      "top_transac_decline_rate_yoy": [
+        "5.97",
+        "6.08",
+        "6.30"
+      ]
+    },
+    {
+      "generation": "00后 (2000年后)",
+      "gmv_mom_pct": -3.64,
+      "gmv_yoy_pct": -18.77,
+      "active_users_mom_pct": -1.7,
+      "active_users_yoy_pct": -4.5,
+      "top_transac_growth_industry_mom": "专业服务类,超市类,一般服务类",
+      "top_transac_decline_industry_mom": "典当拍卖信托类,汽车销售类,大型家电专卖类",
+      "top_transac_growth_rate_mom": [
+        "3.93",
+        "3.63",
+        "3.33"
+      ],
+      "top_transac_decline_rate_mom": [
+        "-0.49",
+        "-0.22",
+        "-0.01"
+      ],
+      "top_transac_growth_industry_yoy": "保险类,典当拍卖信托类,加油类",
+      "top_transac_decline_industry_yoy": "批发类,超市类,慈善与社会服务类",
+      "top_transac_growth_rate_yoy": [
+        "12.18",
+        "11.55",
+        "11.14"
+      ],
+      "top_transac_decline_rate_yoy": [
+        "8.96",
+        "9.08",
+        "9.30"
+      ]
+    },
+    {
+      "generation": "70后及以上 (银发族)",
+      "gmv_mom_pct": -1.97,
+      "gmv_yoy_pct": -6.56,
+      "active_users_mom_pct": -0.8,
+      "active_users_yoy_pct": 4.91,
+      "top_transac_growth_industry_mom": "专业服务类,超市类,一般服务类",
+      "top_transac_decline_industry_mom": "典当拍卖信托类,汽车销售类,大型家电专卖类",
+      "top_transac_growth_rate_mom": [
+        "1.47",
+        "1.17",
+        "0.87"
+      ],
+      "top_transac_decline_rate_mom": [
+        "-2.85",
+        "-2.58",
+        "-2.39"
+      ],
+      "top_transac_growth_industry_yoy": "保险类,典当拍卖信托类,加油类",
+      "top_transac_decline_industry_yoy": "批发类,超市类,慈善与社会服务类",
+      "top_transac_growth_rate_yoy": [
+        "7.57",
+        "6.96",
+        "6.57"
+      ],
+      "top_transac_decline_rate_yoy": [
+        "4.48",
+        "4.59",
+        "4.81"
+      ]
+    }
+  ],
+  "customer_lifecycle_analysis_descrip": "新老客户在当期、上月及去年同期的多维度核心指标对比。",
+  "customer_lifecycle_analysis": [
+    {
+      "customer_type": "新客",
+      "avg_trans_amount_current": "9.67亿元",
+      "avg_trans_amount_last_month": "9.78亿元",
+      "avg_trans_amount_previous_year": "25.2亿元",
+      "avg_trans_amount_mom_pct": -1.12,
+      "avg_trans_amount_yoy_pct": -61.63,
+      "avg_active_users_current": "20.19万人",
+      "avg_active_users_last_month": "20.77万人",
+      "avg_active_users_previous_year": "22.01万人",
+      "avg_active_users_mom_pct": -2.82,
+      "avg_active_users_yoy_pct": -8.29,
+      "top_transac_growth_industry_mom": "专业服务类,超市类,一般服务类",
+      "top_transac_decline_industry_mom": "旅游售票类,批发类,铁路售票类",
+      "top_transac_growth_rate_mom": [
+        "4.34",
+        "4.04",
+        "3.73"
+      ],
+      "top_transac_decline_rate_mom": [
+        "0.69",
+        "2.11",
+        "2.31"
+      ],
+      "top_transac_growth_industry_yoy": "保险类,典当拍卖信托类,加油类",
+      "top_transac_decline_industry_yoy": "批发类,超市类,慈善与社会服务类",
+      "top_transac_growth_rate_yoy": [
+        "12.95",
+        "12.32",
+        "11.90"
+      ],
+      "top_transac_decline_rate_yoy": [
+        "9.71",
+        "9.82",
+        "10.05"
+      ]
+    },
+    {
+      "customer_type": "老客",
+      "avg_trans_amount_current": "1200亿元",
+      "avg_trans_amount_last_month": "1210亿元",
+      "avg_trans_amount_previous_year": "1290亿元",
+      "avg_trans_amount_mom_pct": -0.83,
+      "avg_trans_amount_yoy_pct": -6.98,
+      "avg_active_users_current": "2011.99万人",
+      "avg_active_users_last_month": "2037.69万人",
+      "avg_active_users_previous_year": "1977.76万人",
+      "avg_active_users_mom_pct": -1.26,
+      "avg_active_users_yoy_pct": 1.73,
+      "top_transac_growth_industry_mom": "专业服务类,超市类,一般服务类",
+      "top_transac_decline_industry_mom": "典当拍卖信托类,汽车销售类,大型家电专卖类",
+      "top_transac_growth_rate_mom": [
+        "3.52",
+        "3.22",
+        "2.92"
+      ],
+      "top_transac_decline_rate_mom": [
+        "-0.88",
+        "-0.61",
+        "-0.41"
+      ],
+      "top_transac_growth_industry_yoy": "保险类,典当拍卖信托类,加油类",
+      "top_transac_decline_industry_yoy": "批发类,超市类,慈善与社会服务类",
+      "top_transac_growth_rate_yoy": [
+        "11.41",
+        "10.79",
+        "10.38"
+      ],
+      "top_transac_decline_rate_yoy": [
+        "8.22",
+        "8.33",
+        "8.55"
+      ]
+    }
+  ],
+  "customer_group_consump_trend_descrip": "各客群消费笔数、消费金额和活跃客户数的环比、同比变化。",
+  "customer_group_consump_trend": [
+    {
+      "customer_group": "借记卡高消费",
+      "transac_count_current": "35.99万笔",
+      "transac_count_last_month": "34.76万笔",
+      "transac_count_previous_year": "32.25万笔",
+      "transac_count_mom_pct": 3.53,
+      "transac_count_yoy_pct": 11.6,
+      "gmv_current": "11490845233.62亿元",
+      "gmv_last_month": "11203694898.17亿元",
+      "gmv_previous_year": "10150783426.89亿元",
+      "gmv_mom_pct": 2.56,
+      "gmv_yoy_pct": 13.2,
+      "active_users_current": "2.89万人",
+      "active_users_last_month": "2.85万人",
+      "active_users_previous_year": "2.62万人",
+      "active_users_mom_pct": 1.55,
+      "active_users_yoy_pct": 10.26,
+      "top_transac_growth_industry_mom": "超市类,一般服务类,保险类",
+      "top_transac_decline_industry_mom": "典当拍卖信托类,汽车销售类,大型家电专卖类",
+      "top_transac_growth_rate_mom": [
+        "1.99",
+        "1.69",
+        "1.49"
+      ],
+      "top_transac_decline_rate_mom": [
+        "-2.06",
+        "-1.80",
+        "-1.60"
+      ],
+      "top_transac_growth_industry_yoy": "保险类,典当拍卖信托类,旅游售票类",
+      "top_transac_decline_industry_yoy": "批发类,超市类,慈善与社会服务类",
+      "top_transac_growth_rate_yoy": [
+        "9.11",
+        "8.49",
+        "8.09"
+      ],
+      "top_transac_decline_rate_yoy": [
+        "5.97",
+        "6.08",
+        "6.30"
+      ]
+    },
+    {
+      "customer_group": "浅睡",
+      "transac_count_current": "4385.72万笔",
+      "transac_count_last_month": "4470.25万笔",
+      "transac_count_previous_year": "4378.78万笔",
+      "transac_count_mom_pct": -1.89,
+      "transac_count_yoy_pct": 0.16,
+      "gmv_current": "174561316770.92亿元",
+      "gmv_last_month": "161491512402.46亿元",
+      "gmv_previous_year": "203251965279.7亿元",
+      "gmv_mom_pct": 8.09,
+      "gmv_yoy_pct": -14.12,
+      "active_users_current": "428.39万人",
+      "active_users_last_month": "443.35万人",
+      "active_users_previous_year": "447.02万人",
+      "active_users_mom_pct": -3.38,
+      "active_users_yoy_pct": -4.17,
+      "top_transac_growth_industry_mom": "专业服务类,超市类,一般服务类",
+      "top_transac_decline_industry_mom": "典当拍卖信托类,汽车销售类,大型家电专卖类",
+      "top_transac_growth_rate_mom": [
+        "3.04",
+        "2.74",
+        "2.44"
+      ],
+      "top_transac_decline_rate_mom": [
+        "-1.34",
+        "-1.07",
+        "-0.87"
+      ],
+      "top_transac_growth_industry_yoy": "保险类,旅游售票类,典当拍卖信托类",
+      "top_transac_decline_industry_yoy": "批发类,超市类,慈善与社会服务类",
+      "top_transac_growth_rate_yoy": [
+        "10.51",
+        "10.38",
+        "9.89"
+      ],
+      "top_transac_decline_rate_yoy": [
+        "7.33",
+        "7.44",
+        "7.67"
+      ]
+    },
+    {
+      "customer_group": "行内高消费",
+      "transac_count_current": "1.11亿笔",
+      "transac_count_last_month": "1.19亿笔",
+      "transac_count_previous_year": "1.08亿笔",
+      "transac_count_mom_pct": -6.44,
+      "transac_count_yoy_pct": 3.22,
+      "gmv_current": "104236819643.04亿元",
+      "gmv_last_month": "104615791133.4亿元",
+      "gmv_previous_year": "132315169886.36亿元",
+      "gmv_mom_pct": -0.36,
+      "gmv_yoy_pct": -21.22,
+      "active_users_current": "720.52万人",
+      "active_users_last_month": "734.42万人",
+      "active_users_previous_year": "704.08万人",
+      "active_users_mom_pct": -1.89,
+      "active_users_yoy_pct": 2.33,
+      "top_transac_growth_industry_mom": "专业服务类,超市类,一般服务类",
+      "top_transac_decline_industry_mom": "典当拍卖信托类,汽车销售类,大型家电专卖类",
+      "top_transac_growth_rate_mom": [
+        "2.63",
+        "2.05",
+        "2.03"
+      ],
+      "top_transac_decline_rate_mom": [
+        "-1.74",
+        "-1.47",
+        "-1.19"
+      ],
+      "top_transac_growth_industry_yoy": "保险类,典当拍卖信托类,加油类",
+      "top_transac_decline_industry_yoy": "超市类,批发类,慈善与社会服务类",
+      "top_transac_growth_rate_yoy": [
+        "9.73",
+        "9.11",
+        "8.71"
+      ],
+      "top_transac_decline_rate_yoy": [
+        "6.18",
+        "6.58",
+        "6.91"
+      ]
+    },
+    {
+      "customer_group": "行外高消费",
+      "transac_count_current": "1.3亿笔",
+      "transac_count_last_month": "1.29亿笔",
+      "transac_count_previous_year": "1.24亿笔",
+      "transac_count_mom_pct": 0.67,
+      "transac_count_yoy_pct": 4.54,
+      "gmv_current": "532445762699.49亿元",
+      "gmv_last_month": "548473633439.03亿元",
+      "gmv_previous_year": "555449014686.88亿元",
+      "gmv_mom_pct": -2.92,
+      "gmv_yoy_pct": -4.14,
+      "active_users_current": "877.38万人",
+      "active_users_last_month": "886.11万人",
+      "active_users_previous_year": "866.21万人",
+      "active_users_mom_pct": -0.99,
+      "active_users_yoy_pct": 1.29,
+      "top_transac_growth_industry_mom": "专业服务类,超市类,一般服务类",
+      "top_transac_decline_industry_mom": "典当拍卖信托类,大型家电专卖类,汽车销售类",
+      "top_transac_growth_rate_mom": [
+        "2.22",
+        "1.92",
+        "1.63"
+      ],
+      "top_transac_decline_rate_mom": [
+        "-2.12",
+        "-1.66",
+        "-1.60"
+      ],
+      "top_transac_growth_industry_yoy": "保险类,典当拍卖信托类,汽车销售类",
+      "top_transac_decline_industry_yoy": "批发类,超市类,慈善与社会服务类",
+      "top_transac_growth_rate_yoy": [
+        "8.97",
+        "8.36",
+        "8.23"
+      ],
+      "top_transac_decline_rate_yoy": [
+        "5.84",
+        "5.95",
+        "6.17"
+      ]
+    },
+    {
+      "customer_group": "转睡",
+      "transac_count_current": "21.4万笔",
+      "transac_count_last_month": "22.34万笔",
+      "transac_count_previous_year": "18.27万笔",
+      "transac_count_mom_pct": -4.23,
+      "transac_count_yoy_pct": 17.11,
+      "gmv_current": "46521111408.64亿元",
+      "gmv_last_month": "23045057428.03亿元",
+      "gmv_previous_year": "26318770279.14亿元",
+      "gmv_mom_pct": 101.87,
+      "gmv_yoy_pct": 76.76,
+      "active_users_current": "1.43万人",
+      "active_users_last_month": "1.4万人",
+      "active_users_previous_year": "1.25万人",
+      "active_users_mom_pct": 2.05,
+      "active_users_yoy_pct": 13.64,
+      "top_transac_growth_industry_mom": "专业服务类,超市类,一般服务类",
+      "top_transac_decline_industry_mom": "典当拍卖信托类,汽车销售类,大型家电专卖类",
+      "top_transac_growth_rate_mom": [
+        "3.34",
+        "3.03",
+        "2.73"
+      ],
+      "top_transac_decline_rate_mom": [
+        "-1.06",
+        "-0.79",
+        "-0.59"
+      ],
+      "top_transac_growth_industry_yoy": "保险类,典当拍卖信托类,加油类",
+      "top_transac_decline_industry_yoy": "批发类,超市类,慈善与社会服务类",
+      "top_transac_growth_rate_yoy": [
+        "11.06",
+        "10.44",
+        "10.03"
+      ],
+      "top_transac_decline_rate_yoy": [
+        "7.87",
+        "7.98",
+        "8.21"
+      ]
+    }
+  ],
+  "amount_area_consump_trend_descrip": "各交易金额区间消费笔数、消费金额和活跃客户数的环比、同比变化。",
+  "amount_area_consump_trend": [
+    {
+      "amount_area": "0-1999",
+      "transac_count_current": "2.71亿笔",
+      "transac_count_last_month": "2.73亿笔",
+      "transac_count_previous_year": "2.42亿笔",
+      "transac_count_mom_pct": -0.85,
+      "transac_count_yoy_pct": 11.65,
+      "gmv_current": "229.19亿元",
+      "gmv_last_month": "231.21亿元",
+      "gmv_previous_year": "235.06亿元",
+      "gmv_mom_pct": -0.88,
+      "gmv_yoy_pct": -2.5,
+      "active_users_current": "1874.99万人",
+      "active_users_last_month": "1893.64万人",
+      "active_users_previous_year": "1797.91万人",
+      "active_users_mom_pct": -0.98,
+      "active_users_yoy_pct": 4.29,
+      "top_transac_growth_industry_mom": "专业服务类,超市类,一般服务类",
+      "top_transac_decline_industry_mom": "典当拍卖信托类,汽车销售类,大型家电专卖类",
+      "top_transac_growth_rate_mom": [
+        "3.93",
+        "3.63",
+        "3.33"
+      ],
+      "top_transac_decline_rate_mom": [
+        "-0.49",
+        "-0.22",
+        "-0.01"
+      ],
+      "top_transac_growth_industry_yoy": "保险类,典当拍卖信托类,加油类",
+      "top_transac_decline_industry_yoy": "批发类,超市类,慈善与社会服务类",
+      "top_transac_growth_rate_yoy": [
+        "12.18",
+        "11.55",
+        "11.14"
+      ],
+      "top_transac_decline_rate_yoy": [
+        "8.96",
+        "9.08",
+        "9.30"
+      ]
+    },
+    {
+      "amount_area": "2000-4999",
+      "transac_count_current": "1489.96万笔",
+      "transac_count_last_month": "1507.5万笔",
+      "transac_count_previous_year": "1548.67万笔",
+      "transac_count_mom_pct": -1.16,
+      "transac_count_yoy_pct": -3.79,
+      "gmv_current": "186.26亿元",
+      "gmv_last_month": "192.07亿元",
+      "gmv_previous_year": "199.63亿元",
+      "gmv_mom_pct": -3.03,
+      "gmv_yoy_pct": -6.7,
+      "active_users_current": "391.01万人",
+      "active_users_last_month": "404.59万人",
+      "active_users_previous_year": "420.63万人",
+      "active_users_mom_pct": -3.36,
+      "active_users_yoy_pct": -7.04,
+      "top_transac_growth_industry_mom": "专业服务类,超市类,一般服务类",
+      "top_transac_decline_industry_mom": "典当拍卖信托类,汽车销售类,大型家电专卖类",
+      "top_transac_growth_rate_mom": [
+        "2.29",
+        "1.99",
+        "1.69"
+      ],
+      "top_transac_decline_rate_mom": [
+        "-2.06",
+        "-1.80",
+        "-1.60"
+      ],
+      "top_transac_growth_industry_yoy": "保险类,典当拍卖信托类,加油类",
+      "top_transac_decline_industry_yoy": "批发类,超市类,慈善与社会服务类",
+      "top_transac_growth_rate_yoy": [
+        "9.11",
+        "8.49",
+        "8.09"
+      ],
+      "top_transac_decline_rate_yoy": [
+        "5.97",
+        "6.08",
+        "6.30"
+      ]
+    },
+    {
+      "amount_area": "5000-9999",
+      "transac_count_current": "696.51万笔",
+      "transac_count_last_month": "707.58万笔",
+      "transac_count_previous_year": "724.87万笔",
+      "transac_count_mom_pct": -1.56,
+      "transac_count_yoy_pct": -3.91,
+      "gmv_current": "216.85亿元",
+      "gmv_last_month": "222.28亿元",
+      "gmv_previous_year": "228.92亿元",
+      "gmv_mom_pct": -2.44,
+      "gmv_yoy_pct": -5.27,
+      "active_users_current": "221.38万人",
+      "active_users_last_month": "226.9万人",
+      "active_users_previous_year": "236.49万人",
+      "active_users_mom_pct": -2.43,
+      "active_users_yoy_pct": -6.39,
+      "top_transac_growth_industry_mom": "专业服务类,超市类,一般服务类",
+      "top_transac_decline_industry_mom": "典当拍卖信托类,汽车销售类,大型家电专卖类",
+      "top_transac_growth_rate_mom": [
+        "1.88",
+        "1.58",
+        "1.28"
+      ],
+      "top_transac_decline_rate_mom": [
+        "-2.45",
+        "-2.19",
+        "-1.99"
+      ],
+      "top_transac_growth_industry_yoy": "保险类,典当拍卖信托类,加油类",
+      "top_transac_decline_industry_yoy": "批发类,超市类,慈善与社会服务类",
+      "top_transac_growth_rate_yoy": [
+        "8.34",
+        "7.73",
+        "7.33"
+      ],
+      "top_transac_decline_rate_yoy": [
+        "5.23",
+        "5.34",
+        "5.56"
+      ]
+    },
+    {
+      "amount_area": "10000-19999",
+      "transac_count_current": "378.22万笔",
+      "transac_count_last_month": "391.81万笔",
+      "transac_count_previous_year": "395.3万笔",
+      "transac_count_mom_pct": -3.47,
+      "transac_count_yoy_pct": -4.32,
+      "gmv_current": "218.64亿元",
+      "gmv_last_month": "227.84亿元",
+      "gmv_previous_year": "234.1亿元",
+      "gmv_mom_pct": -4.04,
+      "gmv_yoy_pct": -6.61,
+      "active_users_current": "127.85万人",
+      "active_users_last_month": "133.75万人",
+      "active_users_previous_year": "138.03万人",
+      "active_users_mom_pct": -4.41,
+      "active_users_yoy_pct": -7.38,
+      "top_transac_growth_industry_mom": "专业服务类,超市类,一般服务类",
+      "top_transac_decline_industry_mom": "典当拍卖信托类,汽车销售类,大型家电专卖类",
+      "top_transac_growth_rate_mom": [
+        "3.11",
+        "2.81",
+        "2.51"
+      ],
+      "top_transac_decline_rate_mom": [
+        "-1.27",
+        "-1.01",
+        "-0.81"
+      ],
+      "top_transac_growth_industry_yoy": "保险类,典当拍卖信托类,加油类",
+      "top_transac_decline_industry_yoy": "批发类,超市类,慈善与社会服务类",
+      "top_transac_growth_rate_yoy": [
+        "10.64",
+        "10.02",
+        "9.62"
+      ],
+      "top_transac_decline_rate_yoy": [
+        "7.47",
+        "7.58",
+        "7.80"
+      ]
+    },
+    {
+      "amount_area": "20000-49999",
+      "transac_count_current": "195.1万笔",
+      "transac_count_last_month": "200.89万笔",
+      "transac_count_previous_year": "210.59万笔",
+      "transac_count_mom_pct": -2.88,
+      "transac_count_yoy_pct": -7.36,
+      "gmv_current": "232.05亿元",
+      "gmv_last_month": "237.23亿元",
+      "gmv_previous_year": "259.74亿元",
+      "gmv_mom_pct": -2.19,
+      "gmv_yoy_pct": -10.66,
+      "active_users_current": "67.32万人",
+      "active_users_last_month": "68.96万人",
+      "active_users_previous_year": "75.04万人",
+      "active_users_mom_pct": -2.38,
+      "active_users_yoy_pct": -10.3,
+      "top_transac_growth_industry_mom": "专业服务类,超市类,一般服务类",
+      "top_transac_decline_industry_mom": "典当拍卖信托类,汽车销售类,大型家电专卖类",
+      "top_transac_growth_rate_mom": [
+        "1.06",
+        "0.76",
+        "0.47"
+      ],
+      "top_transac_decline_rate_mom": [
+        "-3.24",
+        "-2.98",
+        "-2.78"
+      ],
+      "top_transac_growth_industry_yoy": "保险类,典当拍卖信托类,加油类",
+      "top_transac_decline_industry_yoy": "批发类,超市类,慈善与社会服务类",
+      "top_transac_growth_rate_yoy": [
+        "6.80",
+        "6.20",
+        "5.81"
+      ],
+      "top_transac_decline_rate_yoy": [
+        "3.73",
+        "3.84",
+        "4.06"
+      ]
+    },
+    {
+      "amount_area": "50000+",
+      "transac_count_current": "40.31万笔",
+      "transac_count_last_month": "41.64万笔",
+      "transac_count_previous_year": "46.23万笔",
+      "transac_count_mom_pct": -3.19,
+      "transac_count_yoy_pct": -12.79,
+      "gmv_current": "122.99亿元",
+      "gmv_last_month": "113.12亿元",
+      "gmv_previous_year": "161.79亿元",
+      "gmv_mom_pct": 8.72,
+      "gmv_yoy_pct": -23.98,
+      "active_users_current": "8.64万人",
+      "active_users_last_month": "8.54万人",
+      "active_users_previous_year": "11.32万人",
+      "active_users_mom_pct": 1.14,
+      "active_users_yoy_pct": -23.75,
+      "top_transac_growth_industry_mom": "专业服务类,超市类,一般服务类",
+      "top_transac_decline_industry_mom": "典当拍卖信托类,汽车销售类,大型家电专卖类",
+      "top_transac_growth_rate_mom": [
+        "1.06",
+        "0.76",
+        "0.47"
+      ],
+      "top_transac_decline_rate_mom": [
+        "-3.24",
+        "-2.98",
+        "-2.78"
+      ],
+      "top_transac_growth_industry_yoy": "保险类,典当拍卖信托类,加油类",
+      "top_transac_decline_industry_yoy": "批发类,超市类,慈善与社会服务类",
+      "top_transac_growth_rate_yoy": [
+        "6.80",
+        "6.20",
+        "5.81"
+      ],
+      "top_transac_decline_rate_yoy": [
+        "3.73",
+        "3.84",
+        "4.06"
+      ]
+    }
+  ],
+  "cross_industry_comparison_stats": [
+    {
+      "dataset": "tier",
+      "dimension_field": "card_level",
+      "mom": {
+        "group_extremes": {
+          "M1": {
+            "top_growth_industry": "专业服务类,超市类,一般服务类",
+            "top_decline_industry": "典当拍卖信托类,汽车销售类,大型家电专卖类",
+            "top_growth_rate": [
+              "1.47",
+              "1.17",
+              "0.88"
+            ],
+            "top_decline_rate": [
+              "-2.85",
+              "-2.58",
+              "-2.39"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "专业服务类",
+                "sum_tx_cnt_growth_rate": 1.467,
+                "sum_tx_amt_diff": "126.62万元",
+                "cnt_cino_diff": "247人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 1.171,
+                "sum_tx_amt_diff": "27.3万元",
+                "cnt_cino_diff": "220人"
+              },
+              {
+                "hy_bs": "一般服务类",
+                "sum_tx_cnt_growth_rate": 0.8758,
+                "sum_tx_amt_diff": "123.97万元",
+                "cnt_cino_diff": "177人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": -2.8486,
+                "sum_tx_amt_diff": "-587.58万元",
+                "cnt_cino_diff": "-167人"
+              },
+              {
+                "hy_bs": "汽车销售类",
+                "sum_tx_cnt_growth_rate": -2.5849,
+                "sum_tx_amt_diff": "-99.55万元",
+                "cnt_cino_diff": "-266人"
+              },
+              {
+                "hy_bs": "大型家电专卖类",
+                "sum_tx_cnt_growth_rate": -2.3859,
+                "sum_tx_amt_diff": "-595.8万元",
+                "cnt_cino_diff": "-261人"
+              }
+            ]
+          },
+          "M2": {
+            "top_growth_industry": "专业服务类,超市类,一般服务类",
+            "top_decline_industry": "典当拍卖信托类,汽车销售类,大型家电专卖类",
+            "top_growth_rate": [
+              "1.47",
+              "1.17",
+              "0.87"
+            ],
+            "top_decline_rate": [
+              "-2.85",
+              "-2.58",
+              "-2.39"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "专业服务类",
+                "sum_tx_cnt_growth_rate": 1.467,
+                "sum_tx_amt_diff": "126.62万元",
+                "cnt_cino_diff": "248人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 1.171,
+                "sum_tx_amt_diff": "27.3万元",
+                "cnt_cino_diff": "219人"
+              },
+              {
+                "hy_bs": "一般服务类",
+                "sum_tx_cnt_growth_rate": 0.8738,
+                "sum_tx_amt_diff": "123.97万元",
+                "cnt_cino_diff": "176人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": -2.8486,
+                "sum_tx_amt_diff": "-587.58万元",
+                "cnt_cino_diff": "-167人"
+              },
+              {
+                "hy_bs": "汽车销售类",
+                "sum_tx_cnt_growth_rate": -2.5849,
+                "sum_tx_amt_diff": "-99.55万元",
+                "cnt_cino_diff": "-266人"
+              },
+              {
+                "hy_bs": "大型家电专卖类",
+                "sum_tx_cnt_growth_rate": -2.3859,
+                "sum_tx_amt_diff": "-595.8万元",
+                "cnt_cino_diff": "-261人"
+              }
+            ]
+          },
+          "M3": {
+            "top_growth_industry": "专业服务类,超市类,一般服务类",
+            "top_decline_industry": "典当拍卖信托类,汽车销售类,大型家电专卖类",
+            "top_growth_rate": [
+              "1.47",
+              "1.17",
+              "0.87"
+            ],
+            "top_decline_rate": [
+              "-2.85",
+              "-2.58",
+              "-2.39"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "专业服务类",
+                "sum_tx_cnt_growth_rate": 1.4685,
+                "sum_tx_amt_diff": "126.62万元",
+                "cnt_cino_diff": "247人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 1.171,
+                "sum_tx_amt_diff": "27.3万元",
+                "cnt_cino_diff": "219人"
+              },
+              {
+                "hy_bs": "一般服务类",
+                "sum_tx_cnt_growth_rate": 0.8738,
+                "sum_tx_amt_diff": "123.97万元",
+                "cnt_cino_diff": "176人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": -2.8486,
+                "sum_tx_amt_diff": "-587.58万元",
+                "cnt_cino_diff": "-167人"
+              },
+              {
+                "hy_bs": "汽车销售类",
+                "sum_tx_cnt_growth_rate": -2.5849,
+                "sum_tx_amt_diff": "-99.55万元",
+                "cnt_cino_diff": "-265人"
+              },
+              {
+                "hy_bs": "大型家电专卖类",
+                "sum_tx_cnt_growth_rate": -2.386,
+                "sum_tx_amt_diff": "-595.8万元",
+                "cnt_cino_diff": "-260人"
+              }
+            ]
+          },
+          "M4": {
+            "top_growth_industry": "专业服务类,超市类,一般服务类",
+            "top_decline_industry": "典当拍卖信托类,汽车销售类,大型家电专卖类",
+            "top_growth_rate": [
+              "1.47",
+              "1.17",
+              "0.88"
+            ],
+            "top_decline_rate": [
+              "-2.84",
+              "-2.58",
+              "-2.39"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "专业服务类",
+                "sum_tx_cnt_growth_rate": 1.4671,
+                "sum_tx_amt_diff": "126.62万元",
+                "cnt_cino_diff": "247人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 1.171,
+                "sum_tx_amt_diff": "27.3万元",
+                "cnt_cino_diff": "219人"
+              },
+              {
+                "hy_bs": "一般服务类",
+                "sum_tx_cnt_growth_rate": 0.8759,
+                "sum_tx_amt_diff": "123.97万元",
+                "cnt_cino_diff": "177人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": -2.843,
+                "sum_tx_amt_diff": "-587.58万元",
+                "cnt_cino_diff": "-167人"
+              },
+              {
+                "hy_bs": "汽车销售类",
+                "sum_tx_cnt_growth_rate": -2.5806,
+                "sum_tx_amt_diff": "-99.55万元",
+                "cnt_cino_diff": "-265人"
+              },
+              {
+                "hy_bs": "大型家电专卖类",
+                "sum_tx_cnt_growth_rate": -2.386,
+                "sum_tx_amt_diff": "-595.8万元",
+                "cnt_cino_diff": "-260人"
+              }
+            ]
+          },
+          "M5": {
+            "top_growth_industry": "专业服务类,超市类,一般服务类",
+            "top_decline_industry": "汽车销售类,大型家电专卖类,医疗、烟酒类",
+            "top_growth_rate": [
+              "2.29",
+              "1.99",
+              "1.69"
+            ],
+            "top_decline_rate": [
+              "-1.80",
+              "-1.60",
+              "-1.50"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "专业服务类",
+                "sum_tx_cnt_growth_rate": 2.2892,
+                "sum_tx_amt_diff": "511.2万元",
+                "cnt_cino_diff": "702人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 1.9903,
+                "sum_tx_amt_diff": "127.73万元",
+                "cnt_cino_diff": "654人"
+              },
+              {
+                "hy_bs": "一般服务类",
+                "sum_tx_cnt_growth_rate": 1.6917,
+                "sum_tx_amt_diff": "742.09万元",
+                "cnt_cino_diff": "565人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "汽车销售类",
+                "sum_tx_cnt_growth_rate": -1.7951,
+                "sum_tx_amt_diff": "-140.14万元",
+                "cnt_cino_diff": "-415人"
+              },
+              {
+                "hy_bs": "大型家电专卖类",
+                "sum_tx_cnt_growth_rate": -1.5953,
+                "sum_tx_amt_diff": "-805.7万元",
+                "cnt_cino_diff": "-393人"
+              },
+              {
+                "hy_bs": "医疗、烟酒类",
+                "sum_tx_cnt_growth_rate": -1.4956,
+                "sum_tx_amt_diff": "-722.27万元",
+                "cnt_cino_diff": "-447人"
+              }
+            ]
+          },
+          "M6": {
+            "top_growth_industry": "专业服务类,超市类,一般服务类",
+            "top_decline_industry": "汽车销售类,大型家电专卖类,医疗、烟酒类",
+            "top_growth_rate": [
+              "2.29",
+              "1.99",
+              "1.69"
+            ],
+            "top_decline_rate": [
+              "-1.80",
+              "-1.60",
+              "-1.50"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "专业服务类",
+                "sum_tx_cnt_growth_rate": 2.2892,
+                "sum_tx_amt_diff": "511.2万元",
+                "cnt_cino_diff": "702人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 1.9903,
+                "sum_tx_amt_diff": "127.73万元",
+                "cnt_cino_diff": "654人"
+              },
+              {
+                "hy_bs": "一般服务类",
+                "sum_tx_cnt_growth_rate": 1.6918,
+                "sum_tx_amt_diff": "742.09万元",
+                "cnt_cino_diff": "564人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "汽车销售类",
+                "sum_tx_cnt_growth_rate": -1.7951,
+                "sum_tx_amt_diff": "-140.14万元",
+                "cnt_cino_diff": "-415人"
+              },
+              {
+                "hy_bs": "大型家电专卖类",
+                "sum_tx_cnt_growth_rate": -1.5954,
+                "sum_tx_amt_diff": "-805.7万元",
+                "cnt_cino_diff": "-393人"
+              },
+              {
+                "hy_bs": "医疗、烟酒类",
+                "sum_tx_cnt_growth_rate": -1.4956,
+                "sum_tx_amt_diff": "-722.27万元",
+                "cnt_cino_diff": "-447人"
+              }
+            ]
+          },
+          "M7": {
+            "top_growth_industry": "专业服务类,超市类,一般服务类",
+            "top_decline_industry": "典当拍卖信托类,汽车销售类,大型家电专卖类",
+            "top_growth_rate": [
+              "1.06",
+              "0.76",
+              "0.47"
+            ],
+            "top_decline_rate": [
+              "-3.24",
+              "-2.98",
+              "-2.78"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "专业服务类",
+                "sum_tx_cnt_growth_rate": 1.0567,
+                "sum_tx_amt_diff": "262.67万元",
+                "cnt_cino_diff": "774人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 0.7616,
+                "sum_tx_amt_diff": "41.41万元",
+                "cnt_cino_diff": "658人"
+              },
+              {
+                "hy_bs": "一般服务类",
+                "sum_tx_cnt_growth_rate": 0.4662,
+                "sum_tx_amt_diff": "47.09万元",
+                "cnt_cino_diff": "495人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": -3.24,
+                "sum_tx_amt_diff": "-2526.5万元",
+                "cnt_cino_diff": "-707人"
+              },
+              {
+                "hy_bs": "汽车销售类",
+                "sum_tx_cnt_growth_rate": -2.979,
+                "sum_tx_amt_diff": "-434.14万元",
+                "cnt_cino_diff": "-1136人"
+              },
+              {
+                "hy_bs": "大型家电专卖类",
+                "sum_tx_cnt_growth_rate": -2.7813,
+                "sum_tx_amt_diff": "-2627.02万元",
+                "cnt_cino_diff": "-1126人"
+              }
+            ]
+          },
+          "M7+": {
+            "top_growth_industry": "专业服务类,超市类,一般服务类",
+            "top_decline_industry": "典当拍卖信托类,汽车销售类,大型家电专卖类",
+            "top_growth_rate": [
+              "1.47",
+              "1.17",
+              "0.88"
+            ],
+            "top_decline_rate": [
+              "-2.85",
+              "-2.58",
+              "-2.39"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "专业服务类",
+                "sum_tx_cnt_growth_rate": 1.4679,
+                "sum_tx_amt_diff": "206.11万元",
+                "cnt_cino_diff": "487人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 1.1712,
+                "sum_tx_amt_diff": "811.62万元",
+                "cnt_cino_diff": "3.01万人"
+              },
+              {
+                "hy_bs": "一般服务类",
+                "sum_tx_cnt_growth_rate": 0.875,
+                "sum_tx_amt_diff": "201.79万元",
+                "cnt_cino_diff": "347人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": -2.8456,
+                "sum_tx_amt_diff": "-956.38万元",
+                "cnt_cino_diff": "-329人"
+              },
+              {
+                "hy_bs": "汽车销售类",
+                "sum_tx_cnt_growth_rate": -2.5837,
+                "sum_tx_amt_diff": "-162.04万元",
+                "cnt_cino_diff": "-523人"
+              },
+              {
+                "hy_bs": "大型家电专卖类",
+                "sum_tx_cnt_growth_rate": -2.3861,
+                "sum_tx_amt_diff": "-969.84万元",
+                "cnt_cino_diff": "-513人"
+              }
+            ]
+          }
+        }
+      },
+      "yoy": {
+        "group_extremes": {
+          "M1": {
+            "top_growth_industry": "保险类,典当拍卖信托类,加油类",
+            "top_decline_industry": "批发类,超市类,慈善与社会服务类",
+            "top_growth_rate": [
+              "7.57",
+              "6.96",
+              "6.57"
+            ],
+            "top_decline_rate": [
+              "4.48",
+              "4.59",
+              "4.81"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "保险类",
+                "sum_tx_cnt_growth_rate": 7.5683,
+                "sum_tx_amt_diff": "1139.78万元",
+                "cnt_cino_diff": "736人"
+              },
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": 6.9617,
+                "sum_tx_amt_diff": "1404.28万元",
+                "cnt_cino_diff": "447人"
+              },
+              {
+                "hy_bs": "加油类",
+                "sum_tx_cnt_growth_rate": 6.569,
+                "sum_tx_amt_diff": "294.44万元",
+                "cnt_cino_diff": "873人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "批发类",
+                "sum_tx_cnt_growth_rate": 4.4799,
+                "sum_tx_amt_diff": "1486.68万元",
+                "cnt_cino_diff": "639人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 4.5882,
+                "sum_tx_amt_diff": "184.25万元",
+                "cnt_cino_diff": "705人"
+              },
+              {
+                "hy_bs": "慈善与社会服务类",
+                "sum_tx_cnt_growth_rate": 4.8052,
+                "sum_tx_amt_diff": "216.3万元",
+                "cnt_cino_diff": "653人"
+              }
+            ]
+          },
+          "M2": {
+            "top_growth_industry": "保险类,典当拍卖信托类,加油类",
+            "top_decline_industry": "批发类,超市类,慈善与社会服务类",
+            "top_growth_rate": [
+              "7.56",
+              "6.96",
+              "6.57"
+            ],
+            "top_decline_rate": [
+              "4.48",
+              "4.59",
+              "4.81"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "保险类",
+                "sum_tx_cnt_growth_rate": 7.5644,
+                "sum_tx_amt_diff": "1139.78万元",
+                "cnt_cino_diff": "736人"
+              },
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": 6.9617,
+                "sum_tx_amt_diff": "1404.28万元",
+                "cnt_cino_diff": "447人"
+              },
+              {
+                "hy_bs": "加油类",
+                "sum_tx_cnt_growth_rate": 6.5712,
+                "sum_tx_amt_diff": "294.44万元",
+                "cnt_cino_diff": "874人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "批发类",
+                "sum_tx_cnt_growth_rate": 4.4799,
+                "sum_tx_amt_diff": "1486.68万元",
+                "cnt_cino_diff": "638人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 4.5882,
+                "sum_tx_amt_diff": "184.25万元",
+                "cnt_cino_diff": "704人"
+              },
+              {
+                "hy_bs": "慈善与社会服务类",
+                "sum_tx_cnt_growth_rate": 4.8065,
+                "sum_tx_amt_diff": "216.3万元",
+                "cnt_cino_diff": "653人"
+              }
+            ]
+          },
+          "M3": {
+            "top_growth_industry": "保险类,典当拍卖信托类,加油类",
+            "top_decline_industry": "批发类,超市类,慈善与社会服务类",
+            "top_growth_rate": [
+              "7.57",
+              "6.97",
+              "6.57"
+            ],
+            "top_decline_rate": [
+              "4.48",
+              "4.59",
+              "4.81"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "保险类",
+                "sum_tx_cnt_growth_rate": 7.5686,
+                "sum_tx_amt_diff": "1139.78万元",
+                "cnt_cino_diff": "736人"
+              },
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": 6.9685,
+                "sum_tx_amt_diff": "1404.28万元",
+                "cnt_cino_diff": "448人"
+              },
+              {
+                "hy_bs": "加油类",
+                "sum_tx_cnt_growth_rate": 6.5692,
+                "sum_tx_amt_diff": "294.44万元",
+                "cnt_cino_diff": "874人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "批发类",
+                "sum_tx_cnt_growth_rate": 4.4808,
+                "sum_tx_amt_diff": "1486.68万元",
+                "cnt_cino_diff": "638人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 4.5882,
+                "sum_tx_amt_diff": "184.25万元",
+                "cnt_cino_diff": "704人"
+              },
+              {
+                "hy_bs": "慈善与社会服务类",
+                "sum_tx_cnt_growth_rate": 4.8052,
+                "sum_tx_amt_diff": "216.3万元",
+                "cnt_cino_diff": "652人"
+              }
+            ]
+          },
+          "M4": {
+            "top_growth_industry": "保险类,典当拍卖信托类,加油类",
+            "top_decline_industry": "批发类,超市类,慈善与社会服务类",
+            "top_growth_rate": [
+              "7.57",
+              "6.97",
+              "6.57"
+            ],
+            "top_decline_rate": [
+              "4.48",
+              "4.59",
+              "4.81"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "保险类",
+                "sum_tx_cnt_growth_rate": 7.5686,
+                "sum_tx_amt_diff": "1139.78万元",
+                "cnt_cino_diff": "736人"
+              },
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": 6.9685,
+                "sum_tx_amt_diff": "1404.28万元",
+                "cnt_cino_diff": "448人"
+              },
+              {
+                "hy_bs": "加油类",
+                "sum_tx_cnt_growth_rate": 6.5692,
+                "sum_tx_amt_diff": "294.44万元",
+                "cnt_cino_diff": "873人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "批发类",
+                "sum_tx_cnt_growth_rate": 4.4799,
+                "sum_tx_amt_diff": "1486.68万元",
+                "cnt_cino_diff": "638人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 4.5899,
+                "sum_tx_amt_diff": "184.25万元",
+                "cnt_cino_diff": "704人"
+              },
+              {
+                "hy_bs": "慈善与社会服务类",
+                "sum_tx_cnt_growth_rate": 4.8052,
+                "sum_tx_amt_diff": "216.3万元",
+                "cnt_cino_diff": "653人"
+              }
+            ]
+          },
+          "M5": {
+            "top_growth_industry": "保险类,加油类,旅游售票类",
+            "top_decline_industry": "批发类,超市类,慈善与社会服务类",
+            "top_growth_rate": [
+              "9.11",
+              "8.09",
+              "8.09"
+            ],
+            "top_decline_rate": [
+              "5.97",
+              "6.08",
+              "6.30"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "保险类",
+                "sum_tx_cnt_growth_rate": 9.1063,
+                "sum_tx_amt_diff": "2951.07万元",
+                "cnt_cino_diff": "1799人"
+              },
+              {
+                "hy_bs": "加油类",
+                "sum_tx_cnt_growth_rate": 8.0936,
+                "sum_tx_amt_diff": "777.96万元",
+                "cnt_cino_diff": "2175人"
+              },
+              {
+                "hy_bs": "旅游售票类",
+                "sum_tx_cnt_growth_rate": 8.0858,
+                "sum_tx_amt_diff": "958.89万元",
+                "cnt_cino_diff": "1911人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "批发类",
+                "sum_tx_cnt_growth_rate": 5.974,
+                "sum_tx_amt_diff": "4184.43万元",
+                "cnt_cino_diff": "1693人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 6.0836,
+                "sum_tx_amt_diff": "516.45万元",
+                "cnt_cino_diff": "1860人"
+              },
+              {
+                "hy_bs": "慈善与社会服务类",
+                "sum_tx_cnt_growth_rate": 6.3049,
+                "sum_tx_amt_diff": "601.47万元",
+                "cnt_cino_diff": "1710人"
+              }
+            ]
+          },
+          "M6": {
+            "top_growth_industry": "保险类,加油类,旅游售票类",
+            "top_decline_industry": "批发类,超市类,慈善与社会服务类",
+            "top_growth_rate": [
+              "9.11",
+              "8.09",
+              "8.09"
+            ],
+            "top_decline_rate": [
+              "5.97",
+              "6.08",
+              "6.30"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "保险类",
+                "sum_tx_cnt_growth_rate": 9.1063,
+                "sum_tx_amt_diff": "2951.07万元",
+                "cnt_cino_diff": "1798人"
+              },
+              {
+                "hy_bs": "加油类",
+                "sum_tx_cnt_growth_rate": 8.0936,
+                "sum_tx_amt_diff": "777.96万元",
+                "cnt_cino_diff": "2176人"
+              },
+              {
+                "hy_bs": "旅游售票类",
+                "sum_tx_cnt_growth_rate": 8.086,
+                "sum_tx_amt_diff": "958.89万元",
+                "cnt_cino_diff": "1911人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "批发类",
+                "sum_tx_cnt_growth_rate": 5.9745,
+                "sum_tx_amt_diff": "4184.43万元",
+                "cnt_cino_diff": "1693人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 6.0844,
+                "sum_tx_amt_diff": "516.45万元",
+                "cnt_cino_diff": "1860人"
+              },
+              {
+                "hy_bs": "慈善与社会服务类",
+                "sum_tx_cnt_growth_rate": 6.3042,
+                "sum_tx_amt_diff": "601.47万元",
+                "cnt_cino_diff": "1709人"
+              }
+            ]
+          },
+          "M7": {
+            "top_growth_industry": "保险类,典当拍卖信托类,加油类",
+            "top_decline_industry": "批发类,超市类,慈善与社会服务类",
+            "top_growth_rate": [
+              "6.80",
+              "6.20",
+              "5.81"
+            ],
+            "top_decline_rate": [
+              "3.73",
+              "3.84",
+              "4.06"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "保险类",
+                "sum_tx_cnt_growth_rate": 6.7982,
+                "sum_tx_amt_diff": "3794.25万元",
+                "cnt_cino_diff": "2563人"
+              },
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": 6.1994,
+                "sum_tx_amt_diff": "4630.81万元",
+                "cnt_cino_diff": "1550人"
+              },
+              {
+                "hy_bs": "加油类",
+                "sum_tx_cnt_growth_rate": 5.8074,
+                "sum_tx_amt_diff": "966.48万元",
+                "cnt_cino_diff": "3004人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "批发类",
+                "sum_tx_cnt_growth_rate": 3.7331,
+                "sum_tx_amt_diff": "1139.5万元",
+                "cnt_cino_diff": "2102人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 3.8407,
+                "sum_tx_amt_diff": "578.71万元",
+                "cnt_cino_diff": "2327人"
+              },
+              {
+                "hy_bs": "慈善与社会服务类",
+                "sum_tx_cnt_growth_rate": 4.0562,
+                "sum_tx_amt_diff": "683.58万元",
+                "cnt_cino_diff": "2170人"
+              }
+            ]
+          },
+          "M7+": {
+            "top_growth_industry": "保险类,典当拍卖信托类,加油类",
+            "top_decline_industry": "批发类,超市类,慈善与社会服务类",
+            "top_growth_rate": [
+              "7.57",
+              "6.97",
+              "6.57"
+            ],
+            "top_decline_rate": [
+              "4.48",
+              "4.59",
+              "4.81"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "保险类",
+                "sum_tx_cnt_growth_rate": 7.5681,
+                "sum_tx_amt_diff": "1855.26万元",
+                "cnt_cino_diff": "1448人"
+              },
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": 6.9664,
+                "sum_tx_amt_diff": "2285.69万元",
+                "cnt_cino_diff": "881人"
+              },
+              {
+                "hy_bs": "加油类",
+                "sum_tx_cnt_growth_rate": 6.5691,
+                "sum_tx_amt_diff": "479.27万元",
+                "cnt_cino_diff": "1719人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "批发类",
+                "sum_tx_cnt_growth_rate": 4.4803,
+                "sum_tx_amt_diff": "2419.97万元",
+                "cnt_cino_diff": "1256人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 4.5884,
+                "sum_tx_amt_diff": "5477.56万元",
+                "cnt_cino_diff": "9.66万人"
+              },
+              {
+                "hy_bs": "慈善与社会服务类",
+                "sum_tx_cnt_growth_rate": 4.8057,
+                "sum_tx_amt_diff": "352.08万元",
+                "cnt_cino_diff": "1285人"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "dataset": "amount_area",
+      "dimension_field": "amt_area",
+      "mom": {
+        "group_extremes": {
+          "0-1999": {
+            "top_growth_industry": "专业服务类,超市类,一般服务类",
+            "top_decline_industry": "典当拍卖信托类,汽车销售类,大型家电专卖类",
+            "top_growth_rate": [
+              "3.93",
+              "3.63",
+              "3.33"
+            ],
+            "top_decline_rate": [
+              "-0.49",
+              "-0.22",
+              "-0.01"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "专业服务类",
+                "sum_tx_cnt_growth_rate": 3.9324,
+                "sum_tx_amt_diff": "1999.09万元",
+                "cnt_cino_diff": "2145人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 3.6289,
+                "sum_tx_amt_diff": "536.92万元",
+                "cnt_cino_diff": "2094人"
+              },
+              {
+                "hy_bs": "一般服务类",
+                "sum_tx_cnt_growth_rate": 3.3252,
+                "sum_tx_amt_diff": "3418.63万元",
+                "cnt_cino_diff": "1918人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": -0.4866,
+                "sum_tx_amt_diff": "-180.18万元",
+                "cnt_cino_diff": "-212人"
+              },
+              {
+                "hy_bs": "汽车销售类",
+                "sum_tx_cnt_growth_rate": -0.2177,
+                "sum_tx_amt_diff": "11.79万元",
+                "cnt_cino_diff": "-253人"
+              },
+              {
+                "hy_bs": "大型家电专卖类",
+                "sum_tx_cnt_growth_rate": -0.0146,
+                "sum_tx_amt_diff": "270.44万元",
+                "cnt_cino_diff": "-165人"
+              }
+            ]
+          },
+          "10000-19999": {
+            "top_growth_industry": "专业服务类,超市类,一般服务类",
+            "top_decline_industry": "典当拍卖信托类,汽车销售类,大型家电专卖类",
+            "top_growth_rate": [
+              "3.11",
+              "2.81",
+              "2.51"
+            ],
+            "top_decline_rate": [
+              "-1.27",
+              "-1.01",
+              "-0.81"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "专业服务类",
+                "sum_tx_cnt_growth_rate": 3.1109,
+                "sum_tx_amt_diff": "1210.85万元",
+                "cnt_cino_diff": "1504人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 2.8098,
+                "sum_tx_amt_diff": "317.5万元",
+                "cnt_cino_diff": "1442人"
+              },
+              {
+                "hy_bs": "一般服务类",
+                "sum_tx_cnt_growth_rate": 2.5082,
+                "sum_tx_amt_diff": "1964.22万元",
+                "cnt_cino_diff": "1291人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": -1.2737,
+                "sum_tx_amt_diff": "-771.82万元",
+                "cnt_cino_diff": "-319人"
+              },
+              {
+                "hy_bs": "汽车销售类",
+                "sum_tx_cnt_growth_rate": -1.0065,
+                "sum_tx_amt_diff": "-108.22万元",
+                "cnt_cino_diff": "-460人"
+              },
+              {
+                "hy_bs": "大型家电专卖类",
+                "sum_tx_cnt_growth_rate": -0.8054,
+                "sum_tx_amt_diff": "-541.17万元",
+                "cnt_cino_diff": "-405人"
+              }
+            ]
+          },
+          "5000-9999": {
+            "top_growth_industry": "专业服务类,超市类,一般服务类",
+            "top_decline_industry": "典当拍卖信托类,汽车销售类,大型家电专卖类",
+            "top_growth_rate": [
+              "1.88",
+              "1.58",
+              "1.28"
+            ],
+            "top_decline_rate": [
+              "-2.45",
+              "-2.19",
+              "-1.99"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "专业服务类",
+                "sum_tx_cnt_growth_rate": 1.8783,
+                "sum_tx_amt_diff": "673.21万元",
+                "cnt_cino_diff": "1092人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 1.5807,
+                "sum_tx_amt_diff": "160.22万元",
+                "cnt_cino_diff": "997人"
+              },
+              {
+                "hy_bs": "一般服务类",
+                "sum_tx_cnt_growth_rate": 1.2834,
+                "sum_tx_amt_diff": "867.03万元",
+                "cnt_cino_diff": "837人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": -2.4528,
+                "sum_tx_amt_diff": "-1829.94万元",
+                "cnt_cino_diff": "-555人"
+              },
+              {
+                "hy_bs": "汽车销售类",
+                "sum_tx_cnt_growth_rate": -2.1899,
+                "sum_tx_amt_diff": "-304.01万元",
+                "cnt_cino_diff": "-870人"
+              },
+              {
+                "hy_bs": "大型家电专卖类",
+                "sum_tx_cnt_growth_rate": -1.9908,
+                "sum_tx_amt_diff": "-1791.1万元",
+                "cnt_cino_diff": "-841人"
+              }
+            ]
+          },
+          "2000-4999": {
+            "top_growth_industry": "专业服务类,超市类,一般服务类",
+            "top_decline_industry": "典当拍卖信托类,汽车销售类,大型家电专卖类",
+            "top_growth_rate": [
+              "2.29",
+              "1.99",
+              "1.69"
+            ],
+            "top_decline_rate": [
+              "-2.06",
+              "-1.80",
+              "-1.60"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "专业服务类",
+                "sum_tx_cnt_growth_rate": 2.2891,
+                "sum_tx_amt_diff": "921.11万元",
+                "cnt_cino_diff": "1299人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 1.9905,
+                "sum_tx_amt_diff": "230.15万元",
+                "cnt_cino_diff": "1210人"
+              },
+              {
+                "hy_bs": "一般服务类",
+                "sum_tx_cnt_growth_rate": 1.6914,
+                "sum_tx_amt_diff": "1337.14万元",
+                "cnt_cino_diff": "1045人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": -2.0605,
+                "sum_tx_amt_diff": "-1564.79万元",
+                "cnt_cino_diff": "-499人"
+              },
+              {
+                "hy_bs": "汽车销售类",
+                "sum_tx_cnt_growth_rate": -1.7957,
+                "sum_tx_amt_diff": "-252.5万元",
+                "cnt_cino_diff": "-768人"
+              },
+              {
+                "hy_bs": "大型家电专卖类",
+                "sum_tx_cnt_growth_rate": -1.5956,
+                "sum_tx_amt_diff": "-1451.75万元",
+                "cnt_cino_diff": "-727人"
+              }
+            ]
+          },
+          "20000-49999": {
+            "top_growth_industry": "专业服务类,超市类,一般服务类",
+            "top_decline_industry": "典当拍卖信托类,汽车销售类,大型家电专卖类",
+            "top_growth_rate": [
+              "1.06",
+              "0.76",
+              "0.47"
+            ],
+            "top_decline_rate": [
+              "-3.24",
+              "-2.98",
+              "-2.78"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "专业服务类",
+                "sum_tx_cnt_growth_rate": 1.0566,
+                "sum_tx_amt_diff": "234.77万元",
+                "cnt_cino_diff": "711人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 0.7617,
+                "sum_tx_amt_diff": "37.02万元",
+                "cnt_cino_diff": "604人"
+              },
+              {
+                "hy_bs": "一般服务类",
+                "sum_tx_cnt_growth_rate": 0.4665,
+                "sum_tx_amt_diff": "42.09万元",
+                "cnt_cino_diff": "455人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": -3.2394,
+                "sum_tx_amt_diff": "-2258.15万元",
+                "cnt_cino_diff": "-649人"
+              },
+              {
+                "hy_bs": "汽车销售类",
+                "sum_tx_cnt_growth_rate": -2.9784,
+                "sum_tx_amt_diff": "-388.02万元",
+                "cnt_cino_diff": "-1043人"
+              },
+              {
+                "hy_bs": "大型家电专卖类",
+                "sum_tx_cnt_growth_rate": -2.7811,
+                "sum_tx_amt_diff": "-2348.02万元",
+                "cnt_cino_diff": "-1034人"
+              }
+            ]
+          },
+          "50000+": {
+            "top_growth_industry": "专业服务类,超市类,一般服务类",
+            "top_decline_industry": "典当拍卖信托类,汽车销售类,大型家电专卖类",
+            "top_growth_rate": [
+              "1.06",
+              "0.76",
+              "0.47"
+            ],
+            "top_decline_rate": [
+              "-3.24",
+              "-2.98",
+              "-2.78"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "专业服务类",
+                "sum_tx_cnt_growth_rate": 1.0568,
+                "sum_tx_amt_diff": "189.44万元",
+                "cnt_cino_diff": "602人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 0.7618,
+                "sum_tx_amt_diff": "29.87万元",
+                "cnt_cino_diff": "512人"
+              },
+              {
+                "hy_bs": "一般服务类",
+                "sum_tx_cnt_growth_rate": 0.4667,
+                "sum_tx_amt_diff": "33.96万元",
+                "cnt_cino_diff": "385人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": -3.2404,
+                "sum_tx_amt_diff": "-1822.18万元",
+                "cnt_cino_diff": "-550人"
+              },
+              {
+                "hy_bs": "汽车销售类",
+                "sum_tx_cnt_growth_rate": -2.9778,
+                "sum_tx_amt_diff": "-313.11万元",
+                "cnt_cino_diff": "-884人"
+              },
+              {
+                "hy_bs": "大型家电专卖类",
+                "sum_tx_cnt_growth_rate": -2.781,
+                "sum_tx_amt_diff": "-1894.68万元",
+                "cnt_cino_diff": "-876人"
+              }
+            ]
+          }
+        }
+      },
+      "yoy": {
+        "group_extremes": {
+          "0-1999": {
+            "top_growth_industry": "保险类,典当拍卖信托类,加油类",
+            "top_decline_industry": "批发类,超市类,慈善与社会服务类",
+            "top_growth_rate": [
+              "12.18",
+              "11.55",
+              "11.14"
+            ],
+            "top_decline_rate": [
+              "8.96",
+              "9.08",
+              "9.30"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "保险类",
+                "sum_tx_cnt_growth_rate": 12.1821,
+                "sum_tx_amt_diff": "7964.76万元",
+                "cnt_cino_diff": "4612人"
+              },
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": 11.5535,
+                "sum_tx_amt_diff": "1.01亿元",
+                "cnt_cino_diff": "2855人"
+              },
+              {
+                "hy_bs": "加油类",
+                "sum_tx_cnt_growth_rate": 11.1414,
+                "sum_tx_amt_diff": "2150.35万元",
+                "cnt_cino_diff": "5719人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "批发类",
+                "sum_tx_cnt_growth_rate": 8.9625,
+                "sum_tx_amt_diff": "1.24亿元",
+                "cnt_cino_diff": "4798人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 9.0753,
+                "sum_tx_amt_diff": "1522.05万元",
+                "cnt_cino_diff": "5244人"
+              },
+              {
+                "hy_bs": "慈善与社会服务类",
+                "sum_tx_cnt_growth_rate": 9.3018,
+                "sum_tx_amt_diff": "1758.18万元",
+                "cnt_cino_diff": "4774人"
+              }
+            ]
+          },
+          "10000-19999": {
+            "top_growth_industry": "保险类,典当拍卖信托类,加油类",
+            "top_decline_industry": "批发类,超市类,慈善与社会服务类",
+            "top_growth_rate": [
+              "10.64",
+              "10.02",
+              "9.62"
+            ],
+            "top_decline_rate": [
+              "7.47",
+              "7.58",
+              "7.80"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "保险类",
+                "sum_tx_cnt_growth_rate": 10.6444,
+                "sum_tx_amt_diff": "5566.93万元",
+                "cnt_cino_diff": "3482人"
+              },
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": 10.0236,
+                "sum_tx_amt_diff": "7018.48万元",
+                "cnt_cino_diff": "2146人"
+              },
+              {
+                "hy_bs": "加油类",
+                "sum_tx_cnt_growth_rate": 9.6175,
+                "sum_tx_amt_diff": "1487.97万元",
+                "cnt_cino_diff": "4272人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "批发类",
+                "sum_tx_cnt_growth_rate": 7.4685,
+                "sum_tx_amt_diff": "8332.96万元",
+                "cnt_cino_diff": "3472人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 7.5797,
+                "sum_tx_amt_diff": "1025.89万元",
+                "cnt_cino_diff": "3803人"
+              },
+              {
+                "hy_bs": "慈善与社会服务类",
+                "sum_tx_cnt_growth_rate": 7.8031,
+                "sum_tx_amt_diff": "1188.93万元",
+                "cnt_cino_diff": "3476人"
+              }
+            ]
+          },
+          "5000-9999": {
+            "top_growth_industry": "保险类,典当拍卖信托类,加油类",
+            "top_decline_industry": "批发类,超市类,慈善与社会服务类",
+            "top_growth_rate": [
+              "8.34",
+              "7.73",
+              "7.33"
+            ],
+            "top_decline_rate": [
+              "5.23",
+              "5.34",
+              "5.56"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "保险类",
+                "sum_tx_cnt_growth_rate": 8.337,
+                "sum_tx_amt_diff": "4641.21万元",
+                "cnt_cino_diff": "2992人"
+              },
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": 7.7303,
+                "sum_tx_amt_diff": "5761.53万元",
+                "cnt_cino_diff": "1827人"
+              },
+              {
+                "hy_bs": "加油类",
+                "sum_tx_cnt_growth_rate": 7.3313,
+                "sum_tx_amt_diff": "1212.47万元",
+                "cnt_cino_diff": "3588人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "批发类",
+                "sum_tx_cnt_growth_rate": 5.2273,
+                "sum_tx_amt_diff": "6343.64万元",
+                "cnt_cino_diff": "2715人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 5.3363,
+                "sum_tx_amt_diff": "784.33万元",
+                "cnt_cino_diff": "2988人"
+              },
+              {
+                "hy_bs": "慈善与社会服务类",
+                "sum_tx_cnt_growth_rate": 5.5552,
+                "sum_tx_amt_diff": "916.59万元",
+                "cnt_cino_diff": "2757人"
+              }
+            ]
+          },
+          "2000-4999": {
+            "top_growth_industry": "保险类,典当拍卖信托类,加油类",
+            "top_decline_industry": "批发类,超市类,慈善与社会服务类",
+            "top_growth_rate": [
+              "9.11",
+              "8.49",
+              "8.09"
+            ],
+            "top_decline_rate": [
+              "5.97",
+              "6.08",
+              "6.30"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "保险类",
+                "sum_tx_cnt_growth_rate": 9.1058,
+                "sum_tx_amt_diff": "5317.42万元",
+                "cnt_cino_diff": "3328人"
+              },
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": 8.4941,
+                "sum_tx_amt_diff": "6641.31万元",
+                "cnt_cino_diff": "2039人"
+              },
+              {
+                "hy_bs": "加油类",
+                "sum_tx_cnt_growth_rate": 8.0933,
+                "sum_tx_amt_diff": "1401.74万元",
+                "cnt_cino_diff": "4026人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "批发类",
+                "sum_tx_cnt_growth_rate": 5.9742,
+                "sum_tx_amt_diff": "7539.73万元",
+                "cnt_cino_diff": "3134人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 6.0843,
+                "sum_tx_amt_diff": "930.57万元",
+                "cnt_cino_diff": "3442人"
+              },
+              {
+                "hy_bs": "慈善与社会服务类",
+                "sum_tx_cnt_growth_rate": 6.3044,
+                "sum_tx_amt_diff": "1083.75万元",
+                "cnt_cino_diff": "3164人"
+              }
+            ]
+          },
+          "20000-49999": {
+            "top_growth_industry": "保险类,典当拍卖信托类,加油类",
+            "top_decline_industry": "批发类,超市类,慈善与社会服务类",
+            "top_growth_rate": [
+              "6.80",
+              "6.20",
+              "5.81"
+            ],
+            "top_decline_rate": [
+              "3.73",
+              "3.84",
+              "4.06"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "保险类",
+                "sum_tx_cnt_growth_rate": 6.7985,
+                "sum_tx_amt_diff": "3391.27万元",
+                "cnt_cino_diff": "2353人"
+              },
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": 6.2003,
+                "sum_tx_amt_diff": "4138.96万元",
+                "cnt_cino_diff": "1424人"
+              },
+              {
+                "hy_bs": "加油类",
+                "sum_tx_cnt_growth_rate": 5.8075,
+                "sum_tx_amt_diff": "863.85万元",
+                "cnt_cino_diff": "2759人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "批发类",
+                "sum_tx_cnt_growth_rate": 3.7331,
+                "sum_tx_amt_diff": "4159.85万元",
+                "cnt_cino_diff": "1930人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 3.8405,
+                "sum_tx_amt_diff": "517.25万元",
+                "cnt_cino_diff": "2137人"
+              },
+              {
+                "hy_bs": "慈善与社会服务类",
+                "sum_tx_cnt_growth_rate": 4.0561,
+                "sum_tx_amt_diff": "610.98万元",
+                "cnt_cino_diff": "1992人"
+              }
+            ]
+          },
+          "50000+": {
+            "top_growth_industry": "保险类,典当拍卖信托类,加油类",
+            "top_decline_industry": "批发类,超市类,慈善与社会服务类",
+            "top_growth_rate": [
+              "6.80",
+              "6.20",
+              "5.81"
+            ],
+            "top_decline_rate": [
+              "3.73",
+              "3.84",
+              "4.06"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "保险类",
+                "sum_tx_cnt_growth_rate": 6.7984,
+                "sum_tx_amt_diff": "2736.55万元",
+                "cnt_cino_diff": "1993人"
+              },
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": 6.2004,
+                "sum_tx_amt_diff": "3339.87万元",
+                "cnt_cino_diff": "1206人"
+              },
+              {
+                "hy_bs": "加油类",
+                "sum_tx_cnt_growth_rate": 5.8071,
+                "sum_tx_amt_diff": "697.04万元",
+                "cnt_cino_diff": "2337人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "批发类",
+                "sum_tx_cnt_growth_rate": 3.7331,
+                "sum_tx_amt_diff": "3356.68万元",
+                "cnt_cino_diff": "1635人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 3.8406,
+                "sum_tx_amt_diff": "417.38万元",
+                "cnt_cino_diff": "1810人"
+              },
+              {
+                "hy_bs": "慈善与社会服务类",
+                "sum_tx_cnt_growth_rate": 4.0561,
+                "sum_tx_amt_diff": "493.02万元",
+                "cnt_cino_diff": "1688人"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "dataset": "customer_group",
+      "dimension_field": "cust_group_flag",
+      "mom": {
+        "group_extremes": {
+          "行内高消费": {
+            "top_growth_industry": "专业服务类,超市类,一般服务类",
+            "top_decline_industry": "典当拍卖信托类,汽车销售类,大型家电专卖类",
+            "top_growth_rate": [
+              "2.63",
+              "2.05",
+              "2.03"
+            ],
+            "top_decline_rate": [
+              "-1.74",
+              "-1.47",
+              "-1.19"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "专业服务类",
+                "sum_tx_cnt_growth_rate": 2.6285,
+                "sum_tx_amt_diff": "4641.41万元",
+                "cnt_cino_diff": "6310人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 2.0479,
+                "sum_tx_amt_diff": "1375.38万元",
+                "cnt_cino_diff": "1.96万人"
+              },
+              {
+                "hy_bs": "一般服务类",
+                "sum_tx_cnt_growth_rate": 2.0289,
+                "sum_tx_amt_diff": "7140.77万元",
+                "cnt_cino_diff": "5238人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": -1.735,
+                "sum_tx_amt_diff": "-5376.53万元",
+                "cnt_cino_diff": "-1912人"
+              },
+              {
+                "hy_bs": "汽车销售类",
+                "sum_tx_cnt_growth_rate": -1.4696,
+                "sum_tx_amt_diff": "-835.71万元",
+                "cnt_cino_diff": "-2880人"
+              },
+              {
+                "hy_bs": "大型家电专卖类",
+                "sum_tx_cnt_growth_rate": -1.1865,
+                "sum_tx_amt_diff": "-3398.6万元",
+                "cnt_cino_diff": "-2033人"
+              }
+            ]
+          },
+          "行外高消费": {
+            "top_growth_industry": "专业服务类,超市类,一般服务类",
+            "top_decline_industry": "典当拍卖信托类,大型家电专卖类,汽车销售类",
+            "top_growth_rate": [
+              "2.22",
+              "1.92",
+              "1.63"
+            ],
+            "top_decline_rate": [
+              "-2.12",
+              "-1.66",
+              "-1.60"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "专业服务类",
+                "sum_tx_cnt_growth_rate": 2.2225,
+                "sum_tx_amt_diff": "3236.83万元",
+                "cnt_cino_diff": "4790人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 1.9239,
+                "sum_tx_amt_diff": "802.26万元",
+                "cnt_cino_diff": "4450人"
+              },
+              {
+                "hy_bs": "一般服务类",
+                "sum_tx_cnt_growth_rate": 1.6254,
+                "sum_tx_amt_diff": "4609.24万元",
+                "cnt_cino_diff": "3829人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": -2.1239,
+                "sum_tx_amt_diff": "-6056.49万元",
+                "cnt_cino_diff": "-1925人"
+              },
+              {
+                "hy_bs": "大型家电专卖类",
+                "sum_tx_cnt_growth_rate": -1.6595,
+                "sum_tx_amt_diff": "-5694.88万元",
+                "cnt_cino_diff": "-2824人"
+              },
+              {
+                "hy_bs": "汽车销售类",
+                "sum_tx_cnt_growth_rate": -1.5995,
+                "sum_tx_amt_diff": "-658.02万元",
+                "cnt_cino_diff": "-1951人"
+              }
+            ]
+          },
+          "借记卡高消费": {
+            "top_growth_industry": "超市类,一般服务类,保险类",
+            "top_decline_industry": "典当拍卖信托类,汽车销售类,大型家电专卖类",
+            "top_growth_rate": [
+              "1.99",
+              "1.69",
+              "1.49"
+            ],
+            "top_decline_rate": [
+              "-2.06",
+              "-1.80",
+              "-1.60"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 1.9905,
+                "sum_tx_amt_diff": "138.84万元",
+                "cnt_cino_diff": "819人"
+              },
+              {
+                "hy_bs": "一般服务类",
+                "sum_tx_cnt_growth_rate": 1.6916,
+                "sum_tx_amt_diff": "806.66万元",
+                "cnt_cino_diff": "707人"
+              },
+              {
+                "hy_bs": "保险类",
+                "sum_tx_cnt_growth_rate": 1.4917,
+                "sum_tx_amt_diff": "435.71万元",
+                "cnt_cino_diff": "419人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": -2.0609,
+                "sum_tx_amt_diff": "-944.02万元",
+                "cnt_cino_diff": "-338人"
+              },
+              {
+                "hy_bs": "汽车销售类",
+                "sum_tx_cnt_growth_rate": -1.7962,
+                "sum_tx_amt_diff": "-152.33万元",
+                "cnt_cino_diff": "-520人"
+              },
+              {
+                "hy_bs": "大型家电专卖类",
+                "sum_tx_cnt_growth_rate": -1.5957,
+                "sum_tx_amt_diff": "-875.79万元",
+                "cnt_cino_diff": "-492人"
+              }
+            ]
+          },
+          "浅睡": {
+            "top_growth_industry": "专业服务类,超市类,一般服务类",
+            "top_decline_industry": "典当拍卖信托类,汽车销售类,大型家电专卖类",
+            "top_growth_rate": [
+              "3.04",
+              "2.74",
+              "2.44"
+            ],
+            "top_decline_rate": [
+              "-1.34",
+              "-1.07",
+              "-0.87"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "专业服务类",
+                "sum_tx_cnt_growth_rate": 3.045,
+                "sum_tx_amt_diff": "4386.34万元",
+                "cnt_cino_diff": "5568人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 2.7441,
+                "sum_tx_amt_diff": "1147.77万元",
+                "cnt_cino_diff": "5328人"
+              },
+              {
+                "hy_bs": "一般服务类",
+                "sum_tx_cnt_growth_rate": 2.4432,
+                "sum_tx_amt_diff": "7082.55万元",
+                "cnt_cino_diff": "4762人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": -1.336,
+                "sum_tx_amt_diff": "-3001.08万元",
+                "cnt_cino_diff": "-1241人"
+              },
+              {
+                "hy_bs": "汽车销售类",
+                "sum_tx_cnt_growth_rate": -1.0699,
+                "sum_tx_amt_diff": "-427.72万元",
+                "cnt_cino_diff": "-1803人"
+              },
+              {
+                "hy_bs": "大型家电专卖类",
+                "sum_tx_cnt_growth_rate": -0.8685,
+                "sum_tx_amt_diff": "-2178.64万元",
+                "cnt_cino_diff": "-1598人"
+              }
+            ]
+          },
+          "转睡": {
+            "top_growth_industry": "专业服务类,超市类,一般服务类",
+            "top_decline_industry": "典当拍卖信托类,汽车销售类,大型家电专卖类",
+            "top_growth_rate": [
+              "3.34",
+              "3.03",
+              "2.73"
+            ],
+            "top_decline_rate": [
+              "-1.06",
+              "-0.79",
+              "-0.59"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "专业服务类",
+                "sum_tx_cnt_growth_rate": 3.3353,
+                "sum_tx_amt_diff": "2168.81万元",
+                "cnt_cino_diff": "3081人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 3.0334,
+                "sum_tx_amt_diff": "573.31万元",
+                "cnt_cino_diff": "2971人"
+              },
+              {
+                "hy_bs": "一般服务类",
+                "sum_tx_cnt_growth_rate": 2.7318,
+                "sum_tx_amt_diff": "3581.97万元",
+                "cnt_cino_diff": "2679人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": -1.0588,
+                "sum_tx_amt_diff": "-985.7万元",
+                "cnt_cino_diff": "-544人"
+              },
+              {
+                "hy_bs": "汽车销售类",
+                "sum_tx_cnt_growth_rate": -0.791,
+                "sum_tx_amt_diff": "-124.77万元",
+                "cnt_cino_diff": "-762人"
+              },
+              {
+                "hy_bs": "大型家电专卖类",
+                "sum_tx_cnt_growth_rate": -0.5895,
+                "sum_tx_amt_diff": "-547.27万元",
+                "cnt_cino_diff": "-644人"
+              }
+            ]
+          }
+        }
+      },
+      "yoy": {
+        "group_extremes": {
+          "行内高消费": {
+            "top_growth_industry": "保险类,典当拍卖信托类,加油类",
+            "top_decline_industry": "超市类,批发类,慈善与社会服务类",
+            "top_growth_rate": [
+              "9.73",
+              "9.11",
+              "8.71"
+            ],
+            "top_decline_rate": [
+              "6.18",
+              "6.58",
+              "6.91"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "保险类",
+                "sum_tx_cnt_growth_rate": 9.7278,
+                "sum_tx_amt_diff": "2.4亿元",
+                "cnt_cino_diff": "1.54万人"
+              },
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": 9.1129,
+                "sum_tx_amt_diff": "3.01亿元",
+                "cnt_cino_diff": "9472人"
+              },
+              {
+                "hy_bs": "加油类",
+                "sum_tx_cnt_growth_rate": 8.7095,
+                "sum_tx_amt_diff": "6360.84万元",
+                "cnt_cino_diff": "1.88万人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 6.1791,
+                "sum_tx_amt_diff": "5208.16万元",
+                "cnt_cino_diff": "5.72万人"
+              },
+              {
+                "hy_bs": "批发类",
+                "sum_tx_cnt_growth_rate": 6.5782,
+                "sum_tx_amt_diff": "3.48亿元",
+                "cnt_cino_diff": "1.49万人"
+              },
+              {
+                "hy_bs": "慈善与社会服务类",
+                "sum_tx_cnt_growth_rate": 6.9103,
+                "sum_tx_amt_diff": "4991.22万元",
+                "cnt_cino_diff": "1.5万人"
+              }
+            ]
+          },
+          "行外高消费": {
+            "top_growth_industry": "保险类,典当拍卖信托类,汽车销售类",
+            "top_decline_industry": "批发类,超市类,慈善与社会服务类",
+            "top_growth_rate": [
+              "8.97",
+              "8.36",
+              "8.23"
+            ],
+            "top_decline_rate": [
+              "5.84",
+              "5.95",
+              "6.17"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "保险类",
+                "sum_tx_cnt_growth_rate": 8.9699,
+                "sum_tx_amt_diff": "1.93亿元",
+                "cnt_cino_diff": "1.24万人"
+              },
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": 8.3586,
+                "sum_tx_amt_diff": "2.4亿元",
+                "cnt_cino_diff": "7583人"
+              },
+              {
+                "hy_bs": "汽车销售类",
+                "sum_tx_cnt_growth_rate": 8.2264,
+                "sum_tx_amt_diff": "3464.56万元",
+                "cnt_cino_diff": "9481人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "批发类",
+                "sum_tx_cnt_growth_rate": 5.8417,
+                "sum_tx_amt_diff": "2.71亿元",
+                "cnt_cino_diff": "1.16万人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 5.9513,
+                "sum_tx_amt_diff": "3347.38万元",
+                "cnt_cino_diff": "1.27万人"
+              },
+              {
+                "hy_bs": "慈善与社会服务类",
+                "sum_tx_cnt_growth_rate": 6.1714,
+                "sum_tx_amt_diff": "3901.21万元",
+                "cnt_cino_diff": "1.17万人"
+              }
+            ]
+          },
+          "借记卡高消费": {
+            "top_growth_industry": "保险类,典当拍卖信托类,旅游售票类",
+            "top_decline_industry": "批发类,超市类,慈善与社会服务类",
+            "top_growth_rate": [
+              "9.11",
+              "8.49",
+              "8.09"
+            ],
+            "top_decline_rate": [
+              "5.97",
+              "6.08",
+              "6.30"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "保险类",
+                "sum_tx_cnt_growth_rate": 9.1055,
+                "sum_tx_amt_diff": "3207.82万元",
+                "cnt_cino_diff": "2252人"
+              },
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": 8.4944,
+                "sum_tx_amt_diff": "4006.61万元",
+                "cnt_cino_diff": "1380人"
+              },
+              {
+                "hy_bs": "旅游售票类",
+                "sum_tx_cnt_growth_rate": 8.085,
+                "sum_tx_amt_diff": "1042.32万元",
+                "cnt_cino_diff": "2393人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "批发类",
+                "sum_tx_cnt_growth_rate": 5.9743,
+                "sum_tx_amt_diff": "4548.52万元",
+                "cnt_cino_diff": "2121人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 6.0838,
+                "sum_tx_amt_diff": "561.39万元",
+                "cnt_cino_diff": "2330人"
+              },
+              {
+                "hy_bs": "慈善与社会服务类",
+                "sum_tx_cnt_growth_rate": 6.3042,
+                "sum_tx_amt_diff": "653.8万元",
+                "cnt_cino_diff": "2141人"
+              }
+            ]
+          },
+          "浅睡": {
+            "top_growth_industry": "保险类,旅游售票类,典当拍卖信托类",
+            "top_decline_industry": "批发类,超市类,慈善与社会服务类",
+            "top_growth_rate": [
+              "10.51",
+              "10.38",
+              "9.89"
+            ],
+            "top_decline_rate": [
+              "7.33",
+              "7.44",
+              "7.67"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "保险类",
+                "sum_tx_cnt_growth_rate": 10.5054,
+                "sum_tx_amt_diff": "2.04亿元",
+                "cnt_cino_diff": "1.3万人"
+              },
+              {
+                "hy_bs": "旅游售票类",
+                "sum_tx_cnt_growth_rate": 10.376,
+                "sum_tx_amt_diff": "5596.23万元",
+                "cnt_cino_diff": "1.16万人"
+              },
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": 9.8862,
+                "sum_tx_amt_diff": "2.56亿元",
+                "cnt_cino_diff": "7985人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "批发类",
+                "sum_tx_cnt_growth_rate": 7.3332,
+                "sum_tx_amt_diff": "3.04亿元",
+                "cnt_cino_diff": "1.29万人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 7.4444,
+                "sum_tx_amt_diff": "3738.81万元",
+                "cnt_cino_diff": "1.41万人"
+              },
+              {
+                "hy_bs": "慈善与社会服务类",
+                "sum_tx_cnt_growth_rate": 7.6676,
+                "sum_tx_amt_diff": "4334.4万元",
+                "cnt_cino_diff": "1.29万人"
+              }
+            ]
+          },
+          "转睡": {
+            "top_growth_industry": "保险类,典当拍卖信托类,加油类",
+            "top_decline_industry": "批发类,超市类,慈善与社会服务类",
+            "top_growth_rate": [
+              "11.06",
+              "10.44",
+              "10.03"
+            ],
+            "top_decline_rate": [
+              "7.87",
+              "7.98",
+              "8.21"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "保险类",
+                "sum_tx_cnt_growth_rate": 11.0595,
+                "sum_tx_amt_diff": "9523.11万元",
+                "cnt_cino_diff": "6973人"
+              },
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": 10.4362,
+                "sum_tx_amt_diff": "1.2亿元",
+                "cnt_cino_diff": "4304人"
+              },
+              {
+                "hy_bs": "加油类",
+                "sum_tx_cnt_growth_rate": 10.0285,
+                "sum_tx_amt_diff": "2553.11万元",
+                "cnt_cino_diff": "8581人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "批发类",
+                "sum_tx_cnt_growth_rate": 7.8716,
+                "sum_tx_amt_diff": "1.44亿元",
+                "cnt_cino_diff": "7042人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 7.9834,
+                "sum_tx_amt_diff": "1774.41万元",
+                "cnt_cino_diff": "7707人"
+              },
+              {
+                "hy_bs": "慈善与社会服务类",
+                "sum_tx_cnt_growth_rate": 8.2078,
+                "sum_tx_amt_diff": "2054.37万元",
+                "cnt_cino_diff": "7036人"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "dataset": "generation",
+      "dimension_field": "age_area",
+      "mom": {
+        "group_extremes": {
+          "90后 (1990-1999)": {
+            "top_growth_industry": "专业服务类,超市类,一般服务类",
+            "top_decline_industry": "典当拍卖信托类,汽车销售类,大型家电专卖类",
+            "top_growth_rate": [
+              "2.29",
+              "1.99",
+              "1.69"
+            ],
+            "top_decline_rate": [
+              "-2.06",
+              "-1.80",
+              "-1.60"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "专业服务类",
+                "sum_tx_cnt_growth_rate": 2.289,
+                "sum_tx_amt_diff": "945.31万元",
+                "cnt_cino_diff": "1324人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 1.9902,
+                "sum_tx_amt_diff": "236.2万元",
+                "cnt_cino_diff": "1234人"
+              },
+              {
+                "hy_bs": "一般服务类",
+                "sum_tx_cnt_growth_rate": 1.6915,
+                "sum_tx_amt_diff": "1372.28万元",
+                "cnt_cino_diff": "1066人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": -2.06,
+                "sum_tx_amt_diff": "-1605.9万元",
+                "cnt_cino_diff": "-509人"
+              },
+              {
+                "hy_bs": "汽车销售类",
+                "sum_tx_cnt_growth_rate": -1.7951,
+                "sum_tx_amt_diff": "-259.15万元",
+                "cnt_cino_diff": "-783人"
+              },
+              {
+                "hy_bs": "大型家电专卖类",
+                "sum_tx_cnt_growth_rate": -1.5954,
+                "sum_tx_amt_diff": "-1489.9万元",
+                "cnt_cino_diff": "-742人"
+              }
+            ]
+          },
+          "70后及以上 (银发族)": {
+            "top_growth_industry": "专业服务类,超市类,一般服务类",
+            "top_decline_industry": "典当拍卖信托类,汽车销售类,大型家电专卖类",
+            "top_growth_rate": [
+              "1.47",
+              "1.17",
+              "0.87"
+            ],
+            "top_decline_rate": [
+              "-2.85",
+              "-2.58",
+              "-2.39"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "专业服务类",
+                "sum_tx_cnt_growth_rate": 1.4678,
+                "sum_tx_amt_diff": "500.75万元",
+                "cnt_cino_diff": "981人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 1.1713,
+                "sum_tx_amt_diff": "107.97万元",
+                "cnt_cino_diff": "870人"
+              },
+              {
+                "hy_bs": "一般服务类",
+                "sum_tx_cnt_growth_rate": 0.8748,
+                "sum_tx_amt_diff": "490.27万元",
+                "cnt_cino_diff": "700人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": -2.847,
+                "sum_tx_amt_diff": "-2323.68万元",
+                "cnt_cino_diff": "-663人"
+              },
+              {
+                "hy_bs": "汽车销售类",
+                "sum_tx_cnt_growth_rate": -2.5843,
+                "sum_tx_amt_diff": "-393.7万元",
+                "cnt_cino_diff": "-1053人"
+              },
+              {
+                "hy_bs": "大型家电专卖类",
+                "sum_tx_cnt_growth_rate": -2.3857,
+                "sum_tx_amt_diff": "-2356.29万元",
+                "cnt_cino_diff": "-1033人"
+              }
+            ]
+          },
+          "00后 (2000年后)": {
+            "top_growth_industry": "专业服务类,超市类,一般服务类",
+            "top_decline_industry": "典当拍卖信托类,汽车销售类,大型家电专卖类",
+            "top_growth_rate": [
+              "3.93",
+              "3.63",
+              "3.33"
+            ],
+            "top_decline_rate": [
+              "-0.49",
+              "-0.22",
+              "-0.01"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "专业服务类",
+                "sum_tx_cnt_growth_rate": 3.9325,
+                "sum_tx_amt_diff": "1499.05万元",
+                "cnt_cino_diff": "1729人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 3.6287,
+                "sum_tx_amt_diff": "402.62万元",
+                "cnt_cino_diff": "1688人"
+              },
+              {
+                "hy_bs": "一般服务类",
+                "sum_tx_cnt_growth_rate": 3.3251,
+                "sum_tx_amt_diff": "2563.55万元",
+                "cnt_cino_diff": "1545人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": -0.4874,
+                "sum_tx_amt_diff": "-135.12万元",
+                "cnt_cino_diff": "-171人"
+              },
+              {
+                "hy_bs": "汽车销售类",
+                "sum_tx_cnt_growth_rate": -0.2175,
+                "sum_tx_amt_diff": "8.84万元",
+                "cnt_cino_diff": "-204人"
+              },
+              {
+                "hy_bs": "大型家电专卖类",
+                "sum_tx_cnt_growth_rate": -0.0148,
+                "sum_tx_amt_diff": "202.8万元",
+                "cnt_cino_diff": "-133人"
+              }
+            ]
+          },
+          "80后 (1980-1989)": {
+            "top_growth_industry": "专业服务类,超市类,一般服务类",
+            "top_decline_industry": "典当拍卖信托类,汽车销售类,大型家电专卖类",
+            "top_growth_rate": [
+              "3.11",
+              "2.81",
+              "2.51"
+            ],
+            "top_decline_rate": [
+              "-1.27",
+              "-1.01",
+              "-0.81"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "专业服务类",
+                "sum_tx_cnt_growth_rate": 3.1109,
+                "sum_tx_amt_diff": "1415.07万元",
+                "cnt_cino_diff": "1691人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 2.8096,
+                "sum_tx_amt_diff": "371.05万元",
+                "cnt_cino_diff": "1621人"
+              },
+              {
+                "hy_bs": "一般服务类",
+                "sum_tx_cnt_growth_rate": 2.5084,
+                "sum_tx_amt_diff": "2295.51万元",
+                "cnt_cino_diff": "1451人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": -1.2731,
+                "sum_tx_amt_diff": "-901.99万元",
+                "cnt_cino_diff": "-359人"
+              },
+              {
+                "hy_bs": "汽车销售类",
+                "sum_tx_cnt_growth_rate": -1.007,
+                "sum_tx_amt_diff": "-126.47万元",
+                "cnt_cino_diff": "-517人"
+              },
+              {
+                "hy_bs": "大型家电专卖类",
+                "sum_tx_cnt_growth_rate": -0.8051,
+                "sum_tx_amt_diff": "-632.45万元",
+                "cnt_cino_diff": "-455人"
+              }
+            ]
+          }
+        }
+      },
+      "yoy": {
+        "group_extremes": {
+          "90后 (1990-1999)": {
+            "top_growth_industry": "保险类,典当拍卖信托类,加油类",
+            "top_decline_industry": "批发类,超市类,慈善与社会服务类",
+            "top_growth_rate": [
+              "9.11",
+              "8.49",
+              "8.09"
+            ],
+            "top_decline_rate": [
+              "5.97",
+              "6.08",
+              "6.30"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "保险类",
+                "sum_tx_cnt_growth_rate": 9.1059,
+                "sum_tx_amt_diff": "5457.26万元",
+                "cnt_cino_diff": "3393人"
+              },
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": 8.4948,
+                "sum_tx_amt_diff": "6815.77万元",
+                "cnt_cino_diff": "2079人"
+              },
+              {
+                "hy_bs": "加油类",
+                "sum_tx_cnt_growth_rate": 8.0932,
+                "sum_tx_amt_diff": "1438.61万元",
+                "cnt_cino_diff": "4105人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "批发类",
+                "sum_tx_cnt_growth_rate": 5.9743,
+                "sum_tx_amt_diff": "7738.02万元",
+                "cnt_cino_diff": "3195人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 6.0843,
+                "sum_tx_amt_diff": "955.03万元",
+                "cnt_cino_diff": "3509人"
+              },
+              {
+                "hy_bs": "慈善与社会服务类",
+                "sum_tx_cnt_growth_rate": 6.3043,
+                "sum_tx_amt_diff": "1112.24万元",
+                "cnt_cino_diff": "3226人"
+              }
+            ]
+          },
+          "70后及以上 (银发族)": {
+            "top_growth_industry": "保险类,典当拍卖信托类,加油类",
+            "top_decline_industry": "批发类,超市类,慈善与社会服务类",
+            "top_growth_rate": [
+              "7.57",
+              "6.96",
+              "6.57"
+            ],
+            "top_decline_rate": [
+              "4.48",
+              "4.59",
+              "4.81"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "保险类",
+                "sum_tx_cnt_growth_rate": 7.568,
+                "sum_tx_amt_diff": "4507.43万元",
+                "cnt_cino_diff": "2919人"
+              },
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": 6.9641,
+                "sum_tx_amt_diff": "5553.43万元",
+                "cnt_cino_diff": "1775人"
+              },
+              {
+                "hy_bs": "加油类",
+                "sum_tx_cnt_growth_rate": 6.5695,
+                "sum_tx_amt_diff": "1164.44万元",
+                "cnt_cino_diff": "3464人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "批发类",
+                "sum_tx_cnt_growth_rate": 4.4802,
+                "sum_tx_amt_diff": "5879.49万元",
+                "cnt_cino_diff": "2532人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 4.5885,
+                "sum_tx_amt_diff": "728.68万元",
+                "cnt_cino_diff": "2793人"
+              },
+              {
+                "hy_bs": "慈善与社会服务类",
+                "sum_tx_cnt_growth_rate": 4.8058,
+                "sum_tx_amt_diff": "855.41万元",
+                "cnt_cino_diff": "2589人"
+              }
+            ]
+          },
+          "00后 (2000年后)": {
+            "top_growth_industry": "保险类,典当拍卖信托类,加油类",
+            "top_decline_industry": "批发类,超市类,慈善与社会服务类",
+            "top_growth_rate": [
+              "12.18",
+              "11.55",
+              "11.14"
+            ],
+            "top_decline_rate": [
+              "8.96",
+              "9.08",
+              "9.30"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "保险类",
+                "sum_tx_cnt_growth_rate": 12.1829,
+                "sum_tx_amt_diff": "5972.5万元",
+                "cnt_cino_diff": "3717人"
+              },
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": 11.5544,
+                "sum_tx_amt_diff": "7581.58万元",
+                "cnt_cino_diff": "2301人"
+              },
+              {
+                "hy_bs": "加油类",
+                "sum_tx_cnt_growth_rate": 11.1413,
+                "sum_tx_amt_diff": "1612.46万元",
+                "cnt_cino_diff": "4609人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "批发类",
+                "sum_tx_cnt_growth_rate": 8.9624,
+                "sum_tx_amt_diff": "9286.7万元",
+                "cnt_cino_diff": "3866人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 9.0753,
+                "sum_tx_amt_diff": "1141.34万元",
+                "cnt_cino_diff": "4226人"
+              },
+              {
+                "hy_bs": "慈善与社会服务类",
+                "sum_tx_cnt_growth_rate": 9.3017,
+                "sum_tx_amt_diff": "1318.4万元",
+                "cnt_cino_diff": "3847人"
+              }
+            ]
+          },
+          "80后 (1980-1989)": {
+            "top_growth_industry": "保险类,典当拍卖信托类,加油类",
+            "top_decline_industry": "批发类,超市类,慈善与社会服务类",
+            "top_growth_rate": [
+              "10.64",
+              "10.02",
+              "9.62"
+            ],
+            "top_decline_rate": [
+              "7.47",
+              "7.58",
+              "7.80"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "保险类",
+                "sum_tx_cnt_growth_rate": 10.6442,
+                "sum_tx_amt_diff": "6505.92万元",
+                "cnt_cino_diff": "3915人"
+              },
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": 10.0234,
+                "sum_tx_amt_diff": "8202.22万元",
+                "cnt_cino_diff": "2413人"
+              },
+              {
+                "hy_bs": "加油类",
+                "sum_tx_cnt_growth_rate": 9.6172,
+                "sum_tx_amt_diff": "1738.93万元",
+                "cnt_cino_diff": "4802人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "批发类",
+                "sum_tx_cnt_growth_rate": 7.4683,
+                "sum_tx_amt_diff": "9738.46万元",
+                "cnt_cino_diff": "3903人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 7.5797,
+                "sum_tx_amt_diff": "1198.91万元",
+                "cnt_cino_diff": "4275人"
+              },
+              {
+                "hy_bs": "慈善与社会服务类",
+                "sum_tx_cnt_growth_rate": 7.8032,
+                "sum_tx_amt_diff": "1389.47万元",
+                "cnt_cino_diff": "3907人"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "dataset": "lifecycle",
+      "dimension_field": "open_cust_flag",
+      "mom": {
+        "group_extremes": {
+          "新客": {
+            "top_growth_industry": "专业服务类,超市类,一般服务类",
+            "top_decline_industry": "旅游售票类,批发类,铁路售票类",
+            "top_growth_rate": [
+              "4.34",
+              "4.04",
+              "3.73"
+            ],
+            "top_decline_rate": [
+              "0.69",
+              "2.11",
+              "2.31"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "专业服务类",
+                "sum_tx_cnt_growth_rate": 4.343,
+                "sum_tx_amt_diff": "1469.05万元",
+                "cnt_cino_diff": "1693人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 4.0385,
+                "sum_tx_amt_diff": "397.73万元",
+                "cnt_cino_diff": "1664人"
+              },
+              {
+                "hy_bs": "一般服务类",
+                "sum_tx_cnt_growth_rate": 3.7337,
+                "sum_tx_amt_diff": "2555.87万元",
+                "cnt_cino_diff": "1536人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "旅游售票类",
+                "sum_tx_cnt_growth_rate": 0.6866,
+                "sum_tx_amt_diff": "150.75万元",
+                "cnt_cino_diff": "108人"
+              },
+              {
+                "hy_bs": "批发类",
+                "sum_tx_cnt_growth_rate": 2.108,
+                "sum_tx_amt_diff": "1876.85万元",
+                "cnt_cino_diff": "738人"
+              },
+              {
+                "hy_bs": "铁路售票类",
+                "sum_tx_cnt_growth_rate": 2.3105,
+                "sum_tx_amt_diff": "129.76万元",
+                "cnt_cino_diff": "587人"
+              }
+            ]
+          },
+          "老客": {
+            "top_growth_industry": "专业服务类,超市类,一般服务类",
+            "top_decline_industry": "典当拍卖信托类,汽车销售类,大型家电专卖类",
+            "top_growth_rate": [
+              "3.52",
+              "3.22",
+              "2.92"
+            ],
+            "top_decline_rate": [
+              "-0.88",
+              "-0.61",
+              "-0.41"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "专业服务类",
+                "sum_tx_cnt_growth_rate": 3.5216,
+                "sum_tx_amt_diff": "1696.57万元",
+                "cnt_cino_diff": "8.28万人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 3.2191,
+                "sum_tx_amt_diff": "472.08万元",
+                "cnt_cino_diff": "1914人"
+              },
+              {
+                "hy_bs": "一般服务类",
+                "sum_tx_cnt_growth_rate": 2.9167,
+                "sum_tx_amt_diff": "2969.52万元",
+                "cnt_cino_diff": "1736人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": -0.8804,
+                "sum_tx_amt_diff": "-579.05万元",
+                "cnt_cino_diff": "-297人"
+              },
+              {
+                "hy_bs": "汽车销售类",
+                "sum_tx_cnt_growth_rate": -0.6121,
+                "sum_tx_amt_diff": "-62.46万元",
+                "cnt_cino_diff": "-402人"
+              },
+              {
+                "hy_bs": "大型家电专卖类",
+                "sum_tx_cnt_growth_rate": -0.4095,
+                "sum_tx_amt_diff": "-63.39万元",
+                "cnt_cino_diff": "-267人"
+              }
+            ]
+          }
+        }
+      },
+      "yoy": {
+        "group_extremes": {
+          "新客": {
+            "top_growth_industry": "保险类,典当拍卖信托类,加油类",
+            "top_decline_industry": "批发类,超市类,慈善与社会服务类",
+            "top_growth_rate": [
+              "12.95",
+              "12.32",
+              "11.90"
+            ],
+            "top_decline_rate": [
+              "9.71",
+              "9.82",
+              "10.05"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "保险类",
+                "sum_tx_cnt_growth_rate": 12.952,
+                "sum_tx_amt_diff": "5545.01万元",
+                "cnt_cino_diff": "3530人"
+              },
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": 12.3196,
+                "sum_tx_amt_diff": "7058.13万元",
+                "cnt_cino_diff": "2190人"
+              },
+              {
+                "hy_bs": "加油类",
+                "sum_tx_cnt_growth_rate": 11.9033,
+                "sum_tx_amt_diff": "1503.12万元",
+                "cnt_cino_diff": "4397人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "批发类",
+                "sum_tx_cnt_growth_rate": 9.7096,
+                "sum_tx_amt_diff": "8752.78万元",
+                "cnt_cino_diff": "3737人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 9.8234,
+                "sum_tx_amt_diff": "1075.03万元",
+                "cnt_cino_diff": "4081人"
+              },
+              {
+                "hy_bs": "慈善与社会服务类",
+                "sum_tx_cnt_growth_rate": 10.0515,
+                "sum_tx_amt_diff": "1240.2万元",
+                "cnt_cino_diff": "3709人"
+              }
+            ]
+          },
+          "老客": {
+            "top_growth_industry": "保险类,典当拍卖信托类,加油类",
+            "top_decline_industry": "批发类,超市类,慈善与社会服务类",
+            "top_growth_rate": [
+              "11.41",
+              "10.79",
+              "10.38"
+            ],
+            "top_decline_rate": [
+              "8.22",
+              "8.33",
+              "8.55"
+            ],
+            "top_growth_industries": [
+              {
+                "hy_bs": "保险类",
+                "sum_tx_cnt_growth_rate": 11.4136,
+                "sum_tx_amt_diff": "7546.62万元",
+                "cnt_cino_diff": "4399人"
+              },
+              {
+                "hy_bs": "典当拍卖信托类",
+                "sum_tx_cnt_growth_rate": 10.7885,
+                "sum_tx_amt_diff": "9549.33万元",
+                "cnt_cino_diff": "2718人"
+              },
+              {
+                "hy_bs": "加油类",
+                "sum_tx_cnt_growth_rate": 10.3794,
+                "sum_tx_amt_diff": "2027.97万元",
+                "cnt_cino_diff": "5428人"
+              }
+            ],
+            "top_decline_industries": [
+              {
+                "hy_bs": "批发类",
+                "sum_tx_cnt_growth_rate": 8.2154,
+                "sum_tx_amt_diff": "1.15亿元",
+                "cnt_cino_diff": "4487人"
+              },
+              {
+                "hy_bs": "超市类",
+                "sum_tx_cnt_growth_rate": 8.3277,
+                "sum_tx_amt_diff": "1418.25万元",
+                "cnt_cino_diff": "4909人"
+              },
+              {
+                "hy_bs": "慈善与社会服务类",
+                "sum_tx_cnt_growth_rate": 8.5524,
+                "sum_tx_amt_diff": "1640.72万元",
+                "cnt_cino_diff": "4477人"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "industry_metrics_kaji": [
+    {
+      "industry_name": "一般服务类",
+      "current_money": "233.46元",
+      "last_month_money": "229.56元",
+      "last_year_money": "217.12元",
+      "chain_growth_amount": "3.9元",
+      "growth_amount": "16.34元",
+      "chain_growth_rate": "1.70%",
+      "yoy_growth_rate": "7.53%",
+      "current_share": 26.3,
+      "previous_chain_share": 26.14,
+      "previous_year_share": 26.13,
+      "customer_count": "219.62万人",
+      "transac_count": "737.71万笔",
+      "avg_amount_per_txn": "0.32元",
+      "avg_amount_per_customer": "0元",
+      "txn_per_customer": 3.36
+    },
+    {
+      "industry_name": "餐饮类",
+      "current_money": "203.73元",
+      "last_month_money": "199.54元",
+      "last_year_money": "189.47元",
+      "chain_growth_amount": "4.19元",
+      "growth_amount": "14.26元",
+      "chain_growth_rate": "2.10%",
+      "yoy_growth_rate": "7.53%",
+      "current_share": 22.95,
+      "previous_chain_share": 22.72,
+      "previous_year_share": 22.8,
+      "customer_count": "159.59万人",
+      "transac_count": "623.63万笔",
+      "avg_amount_per_txn": "0.33元",
+      "avg_amount_per_customer": "0元",
+      "txn_per_customer": 3.91
+    },
+    {
+      "industry_name": "医疗、烟酒类",
+      "current_money": "192.06元",
+      "last_month_money": "193.41元",
+      "last_year_money": "180.53元",
+      "chain_growth_amount": "-1.35元",
+      "growth_amount": "11.52元",
+      "chain_growth_rate": "-0.70%",
+      "yoy_growth_rate": "6.38%",
+      "current_share": 21.64,
+      "previous_chain_share": 22.02,
+      "previous_year_share": 21.72,
+      "customer_count": "189.21万人",
+      "transac_count": "860.43万笔",
+      "avg_amount_per_txn": "0.22元",
+      "avg_amount_per_customer": "0元",
+      "txn_per_customer": 4.55
+    },
+    {
+      "industry_name": "批发类",
+      "current_money": "127.95元",
+      "last_month_money": "127.19元",
+      "last_year_money": "121.55元",
+      "chain_growth_amount": "0.76元",
+      "growth_amount": "6.4元",
+      "chain_growth_rate": "0.60%",
+      "yoy_growth_rate": "5.26%",
+      "current_share": 14.42,
+      "previous_chain_share": 14.48,
+      "previous_year_share": 14.63,
+      "customer_count": "93万人",
+      "transac_count": "812.78万笔",
+      "avg_amount_per_txn": "0.16元",
+      "avg_amount_per_customer": "0元",
+      "txn_per_customer": 8.74
+    },
+    {
+      "industry_name": "居民生活服务",
+      "belong_to_class2": "一般服务类",
+      "current_money": "98.05元",
+      "last_month_money": "96.41元",
+      "last_year_money": "91.19元",
+      "chain_growth_amount": "1.64元",
+      "growth_amount": "6.86元",
+      "chain_growth_rate": "1.70%",
+      "yoy_growth_rate": "7.53%",
+      "current_share": 11.05,
+      "previous_chain_share": 10.98,
+      "previous_year_share": 10.97,
+      "customer_count": "92.24万人",
+      "transac_count": "309.84万笔",
+      "avg_amount_per_txn": "0.32元",
+      "avg_amount_per_customer": "0元",
+      "txn_per_customer": 3.36
+    },
+    {
+      "industry_name": "快餐连锁",
+      "belong_to_class2": "餐饮类",
+      "current_money": "91.68元",
+      "last_month_money": "89.79元",
+      "last_year_money": "85.26元",
+      "chain_growth_amount": "1.89元",
+      "growth_amount": "6.42元",
+      "chain_growth_rate": "2.10%",
+      "yoy_growth_rate": "7.53%",
+      "current_share": 10.33,
+      "previous_chain_share": 10.22,
+      "previous_year_share": 10.26,
+      "customer_count": "71.82万人",
+      "transac_count": "280.63万笔",
+      "avg_amount_per_txn": "0.33元",
+      "avg_amount_per_customer": "0元",
+      "txn_per_customer": 3.91
+    },
+    {
+      "industry_name": "烟酒专卖",
+      "belong_to_class2": "医疗、烟酒类",
+      "current_money": "88.35元",
+      "last_month_money": "88.97元",
+      "last_year_money": "83.05元",
+      "chain_growth_amount": "-0.62元",
+      "growth_amount": "5.3元",
+      "chain_growth_rate": "-0.70%",
+      "yoy_growth_rate": "6.38%",
+      "current_share": 9.95,
+      "previous_chain_share": 10.13,
+      "previous_year_share": 9.99,
+      "customer_count": "87.03万人",
+      "transac_count": "395.8万笔",
+      "avg_amount_per_txn": "0.22元",
+      "avg_amount_per_customer": "0元",
+      "txn_per_customer": 4.55
+    },
+    {
+      "industry_name": "专业服务类",
+      "current_money": "62.56元",
+      "last_month_money": "61.21元",
+      "last_year_money": "58.18元",
+      "chain_growth_amount": "1.35元",
+      "growth_amount": "4.38元",
+      "chain_growth_rate": "2.20%",
+      "yoy_growth_rate": "7.53%",
+      "current_share": 7.05,
+      "previous_chain_share": 6.97,
+      "previous_year_share": 7.0,
+      "customer_count": "109.51万人",
+      "transac_count": "536.52万笔",
+      "avg_amount_per_txn": "0.12元",
+      "avg_amount_per_customer": "0元",
+      "txn_per_customer": 4.9
+    },
+    {
+      "industry_name": "食品批发",
+      "belong_to_class2": "批发类",
+      "current_money": "60.14元",
+      "last_month_money": "59.78元",
+      "last_year_money": "57.13元",
+      "chain_growth_amount": "0.36元",
+      "growth_amount": "3.01元",
+      "chain_growth_rate": "0.60%",
+      "yoy_growth_rate": "5.26%",
+      "current_share": 6.78,
+      "previous_chain_share": 6.81,
+      "previous_year_share": 6.87,
+      "customer_count": "43.71万人",
+      "transac_count": "382万笔",
+      "avg_amount_per_txn": "0.16元",
+      "avg_amount_per_customer": "0元",
+      "txn_per_customer": 8.74
+    },
+    {
+      "industry_name": "超市类",
+      "current_money": "42.33元",
+      "last_month_money": "41.58元",
+      "last_year_money": "40.21元",
+      "chain_growth_amount": "0.75元",
+      "growth_amount": "2.12元",
+      "chain_growth_rate": "1.80%",
+      "yoy_growth_rate": "5.26%",
+      "current_share": 4.77,
+      "previous_chain_share": 4.73,
+      "previous_year_share": 4.84,
+      "customer_count": "272.73万人",
+      "transac_count": "1192.88万笔",
+      "avg_amount_per_txn": "0.04元",
+      "avg_amount_per_customer": "0元",
+      "txn_per_customer": 4.37
+    },
+    {
+      "industry_name": "企业咨询服务",
+      "belong_to_class2": "专业服务类",
+      "current_money": "27.53元",
+      "last_month_money": "26.93元",
+      "last_year_money": "25.6元",
+      "chain_growth_amount": "0.59元",
+      "growth_amount": "1.93元",
+      "chain_growth_rate": "2.20%",
+      "yoy_growth_rate": "7.53%",
+      "current_share": 3.1,
+      "previous_chain_share": 3.07,
+      "previous_year_share": 3.08,
+      "customer_count": "48.18万人",
+      "transac_count": "236.07万笔",
+      "avg_amount_per_txn": "0.12元",
+      "avg_amount_per_customer": "0元",
+      "txn_per_customer": 4.9
+    },
+    {
+      "industry_name": "大型家电专卖类",
+      "current_money": "25.53元",
+      "last_month_money": "25.79元",
+      "last_year_money": "24元",
+      "chain_growth_amount": "-0.26元",
+      "growth_amount": "1.53元",
+      "chain_growth_rate": "-1.00%",
+      "yoy_growth_rate": "6.38%",
+      "current_share": 2.88,
+      "previous_chain_share": 2.94,
+      "previous_year_share": 2.89,
+      "customer_count": "19.66万人",
+      "transac_count": "56.02万笔",
+      "avg_amount_per_txn": "0.46元",
+      "avg_amount_per_customer": "0元",
+      "txn_per_customer": 2.85
+    },
+    {
+      "industry_name": "连锁超市",
+      "belong_to_class2": "超市类",
+      "current_money": "24.55元",
+      "last_month_money": "24.12元",
+      "last_year_money": "23.32元",
+      "chain_growth_amount": "0.43元",
+      "growth_amount": "1.23元",
+      "chain_growth_rate": "1.80%",
+      "yoy_growth_rate": "5.26%",
+      "current_share": 2.77,
+      "previous_chain_share": 2.75,
+      "previous_year_share": 2.81,
+      "customer_count": "158.18万人",
+      "transac_count": "691.87万笔",
+      "avg_amount_per_txn": "0.04元",
+      "avg_amount_per_customer": "0元",
+      "txn_per_customer": 4.37
+    },
+    {
+      "industry_name": "家电连锁卖场",
+      "belong_to_class2": "大型家电专卖类",
+      "current_money": "17.1元",
+      "last_month_money": "17.28元",
+      "last_year_money": "16.08元",
+      "chain_growth_amount": "-0.17元",
+      "growth_amount": "1.03元",
+      "chain_growth_rate": "-1.00%",
+      "yoy_growth_rate": "6.38%",
+      "current_share": 1.93,
+      "previous_chain_share": 1.97,
+      "previous_year_share": 1.93,
+      "customer_count": "13.17万人",
+      "transac_count": "37.54万笔",
+      "avg_amount_per_txn": "0.46元",
+      "avg_amount_per_customer": "0元",
+      "txn_per_customer": 2.85
+    }
+  ],
+  "peer_metrics": [
+    {
+      "indicator_key": "pure_consumption",
+      "indicator_name_cn": "纯消费",
+      "icbc_current_amount": "1140元",
+      "icbc_share_among_big4_pct": 38.3838,
+      "big4_current_total_amount": "2970元",
+      "icbc_previous_year_amount": "1200元",
+      "icbc_previous_chain_amount": "1120元",
+      "icbc_previous_year_share_among_big4_pct": 41.8556,
+      "icbc_previous_chain_share_among_big4_pct": 38.9294,
+      "yoy_change_amount": "-60元",
+      "yoy_growth_rate": "-5.00%",
+      "yoy_trend": "down",
+      "mom_change_amount": "20元",
+      "mom_growth_rate": "1.79%",
+      "mom_trend": "up"
+    },
+    {
+      "indicator_key": "card_based_consumption",
+      "indicator_name_cn": "其中:卡基消费",
+      "icbc_current_amount": "420元",
+      "icbc_share_among_big4_pct": 28.0936,
+      "big4_current_total_amount": "1495元",
+      "icbc_previous_year_amount": "385元",
+      "icbc_previous_chain_amount": "404元",
+      "icbc_previous_year_share_among_big4_pct": 27.8179,
+      "icbc_previous_chain_share_among_big4_pct": 27.9585,
+      "yoy_change_amount": "35元",
+      "yoy_growth_rate": "9.09%",
+      "yoy_trend": "up",
+      "mom_change_amount": "16元",
+      "mom_growth_rate": "3.96%",
+      "mom_trend": "up"
+    },
+    {
+      "indicator_key": "interbank_consumption",
+      "indicator_name_cn": "其中:跨行消费",
+      "icbc_current_amount": "160元",
+      "icbc_share_among_big4_pct": 28.5714,
+      "big4_current_total_amount": "560元",
+      "icbc_previous_year_amount": "146元",
+      "icbc_previous_chain_amount": "154元",
+      "icbc_previous_year_share_among_big4_pct": 28.2398,
+      "icbc_previous_chain_share_among_big4_pct": 28.5185,
+      "yoy_change_amount": "14元",
+      "yoy_growth_rate": "9.59%",
+      "yoy_trend": "up",
+      "mom_change_amount": "6元",
+      "mom_growth_rate": "3.90%",
+      "mom_trend": "up"
+    },
+    {
+      "indicator_key": "cross_border_consumption",
+      "indicator_name_cn": "其中:跨境消费",
+      "icbc_current_amount": "38元",
+      "icbc_share_among_big4_pct": 31.1475,
+      "big4_current_total_amount": "122元",
+      "icbc_previous_year_amount": "33元",
+      "icbc_previous_chain_amount": "36元",
+      "icbc_previous_year_share_among_big4_pct": 30.5556,
+      "icbc_previous_chain_share_among_big4_pct": 31.0345,
+      "yoy_change_amount": "5元",
+      "yoy_growth_rate": "15.15%",
+      "yoy_trend": "up",
+      "mom_change_amount": "2元",
+      "mom_growth_rate": "5.56%",
+      "mom_trend": "up"
+    },
+    {
+      "indicator_key": "bound_card_consumption_3_platforms",
+      "indicator_name_cn": "其中:绑卡消费(3平台)",
+      "icbc_current_amount": "620元",
+      "icbc_share_among_big4_pct": 28.4404,
+      "big4_current_total_amount": "2180元",
+      "icbc_previous_year_amount": "554元",
+      "icbc_previous_chain_amount": "590元",
+      "icbc_previous_year_share_among_big4_pct": 28.0364,
+      "icbc_previous_chain_share_among_big4_pct": 28.2702,
+      "yoy_change_amount": "66元",
+      "yoy_growth_rate": "11.91%",
+      "yoy_trend": "up",
+      "mom_change_amount": "30元",
+      "mom_growth_rate": "5.08%",
+      "mom_trend": "up"
+    }
+  ]
+}
