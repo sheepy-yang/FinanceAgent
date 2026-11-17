@@ -219,6 +219,7 @@ class SingleAssessTests(unittest.TestCase):
         rules = [{"rule_id": r.rule_id, "priority": r.priority, "name": r.name,
                   "enabled": r.enabled, "params": r.params} for r in self.agent.engine.list_rules()]
         rule_fp = AssessCache.rules_fingerprint(rules, model=cfg.model, profile=cfg.name)
+        rule_fp = web.policy_fingerprint(rule_fp)
         row = {"交易ID": fields["交易ID"], "模型风险分": 0.6, "模拟风险等级": "中",
                "规则命中数": 1, "模拟处置建议": "加强认证并复核", "模拟标签": "待复核",
                "结论": "人工复核", "依据": "既有缓存"}

@@ -1,0 +1,26 @@
+<details class="lc-shell" id="live-context">
+  <summary class="lc-summary">
+    <span><span class="lc-dot" id="lc-dot"></span><strong>Live Context</strong><span class="lc-subtitle">Agent 实时上下文</span></span>
+    <span class="lc-status" id="lc-status" role="status">等待发起判定</span>
+  </summary>
+  <div class="lc-body">
+    <div class="lc-toolbar">
+      <label>上下文策略 <select id="lc-mode"><option value="auto">自动 · 达到预算阈值时整理</option><option value="always">每次整理 · 额外调用模型选择参考案例</option><option value="observe">仅观察 · 保留全部参考材料</option></select></label>
+      <label>本页判定记录 <select id="lc-run"><option value="">暂无记录</option></select></label>
+    </div>
+    <p class="lc-description">发起单笔、批量或导入判定后实时更新。任务、交易和规则固定保留，模型可选择参考案例；各次请求独立管理上下文。</p>
+    <div class="lc-metrics" id="lc-metrics"><span>尚无模型上下文。可先使用本地规则引擎查看执行过程。</span></div>
+    <div class="lc-grid">
+      <section class="lc-timeline"><h3>执行过程</h3><ol id="lc-events"><li>等待判定开始…</li></ol></section>
+      <section class="lc-document">
+        <div class="lc-document-toolbar">
+          <label>批次 <select id="lc-batch"><option value="">暂无批次</option></select></label>
+          <label>查看 <select id="lc-view"><option value="messages">实际评分上下文</option><option value="file">当前上下文文件</option><option value="before">编辑前的上下文</option><option value="management">上下文管理请求</option><option value="response">模型返回结果</option><option value="runtime">规则执行输入与结果</option></select></label>
+        </div>
+        <p class="lc-caption" id="lc-caption">此处将展示实际传入模型的消息；缓存命中及本地规则判定会明确标注。</p>
+        <div class="lc-content" id="lc-content"><p class="lc-empty">开始判定后，可在这里查看任务、参考案例和上下文编辑结果。</p></div>
+      </section>
+    </div>
+    <p class="lc-footnote">Token 数为估算值，包含完整固定前缀和参考材料。记录在本机进程内临时保留，重启后清空；当前文件位于项目 .runtime-tmp/live_context 下。</p>
+  </div>
+</details>

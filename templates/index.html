@@ -279,6 +279,7 @@
   .loading { color: var(--muted); font-size: 13px; padding: 12px 0; }
 </style>
 <link rel="stylesheet" href="{{ url_for('static', filename='banking.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='live_context.css') }}">
 </head>
 <body>
 
@@ -311,6 +312,8 @@
 </div>
 
 <main class="main" id="main-content" tabindex="-1">
+
+  {% include 'live_context.html' %}
 
   <!-- 概览 -->
   <div class="panel active" id="panel-overview">
@@ -495,6 +498,7 @@
 <dialog class="ov-dialog" id="ov-dialog" aria-labelledby="ov-dialog-title"></dialog>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="{{ url_for('static', filename='live_context.js') }}"></script>
 <script src="{{ url_for('static', filename='single_form_validation.js') }}"></script>
 <script src="{{ url_for('static', filename='overview.js') }}"></script>
 <script>

@@ -5,6 +5,7 @@ __pycache__/
 .pytest_cache/
 .runtime-tmp/
 config/.history/
+config/llm_secrets.local.json
 .env
 .env.*
 !.env.example

@@ -47,6 +47,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from .context_management import prepare_context
+from .live_context import CURRENT_RUN
+
 # 大模型输出的五个判定列（与样本验证依据列一致）
 FIVE_COLS = ["模型风险分", "模拟风险等级", "规则命中数", "模拟处置建议", "模拟标签"]
 # 三类业务结论
@@ -283,6 +286,9 @@ def _build_config(
     model = str(profile.get("model") or "").strip() or (env_model if with_env_fallback else "") or DEFAULT_MODEL
     key = str(profile.get("api_key") or "").strip()
     if not key:
+        env_name = str(profile.get("api_key_env") or "").strip()
+        key = (os.environ.get(env_name, "").strip() if env_name else "") or _local_model_key(name)
+    if not key:
         # 顶层共享 api_key（多个模型同一把 Key 时只填一处）
         shared = raw.get("api_key")
         key = shared.strip() if isinstance(shared, str) else ""
@@ -306,6 +312,17 @@ def _build_config(
         name=name,
         label=str(profile.get("label") or name).strip(),
     )
+
+
+def _local_model_key(name: str) -> str:
+    """Read a model-specific key from the Git-ignored local secrets file."""
+    path = llm_config_path().with_name("llm_secrets.local.json")
+    try:
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
+    except (OSError, json.JSONDecodeError):
+        return ""
+    value = data.get(name) if isinstance(data, dict) else None
+    return value.strip() if isinstance(value, str) else ""
 
 
 def load_llm_config(name: str | None = None) -> LLMConfig:
@@ -483,6 +500,7 @@ def build_assess_prompt(
     history: list[dict[str, Any]] | None = None,
     single: bool = False,
     known_samples: dict[str, Any] | None = None,
+    live_context: bool = False,
 ) -> str:
     """构造单笔/批量判定提示词。
 
@@ -494,6 +512,10 @@ def build_assess_prompt(
     for i, rec in enumerate(records, 1):
         items.append(f"--- 用户/交易 {i} ---\n{json.dumps(rec, ensure_ascii=False, indent=2)}")
     user_block = "\n".join(items)
+    reference_block = (json.dumps(known_samples, ensure_ascii=False, indent=2) if known_samples
+                       else '未加载已知样本，不能编造已学习样本的依据')
+    if live_context:
+        reference_block = '已知样本见后续 Live Context 消息；仅据其中现有案例评分，不得编造参考依据。'
 
     return f"""你是一名信用卡欺诈风控专家，负责基于业务规则和历史数据，对信用卡用户/交易进行欺诈风险判定。
 
@@ -501,7 +523,7 @@ def build_assess_prompt(
 {rules_summary or _rule_summary(None)}
 
 ## 已知样本参考库（有明确参考评分及标签，供学习评分规律）
-{json.dumps(known_samples, ensure_ascii=False, indent=2) if known_samples else '未加载已知样本，不能编造已学习样本的依据'}
+{reference_block}
 
 ## 待判定的用户/交易信息
 {user_block}
@@ -740,15 +762,36 @@ def llm_assess(
         if "required_fields" in copied["params"]:
             copied["params"]["required_fields"] = [k for k in copied["params"]["required_fields"] if k not in FIVE_COLS]
         prompt_rules.append(copied)
-    prompt = build_assess_prompt(records, _rule_summary(prompt_rules), known_samples=known_samples)
-    messages = [
+    # Keep the exact scoring contract, current rules and query inputs pinned.
+    # Only the separate reference-case region is editable through the CLM adapter.
+    prompt = build_assess_prompt(records, _rule_summary(prompt_rules), live_context=True)
+    protected = [
         {
             "role": "system",
             "content": "你是信用卡反欺诈风控专家，严格按用户要求的 JSON 数组格式输出判定结果。",
         },
         {"role": "user", "content": prompt},
     ]
+    run = CURRENT_RUN.get()
+    try:
+        messages, _, batch = prepare_context(protected, known_samples,
+                                             lambda items: call_chat_completions(cfg, items))
+    except (ValueError, OSError, TypeError) as exc:
+        if run:
+            run.publish("context_error", "上下文配置或文件读写失败，本批使用本地规则引擎")
+        print(f"[context] 上下文管理失败: {exc}", file=sys.stderr)
+        return None, "上下文管理不可用，降级到本地规则引擎"
+    if messages is None:
+        return None, "上下文超过预算，降级到本地规则引擎"
+    if run:
+        run.count_call()
+        run.snapshot_batch(batch, stage="scoring", sent_messages=messages)
+        run.publish("scoring", "已发送此批上下文，等待模型评分", batch=batch)
     text = call_chat_completions(cfg, messages)
+    if run:
+        run.snapshot_batch(batch, stage="model_response" if text is not None else "model_failed", response=text)
+        run.publish("model_response" if text is not None else "model_failed",
+                    "模型评分已返回，正在校验结构" if text is not None else "模型调用失败，回退本地规则引擎", batch=batch)
     if text is None:
         return None, "大模型调用失败，降级到本地规则引擎"
 

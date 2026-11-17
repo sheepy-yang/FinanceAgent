@@ -22,6 +22,7 @@ import math
 import copy
 import time
 import threading
+from contextvars import copy_context
 from zipfile import BadZipFile
 from collections import Counter
 from datetime import datetime, timezone
@@ -61,12 +62,14 @@ from agent.known_samples import KnownSampleLibrary
 from agent.import_store import ImportedTransactionStore
 from agent.input_contract import deduplicate_fields, normalize_fields, field_errors
 from agent.rule_config import persist_config, validate_rule_changes
+from agent.live_context import CURRENT_RUN, emit, registry as context_registry
+from agent.context_management import policy_fingerprint
 
 BASE_DIR = Path(__file__).resolve().parent
 DEFAULT_DATA = BASE_DIR / "data" / "模拟信用卡用户交易数据.xlsx"
 DEFAULT_CONFIG = BASE_DIR / "config" / "rules_config.json"
 # 页面版本号：页面右上角展示，用于确认浏览器加载到的是不是最新服务端
-APP_VERSION = "2026.11.07-r3"
+APP_VERSION = "2026.11.17-clm"
 
 # 每次调用大模型最多判定的笔数（防提示词过长、单次响应过大；批次内各笔结果按序对齐）
 LLM_BATCH_SIZE = 6
@@ -109,10 +112,44 @@ _state_lock = threading.RLock()
 
 
 @app.before_request
+def _start_live_context():
+    if request.endpoint not in {"api_assess", "api_assess_batch", "api_assess_import", "api_llm_assess"}:
+        return
+    mode = request.headers.get("X-Context-Mode", "auto")
+    if mode not in {"auto", "always", "observe"}:
+        return jsonify({"error": "无效的上下文模式"}), 400
+    try:
+        run = context_registry.start(request.headers.get("X-Context-Run-ID"), request.endpoint, mode)
+    except ValueError as exc:
+        return jsonify({"error": str(exc)}), 400
+    g.live_context_run = run
+    g.live_context_token = CURRENT_RUN.set(run)
+
+
+@app.after_request
+def _finish_live_context(response):
+    run = getattr(g, "live_context_run", None)
+    if run:
+        run.finish("completed" if response.status_code < 400 else "failed")
+        response.headers["X-Context-Run-ID"] = run.id
+    return response
+
+
+@app.teardown_request
+def _reset_live_context(error=None):
+    run = getattr(g, "live_context_run", None)
+    if error and run and run.state["status"] == "running":
+        run.finish("failed")
+    token = g.pop("live_context_token", None)
+    if token is not None:
+        CURRENT_RUN.reset(token)
+
+
+@app.before_request
 def _lock_rule_state():
     # 模型请求等待网络时不占有状态锁；其最终规则计算和校准单独加锁。
     if request.endpoint not in {"api_assess", "api_assess_batch", "api_assess_import", "api_llm_assess",
-                                "index", "static", "api_health", "api_llm_models"}:
+                                "index", "static", "api_health", "api_llm_models", "api_context"}:
         _state_lock.acquire()
         g.rule_state_locked = True
 
@@ -216,6 +253,17 @@ def _acc_dict(actual: list[Any], simulated: list[Any], name: str) -> dict[str, A
 @app.route("/")
 def index():
     return render_template("index.html")
+
+
+@app.get("/api/context/<uuid:run_id>")
+def api_context(run_id):
+    run = context_registry.get(str(run_id))
+    if run is None:
+        return jsonify({"error": "上下文尚未建立或已过期"}), 404
+    snapshot = run.snapshot()
+    if request.args.get("after") == str(snapshot["revision"]):
+        return jsonify({"unchanged": True, "revision": snapshot["revision"], "status": snapshot["status"]})
+    return jsonify(snapshot)
 
 
 # ---------------- 样本 ----------------
@@ -394,6 +442,12 @@ def _single_incomplete_detail(checked: SingleInput) -> dict[str, Any]:
         "判定笔数": 1, "缓存命中数": 0, "新判定数": 1, "大模型调用次数": 0,
         "llm_used": False, "status": "数据不完整，需补齐数据或人工核验",
     })
+    run = CURRENT_RUN.get()
+    if run:
+        run.snapshot_batch("runtime", kind="runtime", stage="data_quality", engine_mode=True,
+                           inputs=[_strip_result_fields(checked.fields)],
+                           unavailable=checked.unavailable, results=[detail])
+        emit("data_quality", "历史数据不完整，仅执行本地数据质量检查，未调用模型")
     return detail
 
 
@@ -683,6 +737,7 @@ def _run_llm_assess(
         if errors:
             raise ValueError("交易输入无效：" + "、".join(errors))
     records = [_build_record(f) for f in fields_list]
+    emit("validated", f"已校验 {len(records)} 笔交易，正在检索缓存与参考样本")
 
     # 本次使用的模型（来自固定配置文件），用于缓存隔离与结果展示
     llm_cfg = get_llm_config(model_name)
@@ -702,12 +757,19 @@ def _run_llm_assess(
         for r in agent.engine.list_rules()
     ]
     history = []  # 自动预测反馈不再作为有标签训练样本。
+    run = CURRENT_RUN.get()
+    if run:
+        run.snapshot_batch("runtime", stage="cache_lookup", kind="runtime", rules=rules,
+                           inputs=[_strip_result_fields(record.fields) for record in records],
+                           model=llm_cfg.display, engine_mode=engine_mode)
     # 当前生效规则指纹 + 模型名：规则或模型变化时旧缓存自动失效
     rules_fp = AssessCache.rules_fingerprint(
         rules, model=ENGINE_MODEL if engine_mode else llm_cfg.model,
         reference_version=agent.reference_samples.version,
         profile=llm_cfg.name, base_url=getattr(llm_cfg, "base_url", ""),
     )
+    # Context strategy/budget/mode changes invalidate old model assessments.
+    rules_fp = policy_fingerprint(rules_fp, run.mode if run else "auto")
 
     # 1) 缓存命中直接复用（不重复调用大模型）
     todo: list[tuple[int, TransactionRecord, str]] = []  # (全局下标, 记录, 特征指纹)
@@ -728,6 +790,11 @@ def _run_llm_assess(
             )
         else:
             todo.append((i, rec, fp))
+    emit("cache_checked", f"复用缓存 {cached_hits} 笔，待判定 {len(todo)} 笔",
+         cached=cached_hits, pending=len(todo))
+    if run:
+        run.snapshot_batch("runtime", cached=cached_hits, pending=len(todo),
+                           stage="local_rules" if engine_mode else "cache_checked")
 
     # 2) 未命中笔分批调大模型（输入剔除验证列，结果按输入顺序对齐）；
     #    未配置/占位 Key 不发起请求，大模型调用次数按真实请求计
@@ -754,7 +821,7 @@ def _run_llm_assess(
                 with ThreadPoolExecutor(max_workers=workers) as pool:
                     futs = {
                         pool.submit(
-                            llm_assess,
+                            copy_context().run, llm_assess,
                             sanitized[s : s + LLM_BATCH_SIZE],
                             rules=rules,
                             history=history,
@@ -792,6 +859,7 @@ def _run_llm_assess(
             )
 
     with _state_lock:
+        emit("rules_evaluating", "正在执行规则引擎与结果校验")
         if _runtime:
             # 等待模型期间可能发生手动更新，最终决策使用最新已提交规则。
             agent.engine = copy.deepcopy(_get_agent().engine)
@@ -832,6 +900,7 @@ def _run_llm_assess(
         adapt_records: list[dict[str, Any]] = []
         adapt_batch: dict[str, Any] | None = None
         if feedback_batch and not engine_mode:
+            emit("adapting", "正在校验本批参考一致率与基准回归，评估规则自适配")
             new_samples: list[dict[str, Any]] = []
             for rec, engine_res, row in feedback_batch:
                 new_samples.append(sv.submit_feedback(rec, engine_res, llm_row=row, model_name=active_model))
@@ -886,6 +955,11 @@ def _run_llm_assess(
             _get_agent().engine = agent.engine
             if _sv is not None:
                 _sv._seq, _sv._cool = sv._seq, dict(sv._cool)
+        if run:
+            run.snapshot_batch("runtime", stage="decided", results=[
+                {key: detail.get(key) for key in ("交易ID", "模型风险分", "模拟风险等级", "判定来源", "命中规则清单")}
+                for detail in details])
+            emit("decided", f"已完成 {len(details)} 笔规则判定；实时上下文保留供检查")
         return {
             "llm_used": llm_used,
             "engine_mode": engine_mode,
@@ -900,7 +974,8 @@ def _run_llm_assess(
             "重复记录": input_count - len(records),
             "缓存命中数": cached_hits,
             "新判定数": len(records) - cached_hits,
-            "大模型调用次数": llm_calls,
+            "大模型调用次数": run.state["model_calls"] if run else llm_calls,
+            "上下文管理调用次数": run.state["context_model_calls"] if run else 0,
             "results": details,
             "self_adapt": adapt_records,
             "adapt_batch": adapt_batch,

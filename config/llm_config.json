@@ -1,5 +1,5 @@
 {
-  "default_model": "deepseek-chat",
+  "default_model": "modelscope-deepseek-v4.1-flash",
   "llm_batch_workers": 4,
   "api_key": "",
   "models": {
@@ -23,7 +23,14 @@
       "model": "qwen2.5:7b",
       "api_key": "ollama-local",
       "timeout": 120
+    },
+    "modelscope-deepseek-v4.1-flash": {
+      "label": "ModelScope · DeepSeek V4.1 Flash",
+      "base_url": "https://api-inference.modelscope.cn/v1",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "api_key_env": "MODELSCOPE_API_KEY",
+      "timeout": 180
     }
   },
-  "active_model": "deepseek-chat"
+  "active_model": "modelscope-deepseek-v4.1-flash"
 }
