@@ -32,7 +32,8 @@ def serve():
 
     @web.app.route("/_test_batch_reference",methods=["POST"])
     def batch_reference():
-        from test_batch_adaptation import BatchAdaptationTests
+        from test_batch_adaptation import BatchAdaptationTests, stage_night_adaptation
+        stage_night_adaptation(web._agent, web._sv.rules_config_path)
         fixture=SimpleNamespace(records=SingleAssessTests.records)
         rows=[BatchAdaptationTests.fields(fixture,i) for i in range(200)]
         cfg=SimpleNamespace(name="browser-batch-model",model="browser-mock",display="浏览器测试模型",ready=True,llm_batch_workers=1)
@@ -43,7 +44,29 @@ def serve():
             return web.jsonify(web.run_llm_assess(rows))
 
     engine = SimpleNamespace(name=web.ENGINE_MODEL, model="", display="原始规则引擎", ready=False)
-    with patch.object(web, "get_llm_config", return_value=engine):
+    explain_model = SimpleNamespace(display="测试解释模型", ready=True)
+
+    def config_for_request(name=None):
+        return explain_model if web.request.endpoint == "api_sr_explain" else engine
+
+    def explain(config, messages, **kwargs):
+        assert config is explain_model
+        evidence = json.loads(messages[-1]["content"])
+        assert 1 <= len(evidence["字段影响"]) <= 4
+        assert all("测试集结论" in item for item in evidence["字段影响"])
+        report = web.sr.load_report(ROOT)
+        if report["cohort"].get("target") == "dataset_grade":
+            assert evidence["SR 拟合目标"] == "数据集自带的参考风险等级"
+        if any(item["kind"] == "组合" for item in report["importance"]):
+            assert any(item["类型"] == "组合" for item in evidence["字段影响"])
+        if "本批交易笔数" in evidence:
+            assert all("本批平均影响幅度" in item for item in evidence["字段影响"])
+            return f"这批 {evidence['本批交易笔数']} 笔交易按公式平均影响排序。"
+        assert all(item["移除后 SR 估计等级"] in web.sr.LEVELS for item in evidence["字段影响"])
+        return "本笔总览结合了主要字段的分数变化和测试集结果。"
+
+    with patch.object(web, "get_llm_config", side_effect=config_for_request), \
+         patch.object(web, "call_chat_completions", side_effect=explain):
         web.app.run(host="127.0.0.1", port=PORT, threaded=False)
 
 

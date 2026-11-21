@@ -16,6 +16,21 @@ from agent.data_loader import load_transactions
 from agent.self_verify import AssessCache, SelfVerifyEngine
 
 
+def stage_night_adaptation(agent, path):
+    """Pin thresholds on the temporary fixture so night frequency is the deciding rule."""
+    config = json.loads(path.read_text(encoding="utf-8"))
+    thresholds = {"P1_FUND_FLOW": {"in_out_ratio_min": 2.0},
+                  "P2_ONLINE_REGION": {"online_30d": 18, "cross_region_30d": 8},
+                  "P2_HIGH_RISK_MCC": {"high_risk_mcc_7d": 3},
+                  "P2_NIGHT": {"night_7d": 8, "night_30d": 25}}
+    for rule in config["rules"]:
+        values = thresholds.get(rule["rule_id"])
+        if values:
+            rule["params"].update(values)
+            agent.update_rule_params(rule["rule_id"], values)
+    path.write_text(json.dumps(config, ensure_ascii=False), encoding="utf-8")
+
+
 class BatchAdaptationTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(dir=web.BASE_DIR / ".runtime-tmp")
@@ -25,6 +40,8 @@ class BatchAdaptationTests(unittest.TestCase):
         self.cfg.write_bytes(self.original_config)
         self.agent = FraudAgent(rules_config=self.cfg)
         self.agent.load_decision_config(self.cfg)
+        stage_night_adaptation(self.agent, self.cfg)
+        self.fixture_config = self.cfg.read_bytes()
         self.records = load_transactions(web.DEFAULT_DATA)
         self.saved = web._agent, web._records, web._records_by_id, web._sv, web._cache
         web._agent, web._records = self.agent, self.records
@@ -142,7 +159,7 @@ class BatchAdaptationTests(unittest.TestCase):
         self.assertEqual(result["adapt_batch"]["analyzed"],12)
         self.assertEqual(result["adapt_batch"]["agreement_before"],1)
         self.assertEqual(result["adapt_batch"]["adjustments"],[])
-        self.assertEqual(self.cfg.read_bytes(),self.original_config)
+        self.assertEqual(self.cfg.read_bytes(),self.fixture_config)
 
     def test_cached_batch_reuses_reference_without_recalibration(self):
         rows=[self.fields(i) for i in range(12)]

@@ -86,3 +86,16 @@ python evaluate.py                     # 生成评估报告
 - [单笔输入说明](docs/single-assessment-inputs.md)
 - [界面样式](docs/banking-style.md)
 - [技术修补记录](docs/agent-repairs-2026-11-07.md)
+
+## 符号回归字段分析
+
+单笔判定显示 SR 公式分数和主要字段的影响。批量判定汇总本批字段影响，并提供逐笔计算明细。「SR 字段分析」页面展示公式及测试集表现。配置可用的大模型后，单笔和批量结果可自动生成一段解读。
+
+分支附有使用 372 笔模拟交易拟合和评估的公式，训练、验证和测试分别使用 272、50 和 50 笔。重新搜索公式时，安装离线依赖并运行训练脚本。
+
+```bash
+python -m pip install -r requirements-sr.txt
+python scripts/sr_experiment.py
+```
+
+[数据划分、字段移除对照和规则回放](docs/sr-agent-evolution.md)

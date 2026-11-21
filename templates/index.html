@@ -280,6 +280,7 @@
 </style>
 <link rel="stylesheet" href="{{ url_for('static', filename='banking.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='live_context.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='sr.css') }}">
 </head>
 <body>
 
@@ -298,6 +299,7 @@
     <button class="tab-btn" data-tab="llm"><span data-ov-icon="sparkles"></span>模型与记录<span class="workspace-dot"></span></button>
     <button class="tab-btn" data-tab="rules"><span data-ov-icon="sliders"></span>规则管理</button>
     <button class="tab-btn" data-tab="evaluate"><span data-ov-icon="chart"></span>模型评估</button>
+    <button class="tab-btn" data-tab="sr"><span data-ov-icon="chart"></span>SR 字段分析</button>
   </nav>
 </aside>
 
@@ -390,6 +392,7 @@
       <div id="import-status"></div>
     </div>
     <div id="batch-status"></div>
+    <div id="sr-batch" class="card" hidden></div>
     <div class="card table-wrap" id="batch-table-wrap" style="display:none">
       <table>
         <thead>
@@ -493,6 +496,12 @@
     <div id="evaluate-result"></div>
   </div>
 
+  <div class="panel" id="panel-sr">
+    <section class="card sr-block" aria-labelledby="sr-title">
+      <h3 id="sr-title">SR 字段与组合分析</h3>
+      <div id="sr-report" aria-live="polite"></div>
+    </section>
+  </div>
 </main>
 <footer class="workspace-footer"><span>信用卡风险监测系统 · 本地工作台</span><span id="app-version">版本 —</span></footer>
 <dialog class="ov-dialog" id="ov-dialog" aria-labelledby="ov-dialog-title"></dialog>
@@ -501,6 +510,7 @@
 <script src="{{ url_for('static', filename='live_context.js') }}"></script>
 <script src="{{ url_for('static', filename='single_form_validation.js') }}"></script>
 <script src="{{ url_for('static', filename='overview.js') }}"></script>
+<script src="{{ url_for('static', filename='sr.js') }}"></script>
 <script>
 "use strict";
 
@@ -560,6 +570,7 @@ document.querySelectorAll(".tab-btn").forEach((btn) => {
       else b.removeAttribute("aria-current");
     });
     $("#workspace-title").textContent = btn.textContent.trim().replace(/\d+$/, "").trim();
+    if (btn.dataset.tab === "sr") SRView.report();
     if (btn.dataset.tab === "overview") loadSummary();
     if (btn.dataset.tab === "evaluate") loadEvaluate();
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -908,11 +919,13 @@ function renderAssessResult(r) {
       ${r["大模型参考结论"] ? `<div class="muted mt10">大模型独立参考：${levelTag(r["大模型参考风险等级"])} ／ ${conclusionTag(r["大模型参考结论"])}；最终结果以实际规则判定为准。</div>` : ""}
       ${r["样本学习信息"] ? `<div class="muted mt10">评分参考库：${esc(r["样本学习信息"]["已知样本总数"])}条已知样本 · ${esc(r["样本学习信息"]["评分来源"])} · 已排除当前交易自身答案</div>` : ""}
       ${(r["未评估规则"] || []).length ? `<details class="mt10"><summary>数据不足，以下规则尚未评估（不代表未命中）</summary><ul>${r["未评估规则"].map((rule) => `<li>${esc(rule.rule_id)} ${esc(rule.name)}：${esc(rule.reason)}</li>`).join("")}</ul></details>` : ""}
+      ${SRView.transaction(r.sr_analysis)}
       ${metaNote}
       <div class="mt10"><b>命中规则清单：</b></div>
       ${hitList}
       ${simRows}
     </div>`;
+  SRView.explainAutomatically(box);
   box.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
@@ -931,7 +944,7 @@ $("#btn-batch").addEventListener("click", async () => {
   $("#batch-table-wrap").style.display = "none";
   try {
     const data = await api("/api/assess_batch", { method: "POST" });
-    renderBatch(data["results"] || []);
+    renderBatch(data["results"] || [], data.sr_summary);
     const hit = data["缓存命中数"] || 0;
     const calls = data["大模型调用次数"] || 0;
     const src = data["llm_used"]
@@ -983,7 +996,7 @@ $("#btn-import").addEventListener("click", async () => {
       + (data["adapt_batch"]
           ? renderAdaptBatchHtml(data["adapt_batch"])
           : (data["adapt_note"] ? `<div class="muted mt10" style="font-size:12px">${esc(data["adapt_note"])}</div>` : ""));
-    renderBatch(data["结果"] || []);
+    renderBatch(data["结果"] || [], data.sr_summary);
     await Promise.all([loadSummary(), loadEvaluate()]);
     if (data["adapt_batch"]) {
       await loadRules();
@@ -998,7 +1011,8 @@ $("#btn-import").addEventListener("click", async () => {
   }
 });
 
-function renderBatch(results) {
+function renderBatch(results, summary) {
+  SRView.batch(summary);
   const tbody = $("#batch-tbody");
   tbody.innerHTML = "";
   for (const r of results) {
@@ -1033,15 +1047,18 @@ function renderBatch(results) {
     const hitTd = document.createElement("td");
     hitTd.innerHTML = `▼`;
     hitTd.style.cssText = "cursor:pointer;text-align:center;color:#1f4e78;font-size:12px";
-    hitTd.title = "查看命中规则";
+    hitTd.title = "查看命中规则与字段影响";
     tr.appendChild(hitTd);
     const detailTr = document.createElement("tr");
-    detailTr.innerHTML = `<td colspan="13">${hitDetail}</td>`;
+    detailTr.innerHTML = `<td colspan="13" hidden>${hitDetail}${SRView.transaction(r.sr_analysis, {
+      showExplanation: false, formulaTerms: summary?.formula_terms,
+    })}</td>`;
     tr.addEventListener("click", (ev) => {
       if (ev.target === hitTd) {
-        const d = detailTr.querySelector(".hit-detail");
-        d.style.display = d.style.display === "none" ? "block" : "none";
-        hitTd.textContent = d.style.display === "none" ? "▼" : "▲";
+        const cell = detailTr.firstElementChild;
+        cell.hidden = !cell.hidden;
+        cell.querySelector(".hit-detail").style.display = cell.hidden ? "none" : "block";
+        hitTd.textContent = cell.hidden ? "▼" : "▲";
       }
     });
     tbody.appendChild(tr);

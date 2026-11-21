@@ -1,0 +1,67 @@
+.sr-block {
+  min-width: 0;
+  margin: 12px 0;
+}
+
+.result-box .sr-block, .hit-detail + .sr-block {
+  border: 1px solid #d9e2ea;
+  border-left: 3px solid var(--navy, #1f4e78);
+  padding: 12px 14px;
+  background: #fff;
+}
+
+.sr-block h4, #sr-batch h3 {
+  margin: 0 0 8px;
+}
+
+.sr-block p, .sr-block details, #sr-batch p {
+  margin: 7px 0;
+  overflow-wrap: anywhere;
+}
+
+.sr-block summary, #sr-batch summary {
+  cursor: pointer;
+  color: var(--navy, #1f4e78);
+}
+
+.sr-formula-terms {
+  margin: 0;
+  padding-inline-start: 20px;
+}
+
+.sr-formula-terms li + li {
+  margin-top: 6px;
+}
+
+.sr-formula-terms code {
+  display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.sr-scroll {
+  overflow-x: auto;
+}
+
+.sr-review {
+  margin-top: 12px;
+}
+
+.sr-review select {
+  margin-inline: 5px;
+}
+
+.sr-explain-answer {
+  margin: 8px 0;
+  padding: 8px 10px;
+  border-left: 3px solid var(--navy, #1f4e78);
+  background: #f4f7fa;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.sr-explain-answer small {
+  display: block;
+  margin-top: 5px;
+  color: #516478;
+}

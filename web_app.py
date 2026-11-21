@@ -20,8 +20,10 @@ import io
 import json
 import math
 import copy
+import secrets
 import time
 import threading
+from bisect import bisect_right
 from contextvars import copy_context
 from zipfile import BadZipFile
 from collections import Counter
@@ -31,7 +33,9 @@ from typing import Any
 
 import openpyxl
 from flask import Flask, jsonify, render_template, request, g
+from itsdangerous import BadData, URLSafeTimedSerializer
 
+from agent import symbolic as sr
 from agent.agent import AssessmentResult, FraudAgent
 from agent.data_loader import TransactionRecord, load_transactions, summarize, _to_int
 from agent.llm import (
@@ -39,6 +43,7 @@ from agent.llm import (
     ENGINE_LABEL,
     ENGINE_MODEL,
     FIVE_COLS,
+    call_chat_completions,
     conclusion_of_risk_level,
     config_info,
     get_active_model,
@@ -61,7 +66,7 @@ from agent.rules import RuleResult
 from agent.known_samples import KnownSampleLibrary
 from agent.import_store import ImportedTransactionStore
 from agent.input_contract import deduplicate_fields, normalize_fields, field_errors
-from agent.rule_config import persist_config, validate_rule_changes
+from agent.rule_config import atomic_json_write, persist_config, validate_rule_changes
 from agent.live_context import CURRENT_RUN, emit, registry as context_registry
 from agent.context_management import policy_fingerprint
 
@@ -69,7 +74,7 @@ BASE_DIR = Path(__file__).resolve().parent
 DEFAULT_DATA = BASE_DIR / "data" / "模拟信用卡用户交易数据.xlsx"
 DEFAULT_CONFIG = BASE_DIR / "config" / "rules_config.json"
 # 页面版本号：页面右上角展示，用于确认浏览器加载到的是不是最新服务端
-APP_VERSION = "2026.11.17-clm"
+APP_VERSION = "2026.11.21-sr-clm"
 
 # 每次调用大模型最多判定的笔数（防提示词过长、单次响应过大；批次内各笔结果按序对齐）
 LLM_BATCH_SIZE = 6
@@ -109,6 +114,8 @@ _records_by_id: dict[str, TransactionRecord] = {}
 _sv: SelfVerifyEngine | None = None
 _cache: AssessCache | None = None
 _state_lock = threading.RLock()
+_sr_tokens = URLSafeTimedSerializer(secrets.token_hex(32), salt="sr-assessment")
+SR_EXPLANATION_SALT = "sr-field-explanation"
 
 
 @app.before_request
@@ -149,7 +156,7 @@ def _reset_live_context(error=None):
 def _lock_rule_state():
     # 模型请求等待网络时不占有状态锁；其最终规则计算和校准单独加锁。
     if request.endpoint not in {"api_assess", "api_assess_batch", "api_assess_import", "api_llm_assess",
-                                "index", "static", "api_health", "api_llm_models", "api_context"}:
+                                "index", "static", "api_health", "api_llm_models", "api_context", "api_sr_explain"}:
         _state_lock.acquire()
         g.rule_state_locked = True
 
@@ -410,6 +417,9 @@ def api_assess():
     result["status"] = data["status"]
     result["模型"] = data.get("model_display")
     result[HISTORY_KEY] = checked.history_status
+    analysis = result.get("sr_analysis")
+    if analysis and analysis["status"] == "ready":
+        analysis["formula_terms"] = data["sr_summary"]["formula_terms"]
     return jsonify(result)
 
 
@@ -443,6 +453,7 @@ def _single_incomplete_detail(checked: SingleInput) -> dict[str, Any]:
         "llm_used": False, "status": "数据不完整，需补齐数据或人工核验",
     })
     run = CURRENT_RUN.get()
+    detail["sr_analysis"] = sr.explain(None, rec.fields, assessed.risk_level, unavailable=reason)
     if run:
         run.snapshot_batch("runtime", kind="runtime", stage="data_quality", engine_mode=True,
                            inputs=[_strip_result_fields(checked.fields)],
@@ -578,6 +589,7 @@ def api_assess_import():
             "跳过": len(skipped),
             "跳过明细": skipped,
             "结果": result["results"],
+            "sr_summary": result.get("sr_summary"),
             "判定笔数": result["判定笔数"],
             "缓存命中数": result["缓存命中数"],
             "新判定数": result["新判定数"],
@@ -692,8 +704,9 @@ def _compose_detail(
 def run_llm_assess(
     fields_list: list[dict[str, Any]], model_name: str | None = None
 ) -> dict[str, Any]:
+    report = sr.load_report(BASE_DIR)
     if not app.config.get("ISOLATE_RUNTIME", False):
-        return _run_llm_assess(fields_list, model_name)
+        return _attach_sr(_run_llm_assess(fields_list, model_name), fields_list, report)
     with _state_lock:
         agent = copy.copy(_get_agent())
         agent.engine = copy.deepcopy(agent.engine)
@@ -702,10 +715,204 @@ def run_llm_assess(
     sv = SelfVerifyEngine(agent, base, path)
     cache = AssessCache(base)
     try:
-        return _run_llm_assess(fields_list, model_name, _runtime=(agent, sv, cache))
+        return _attach_sr(_run_llm_assess(fields_list, model_name, _runtime=(agent, sv, cache)), fields_list, report)
     finally:
         for owner in (sv.pool, sv.log, cache):
             owner.close()
+
+
+def _sr_overview_items(items):
+    selected = items[:3]
+    # Give the overview a relevant combination even when individual fields dominate.
+    if not any(item["kind"] == "组合" for item in selected):
+        combination = next((item for item in items if item["kind"] == "组合"), None)
+        if combination is not None:
+            selected.append(combination)
+    return selected
+
+
+def _attach_sr(result, fields_list, report):
+    rows = result.get("results", [])
+    fields_list = deduplicate_fields(fields_list)
+    if not report or len(rows) != len(fields_list):
+        return result
+    rules_path = _sv.rules_config_path if _sv is not None else DEFAULT_CONFIG
+    active = sr.active_review(BASE_DIR, rules_path, result.get("model"))
+    policy = report["replay"]["comparison"].get("sr", {}).get("policy")
+    for row, fields in zip(rows, fields_list, strict=True):
+        grade = row["模拟风险等级"]
+        analysis = sr.explain(report, fields, grade, unavailable="基础判定所需数据不完整" if grade == "数据不完整" else None)
+        if analysis["status"] == "ready" and analysis["impacts"]:
+            analysis["explanation_token"] = _sr_tokens.dumps({
+                "version": report["version"],
+                "scope": "transaction",
+                "score": analysis["score"],
+                "items": {
+                    item["id"]: {
+                        "without": item["without"],
+                        "inputs": {
+                            name: value for name, value in item["inputs"].items()
+                            if sr.finite(value) or isinstance(value, bool) or value in ("是", "否")
+                        },
+                    }
+                    for item in _sr_overview_items(analysis["impacts"])
+                },
+            }, salt=SR_EXPLANATION_SALT)
+        if grade in sr.LABELS:
+            trigger = sr.review_condition(policy, fields, grade)
+            analysis["review_token"] = _sr_tokens.dumps({
+                "txn": row["交易ID"], "fingerprint": AssessCache.fingerprint(fields), "grade": grade,
+                "rules": row.get("规则集版本", result.get("rule_set_version")),
+                "source": row.get("判定来源"), "formula": report["version"], "trigger": trigger,
+                "candidate_inputs": {name: fields.get(name) for name in policy["fields"]} if policy else {},
+                "impacts": [item["id"] for item in analysis.get("impacts", [])[:3]],
+            })
+            if (active and row.get("规则集版本") == active["rules"] and row.get("大模型参考")
+                    and sr.review_condition(active["policy"], fields, grade)):
+                analysis["review_suggestion"] = active["policy"]["name"]
+                analysis["review_version"] = active["version"]
+        row["sr_analysis"] = analysis
+    summary = sr.summarize(rows, report)
+    summary["cohort"] = report["cohort"]
+    summary["formula_terms"] = [
+        {key: term[key] for key in ("name", "coefficient", "center", "scale")}
+        for term in report["formula"]["terms"]
+    ]
+    if summary["items"]:
+        summary["explanation_token"] = _sr_tokens.dumps({
+            "version": report["version"],
+            "scope": "batch",
+            "total": summary["total"],
+            "scored": summary["scored"],
+            "items": {
+                item["id"]: {key: item[key] for key in ("average", "up", "down")}
+                for item in _sr_overview_items(summary["items"])
+            },
+        }, salt=SR_EXPLANATION_SALT)
+    result["sr_summary"] = summary
+    return result
+
+
+@app.get("/api/sr/report")
+def api_sr_report():
+    report = sr.load_report(BASE_DIR)
+    return jsonify(report) if report else (jsonify({"error": "暂无 SR 实验报告"}), 404)
+
+
+@app.post("/api/sr/explain")
+def api_sr_explain():
+    body = request.get_json(silent=True)
+    if not isinstance(body, dict) or not isinstance(body.get("token"), str):
+        return jsonify({"error": "请先完成判定，再生成解释"}), 400
+    try:
+        facts = _sr_tokens.loads(body["token"], salt=SR_EXPLANATION_SALT, max_age=86400)
+    except BadData:
+        return jsonify({"error": "这笔判定的解释凭证已失效，请重新判定"}), 400
+
+    report = sr.load_report(BASE_DIR)
+    if not report or facts["version"] != report["version"]:
+        return jsonify({"error": "SR 公式已更新，请重新判定后再解释"}), 409
+    items_by_id = {item["id"]: item for item in report["importance"]}
+    if not facts["items"] or any(key not in items_by_id for key in facts["items"]):
+        return jsonify({"error": "暂无可用于解读的字段影响数据"}), 404
+
+    model = get_llm_config(get_active_model())
+    if not model.ready:
+        return jsonify({"error": "当前没有可用的大模型，可在「模型与记录」选择已配置的模型"}), 503
+
+    batch = facts["scope"] == "batch"
+    thresholds = report["formula"]["thresholds"]
+    cohort = report["cohort"]
+    target = ("数据集自带的参考风险等级" if cohort.get("target") == "dataset_grade"
+              else "Agent 历史判定等级")
+    evidence = {"SR 拟合目标": target, "字段影响": []}
+    if batch:
+        evidence.update({"本批交易笔数": facts["total"], "可计算笔数": facts["scored"]})
+    else:
+        evidence["本笔 SR 分数"] = round(facts["score"], 3)
+        evidence["本笔 SR 估计等级"] = sr.LEVELS[bisect_right(thresholds, facts["score"])]
+
+    for key, impact in facts["items"].items():
+        item = items_by_id[key]
+        test = item["test"]
+        interval = test["interval"]
+        if interval and interval[0] > 0:
+            validation = f"保留此项后，公式在测试集上更接近{target}"
+        elif interval and interval[1] < 0:
+            validation = f"去掉此项后，公式在测试集上更接近{target}"
+        else:
+            validation = "整体作用尚不确定"
+        entry = {
+            "类型": item["kind"],
+            "字段或组合": item["name"],
+            "涉及字段": item["fields"],
+            "测试集结论": validation,
+        }
+        if batch:
+            entry.update({"本批平均影响幅度": round(impact["average"], 3),
+                          "推高笔数": impact["up"], "压低笔数": impact["down"]})
+        else:
+            entry.update({
+                "本笔字段值": impact["inputs"],
+                "本笔分数影响（正为推高，负为压低）": round(facts["score"] - impact["without"], 3),
+                "移除后 SR 分数": round(impact["without"], 3),
+                "移除后 SR 估计等级": sr.LEVELS[bisect_right(thresholds, impact["without"])],
+            })
+        evidence["字段影响"].append(entry)
+    if batch:
+        focus = (
+            "说清本批哪个因素影响最大，以及它在这些交易里大多把 SR 分数推向哪边。"
+            "再选一个与它有明显差异的因素，结合测试集的结果解释这种差异。"
+        )
+    else:
+        focus = (
+            "如果某个因素单独拿掉就会改变 SR 的估计等级，从这个变化讲起，并说清是哪个因素。"
+            "再说另一项在本笔怎么起作用，或这种作用在测试集里是否也看得见。"
+            "没有等级变化时，就讲最明显的分数影响，以及测试集上观察到了什么。"
+        )
+    messages = [
+        {"role": "system", "content": (
+            "给同事发一小段中文说明，用两三句讲清一件主要发现，全段约 90 至 130 字。"
+            + focus +
+            "可用一两个数字点明差异。组合有明显作用时可一并说明，测试结果支持时才说它对拟合目标有额外解释力。"
+            "依据所给候选项和证据判断，别说‘唯一’，别合计各项分差。等级只指 SR 估计。"
+            "只交付给同事看的正文，省掉开场、公式、指标名、计算口径及逐项汇报。"
+            "用日常措辞，也别推断欺诈原因或提出处置建议。"
+        )},
+        {"role": "user", "content": json.dumps(evidence, ensure_ascii=False)},
+    ]
+    text = call_chat_completions(model, messages, temperature=0.1)
+    if not text or not text.strip():
+        return jsonify({"error": "大模型暂未返回解读"}), 502
+    explanation = " ".join(text.split())
+    return jsonify({"explanation": explanation, "model": model.display})
+
+
+@app.post("/api/sr/review")
+def api_sr_review():
+    report = sr.load_report(BASE_DIR)
+    body = request.get_json(silent=True)
+    if not isinstance(body, dict) or body.get("grade") not in sr.LEVELS or not isinstance(body.get("token"), str):
+        return jsonify({"error": "请选择人工复核等级"}), 400
+    try:
+        assessment = _sr_tokens.loads(body["token"], max_age=86400)
+    except BadData:
+        return jsonify({"error": "判定记录已过期，请重新判定"}), 400
+    if not report or assessment["formula"] != report["version"]:
+        return jsonify({"error": "公式版本已更新，请重新判定"}), 409
+    case_id = sr.digest([assessment["txn"], assessment["fingerprint"], assessment["rules"],
+                         assessment["source"], assessment["formula"]])[:24]
+    grade = body["grade"]
+    replay = report["replay"]
+    comparison = replay["comparison"].get("sr", {})
+    checked = {"triggered": assessment["trigger"], "held_out_reviews": comparison.get("reviews"),
+               "held_out_mid_high": comparison.get("high", 0) + comparison.get("medium", 0),
+               "status": "通过" if replay["passed"] else "继续观察", "reasons": replay["reasons"]}
+    review = {**assessment, "reference_grade": grade, "source_of_reference": "人工复核录入",
+              "recorded_at": datetime.now(timezone.utc).isoformat(), "candidate_check": checked}
+    workspace = _sv.base if _sv is not None else BASE_DIR
+    atomic_json_write(workspace / "output" / "sr" / report["version"] / "reviews" / f"{case_id}.json", review)
+    return jsonify({"id": case_id, "different": grade != assessment["grade"], "validation": checked})
 
 
 def _run_llm_assess(

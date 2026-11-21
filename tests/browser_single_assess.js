@@ -15,9 +15,11 @@
   };
   const history = (value) => { $("#history-status").value = value; $("#history-status").dispatchEvent(new Event("change")); };
   let posts = [];
+  const explanations = [];
   const fetchOriginal = window.fetch;
   window.fetch = async (url, options) => {
     if (url === "/api/assess") posts.push(JSON.parse(options.body));
+    if (url === "/api/sr/explain") explanations.push(JSON.parse(options.body));
     return fetchOriginal(url, options);
   };
   const submit = async () => {
@@ -116,6 +118,68 @@
     await submit();
     assert($("#assess-result").textContent.includes("判定结果"), "样本判定未展示");
     checks.push("样本选择、自动载入、动态星号、完整判定");
+    const srReportResponse = await fetch("/api/sr/report");
+    if (srReportResponse.ok) {
+      const srReport = await srReportResponse.json();
+      const checkFormulaDetails = root => {
+        for (const kind of ["字段", "组合"]) {
+          const expected = srReport.importance.find(part => part.kind === kind);
+          if (!expected) continue;
+          const name = kind === "组合" ? expected.fields.join("、") : expected.name;
+          const detail = [...root.querySelectorAll(".sr-block details")].find(node =>
+            node.querySelector("summary").textContent.startsWith(`${name} · ${kind} · `) &&
+            node.querySelector("code")?.textContent.includes(srReport.formula.terms[expected.removed[0]].name));
+          assert(detail, `缺少 ${kind} ${name} 的公式项`);
+          detail.querySelector("summary").click();
+          const entries = [...detail.querySelectorAll(".sr-formula-terms > li")];
+          assert(detail.open && detail.textContent.includes("移除对应公式项后为") &&
+            !/历史交易测试|RMSE|R²/.test(detail.textContent), "详情应显示本笔分数变化和对应公式项");
+          assert(entries.length === expected.removed.length, `公式项数量不匹配 ${name}`);
+          expected.removed.forEach((index, offset) => {
+            const term = srReport.formula.terms[index];
+            const entry = entries[offset];
+            const coefficient = Number(entry.querySelector("strong").textContent.replace("−", "-"));
+            assert(coefficient === Number(term.coefficient.toPrecision(8)) &&
+              entry.querySelector("code").textContent.includes(term.name), `公式项或系数不匹配 ${term.name}`);
+          });
+        }
+      };
+      assert($("#assess-result .sr-block")?.textContent.includes("解释分"), "单笔没有 SR 解释分");
+      assert(!$("#assess-result .sr-block").textContent.includes("拟合目标为"), "单笔判定仍显示拟合目标说明");
+      await wait(() => $("#assess-result .sr-block > .sr-explain-answer")?.textContent.includes("测试解释模型"),
+        "单笔判定自动解读");
+      assert(document.querySelectorAll("#assess-result .sr-explain-answer").length === 1,
+        "单笔解读应合为一段");
+      const singleRequests = explanations.length;
+      checkFormulaDetails($("#assess-result"));
+      const review = $("#assess-result .sr-review");
+      review.querySelector("select").value = "低";
+      review.querySelector("button").click();
+      await wait(() => review.querySelector("[role=status]").textContent.includes("已记录"), "SR 复核提交");
+      assert(explanations.length === singleRequests, "展开字段重复调用大模型");
+      document.querySelector('[data-tab="sr"]').click();
+      await wait(() => $("#sr-report").textContent.includes("新规则候选回放"), "SR 报告与回放");
+      assert(!$("#sr-report").textContent.includes("拟合目标为"), "SR 报告仍显示拟合目标说明");
+      assert($("#sr-report").textContent.includes(`测试集 ${srReport.split.test.n} 笔`), "报告未标明测试集笔数");
+      document.querySelector('[data-tab="batch"]').click();
+      const precedingRequests = explanations.length;
+      $("#btn-batch").click();
+      await wait(() => !$("#btn-batch").disabled, "SR 内置样本批量评测");
+      assert(!$("#sr-batch").hidden && $("#sr-batch").textContent.includes("测试集移除对照"), "批量没有 SR 排行");
+      assert(!$("#sr-batch").textContent.includes("拟合目标为"), "批量排行仍显示拟合目标说明");
+      await wait(() => $("#sr-batch > .sr-explain-answer")?.textContent.includes("这批 72 笔"),
+        "批量判定自动解读");
+      assert(explanations.length === precedingRequests + 1, "批量结果中折叠的交易提前请求了解读");
+      $("#batch-tbody tr:first-child td:last-child").click();
+      const batchDetail = $("#batch-tbody tr:nth-child(2) td");
+      assert(!batchDetail.hidden && batchDetail.querySelector(".sr-block"), "批量没有逐笔 SR 详情");
+      assert(!batchDetail.querySelector(".sr-block").textContent.includes("拟合目标为"), "批量逐笔详情仍显示拟合目标说明");
+      checkFormulaDetails(batchDetail);
+      assert(!batchDetail.querySelector(".sr-explain-answer") && explanations.length === precedingRequests + 1,
+        "展开批量交易重复生成解读");
+      document.querySelector('[data-tab="assess"]').click();
+      checks.push("SR 单笔和批量各一段总览、字段及逐笔计算详情、复核提交、测试集对照和候选回放");
+    }
 
     reset();
     const fresh = {"交易ID":"BROWSER-NEW-TXN","客户ID":"BROWSER-NEW-CUSTOMER",

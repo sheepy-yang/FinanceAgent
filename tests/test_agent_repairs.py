@@ -124,6 +124,7 @@ class AgentRepairTests(DashboardFixture):
         self.assertEqual(list(self.root.glob(".rules-*.tmp")), [])
 
     def test_failed_adaptation_persistence_restores_runtime_thresholds(self):
+        batch_fixtures.stage_night_adaptation(self.agent, self.config)
         fields = [batch_fixtures.BatchAdaptationTests.fields(self, i) for i in range(3)]
         before = self.config.read_bytes()
         with patch.object(web, "get_llm_config", return_value=self.model_config()), \
