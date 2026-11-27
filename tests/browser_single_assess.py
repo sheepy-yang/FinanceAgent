@@ -30,18 +30,34 @@ def serve():
     def script():
         return (ROOT / "tests/browser_single_assess.js").read_text(encoding="utf-8"), 200, {"Content-Type": "text/javascript"}
 
-    @web.app.route("/_test_batch_reference",methods=["POST"])
-    def batch_reference():
+    batch_rows = []
+    original_batch = web.app.view_functions["api_assess_batch"]
+
+    @web.app.post("/_test_batch_reference")
+    def prepare_batch_reference():
         from test_batch_adaptation import BatchAdaptationTests, stage_night_adaptation
         stage_night_adaptation(web._agent, web._sv.rules_config_path)
-        fixture=SimpleNamespace(records=SingleAssessTests.records)
-        rows=[BatchAdaptationTests.fields(fixture,i) for i in range(200)]
-        cfg=SimpleNamespace(name="browser-batch-model",model="browser-mock",display="浏览器测试模型",ready=True,llm_batch_workers=1)
-        def score(records,**kwargs):
+        web._sv._cool.pop("P2_NIGHT.night_7d", None)
+        fixture = SimpleNamespace(records=SingleAssessTests.records)
+        batch_rows.extend(SimpleNamespace(fields=BatchAdaptationTests.fields(fixture, i)) for i in range(200))
+        return web.jsonify({"ready": True})
+
+    def batch_reference():
+        if not batch_rows:
+            return original_batch()
+        cfg = SimpleNamespace(name="browser-batch-model", model="browser-mock", display="浏览器测试模型",
+                              ready=True, llm_batch_workers=1)
+
+        def score(records, **kwargs):
             return [{"交易ID":r["交易ID"],"模型风险分":.9,"大模型参考风险等级":"高",
                      "大模型参考结论":"电诈风险","依据":"浏览器集成测试参考意见"} for r in records],"ok"
-        with patch.object(web,"get_llm_config",return_value=cfg),patch.object(web,"llm_assess",side_effect=score):
-            return web.jsonify(web.run_llm_assess(rows))
+
+        with patch.object(web, "_records", batch_rows.copy()), patch.object(web, "get_llm_config", return_value=cfg), \
+             patch.object(web, "llm_assess", side_effect=score):
+            batch_rows.clear()
+            return original_batch()
+
+    web.app.view_functions["api_assess_batch"] = batch_reference
 
     engine = SimpleNamespace(name=web.ENGINE_MODEL, model="", display="原始规则引擎", ready=False)
     explain_model = SimpleNamespace(display="测试解释模型", ready=True)

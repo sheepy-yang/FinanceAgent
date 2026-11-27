@@ -13,6 +13,13 @@
   function format(value) { return typeof value === 'string' ? value : JSON.stringify(value, null, 2); }
   function paint() {
     const state = runs.get(selected)?.data;
+    const ruleUpdate = state?.batches.runtime?.rule_update;
+    const ruleNotice = el('lc-rule-update');
+    const noticeRun = ruleUpdate ? selected : '';
+    if ((ruleNotice.dataset.runId || '') !== noticeRun) {
+      ruleNotice.innerHTML = ruleUpdate ? renderAdaptBatchHtml(ruleUpdate, {showPath:false}) : '';
+      ruleNotice.dataset.runId = noticeRun;
+    }
     if (!state) return;
     el('lc-status').textContent = ({running:'运行中 · 实时更新', completed:'本次判定已完成', failed:'本次判定失败'})[state.status] || state.status;
     el('lc-dot').className = 'lc-dot ' + state.status;
@@ -98,10 +105,12 @@
     const select = el('lc-run'); select.querySelector('option[value=""]')?.remove();
     select.prepend(option(id, new Date().toLocaleTimeString('zh-CN', {hour12:false}) + ' · ' + ({'/api/assess':'单笔判定','/api/assess_batch':'批量判定','/api/assess_import':'导入判定','/api/llm_assess':'模型判定'})[url.pathname]));
     select.value = id;
-    el('live-context').open = true; el('lc-status').textContent = '正在建立上下文…'; el('lc-dot').className = 'lc-dot running';
-    el('live-context').scrollIntoView({behavior:'smooth', block:'start'});
+    el('lc-status').textContent = '正在建立上下文…'; el('lc-dot').className = 'lc-dot running';
     el('lc-content').replaceChildren(plain('正在等待本次判定的上下文…'));
     el('lc-events').replaceChildren(); el('lc-metrics').textContent = '正在校验输入…';
+    const ruleNotice = el('lc-rule-update');
+    ruleNotice.replaceChildren();
+    ruleNotice.dataset.runId = '';
     // Begin the POST first; poll independently while that request waits for the model.
     const pending = fetchOriginal(input, {...init, headers});
     poll(id);

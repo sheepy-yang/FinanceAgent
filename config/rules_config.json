@@ -1,11 +1,11 @@
 {
   "meta": {
-    "rule_set_version": "1.6",
+    "rule_set_version": "1.7",
     "description": "信用卡欺诈监测 Agent 业务规则配置（示例阈值，来自《信用卡欺诈监测Agent业务规则逻辑》，投产前需业务/合规/模型团队联合校准）",
-    "updated_at": "2026-11-07",
+    "updated_at": "2026-11-27",
     "approver": "联调示例",
-    "last_self_adapt": "2026-11-07 21:17:50",
-    "adapt_seq": 8,
+    "last_self_adapt": "2026-11-27 22:51:40",
+    "adapt_seq": 9,
     "param_changes": {
       "P2_HIGH_RISK_MCC.high_risk_mcc_7d": {
         "seq": 1,
@@ -54,6 +54,13 @@
         "at": "2026-11-07 21:17:50",
         "from": 2.0,
         "to": 1.8,
+        "direction": "收紧"
+      },
+      "P2_NIGHT.night_7d": {
+        "seq": 9,
+        "at": "2026-11-27 22:51:40",
+        "from": 8.0,
+        "to": 7,
         "direction": "收紧"
       }
     }
@@ -170,7 +177,7 @@
       "rule_type": "enhance",
       "enabled": true,
       "params": {
-        "night_7d": 8,
+        "night_7d": 7,
         "night_30d": 25
       },
       "description": "近7日夜间交易次数 >= 8 或近30日夜间交易次数 >= 24（极端夜间高频），提升风险等级并补充夜间异常原因。普通夜间高频由中风险轨道P2资金流/跨区域等组合规则体现。"

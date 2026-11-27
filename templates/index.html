@@ -145,6 +145,9 @@
   th { background: var(--navy); color: #fff; font-weight: 600; white-space: nowrap; }
   tr:hover td { background: #f8fafc; }
   .table-wrap { overflow: auto; max-height: 560px; }
+  .adapt-summary-table td { vertical-align: top; }
+  .adapt-evidence summary { cursor:pointer; color:var(--navy); }
+  .adapt-evidence .table-wrap { max-height:360px; }
   .hit-list { margin: 8px 0 0 0; padding-left: 18px; }
   .hit-list li { margin-bottom: 6px; font-size: 13px; }
   .hit-list .reason { color: var(--muted); font-size: 12px; }
@@ -299,6 +302,7 @@
     <button class="tab-btn" data-tab="llm"><span data-ov-icon="sparkles"></span>模型与记录<span class="workspace-dot"></span></button>
     <button class="tab-btn" data-tab="rules"><span data-ov-icon="sliders"></span>规则管理</button>
     <button class="tab-btn" data-tab="evaluate"><span data-ov-icon="chart"></span>模型评估</button>
+    <button class="tab-btn" data-tab="live-context">Live Context</button>
     <button class="tab-btn" data-tab="sr"><span data-ov-icon="chart"></span>SR 字段分析</button>
   </nav>
 </aside>
@@ -314,8 +318,6 @@
 </div>
 
 <main class="main" id="main-content" tabindex="-1">
-
-  {% include 'live_context.html' %}
 
   <!-- 概览 -->
   <div class="panel active" id="panel-overview">
@@ -494,6 +496,10 @@
       <div class="muted mt10" style="font-size:12px">基准样本回测与上传交易参考评估分别展示。评估使用当前本地规则和相似样本参考评分，不调用所选大模型；一致率表示与参考值的吻合程度，不代表 DeepSeek 等大模型的实测准确率。</div>
     </div>
     <div id="evaluate-result"></div>
+  </div>
+
+  <div class="panel" id="panel-live-context">
+    {% include 'live_context.html' %}
   </div>
 
   <div class="panel" id="panel-sr">
@@ -924,7 +930,8 @@ function renderAssessResult(r) {
       <div class="mt10"><b>命中规则清单：</b></div>
       ${hitList}
       ${simRows}
-    </div>`;
+    </div>
+    ${renderAssessmentAdaptation(r)}`;
   SRView.explainAutomatically(box);
   box.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
@@ -954,9 +961,7 @@ $("#btn-batch").addEventListener("click", async () => {
     $("#batch-status").innerHTML =
       `<div class="muted mt10" style="color:#2e7d32">内置样本测试完成：${esc(data["判定笔数"])} 笔 · ` +
       `${src}${modelTxt} · 缓存命中 <b>${hit}</b> 笔（不重复调用大模型）· 本次大模型调用 <b>${calls}</b> 次</div>` +
-      (data["adapt_batch"]
-        ? renderAdaptBatchHtml(data["adapt_batch"])
-        : (data["adapt_note"] ? `<div class="muted mt10" style="font-size:12px">${esc(data["adapt_note"])}</div>` : ""));
+      renderAssessmentAdaptation(data);
     if (data["adapt_batch"]) {
       await loadRules();
       loadRulesLog();
@@ -993,9 +998,7 @@ $("#btn-import").addEventListener("click", async () => {
         `缓存命中 ${esc(data["缓存命中数"] ?? 0)} 笔 · 本次大模型调用 ${esc(data["大模型调用次数"] ?? 0)} 次 · ` +
         `规则集版本 v${esc(data["rule_set_version"] || "-")}</div>`
       + `<div class="muted mt10">已同步风险总览：新增 <b>${esc(data["新增"] ?? 0)}</b> 笔，更新 <b>${esc(data["更新"] ?? 0)}</b> 笔，监测交易总数 <b>${esc(data["监测交易总数"] ?? "-")}</b> 笔。</div>`
-      + (data["adapt_batch"]
-          ? renderAdaptBatchHtml(data["adapt_batch"])
-          : (data["adapt_note"] ? `<div class="muted mt10" style="font-size:12px">${esc(data["adapt_note"])}</div>` : ""));
+      + renderAssessmentAdaptation(data);
     renderBatch(data["结果"] || [], data.sr_summary);
     await Promise.all([loadSummary(), loadEvaluate()]);
     if (data["adapt_batch"]) {
@@ -1395,6 +1398,11 @@ function pct(v) {
   return Number.isFinite(n) ? (n * 100).toFixed(1) + "%" : "-";
 }
 
+function renderAssessmentAdaptation(data) {
+  if (data.adapt_batch) return renderAdaptBatchHtml(data.adapt_batch);
+  return data.adapt_note ? `<div class="muted mt10">本次规则未变更。${esc(data.adapt_note)}</div>` : "";
+}
+
 function renderAdaptBatchHtml(b, opts) {
   if (!b) return "";
   const o = opts || {};
@@ -1408,15 +1416,43 @@ function renderAdaptBatchHtml(b, opts) {
   const statChip = (label, value, tone) =>
     `<span class="tag" style="background:#f4f7fb;color:${tone || "#173a5b"};border:1px solid #dbe3ec">${label} <b>${esc(value)}</b></span>`;
 
-  let rows = adjs.map((a) => `<tr>
-      <td>${esc(a["rule_id"])}</td>
+  const rows = adjs.map((a) => {
+    const examples = (a.evidence_details || []).slice(0, 5);
+    return `<tr>
+      <td>${a.rule_name ? `${esc(a.rule_name)}<br>` : ""}${esc(a.rule_id)}</td>
       <td>${esc(a["param"])}</td>
       <td>${esc(a["old_value"])} → <b>${esc(a["new_value"])}</b></td>
       <td>${esc(a["direction"])}</td>
-      <td>${esc(a["evidence_count"] ?? "-")}</td>
+      <td>${a.evidence_count == null ? "-" : `${esc(a.evidence_count)} 笔`}</td>
       <td>${pct(a["agreement_before"])} → ${pct(a["agreement_after"])}</td>
-      <td style="text-align:left">${esc(a["evidence"] || "-")}</td>
-    </tr>`).join("");
+      <td style="text-align:left">${examples.length
+        ? `<div class="muted">依据样本共 ${esc(a.evidence_count ?? examples.length)} 笔，当前展示 ${examples.length} 笔</div>
+          <ul class="hit-list">${examples.map((item) => `<li>
+            <b>${esc(item.txn_id)}</b> · ${esc(item.field)} ${esc(item.value ?? "-")}<br>
+            <span class="muted">规则等级 ${esc(item.rule_level_before)} → ${esc(item.rule_level_after)} · 参考结论 ${esc(item.reference_conclusion)}</span>
+          </li>`).join("")}</ul>`
+        : esc(a.evidence || "-")}</td>
+      <td style="text-align:left">${esc(a.reason || "-")}</td>
+    </tr>`;
+  }).join("");
+
+  const evidenceLists = adjs.map((a) => {
+    const evidence = a.all_evidence_details || a.evidence_details || [];
+    if (a.evidence_count > evidence.length) {
+      return `<div class="muted mt10">${esc(a.rule_id)} / ${esc(a.param)} 的历史记录仅保存了 ${evidence.length} 笔样本明细。</div>`;
+    }
+    if (!evidence.length) return "";
+    return `<details class="adapt-evidence mt10">
+      <summary>查看全部依据样本 · ${esc(a.rule_id)} / ${esc(a.param)}（${evidence.length} 笔）</summary>
+      <div class="table-wrap mt10" tabindex="0" aria-label="${esc(a.rule_id)} / ${esc(a.param)} 的依据样本清单">
+        <table><thead><tr><th>交易 ID</th><th>依据字段</th><th>字段值</th><th>规则等级变化</th><th>参考结论</th></tr></thead>
+        <tbody>${evidence.map((item) => `<tr>
+          <td>${esc(item.txn_id)}</td><td>${esc(item.field)}</td><td>${esc(item.value ?? "-")}</td>
+          <td>${esc(item.rule_level_before)} → ${esc(item.rule_level_after)}</td><td>${esc(item.reference_conclusion)}</td>
+        </tr>`).join("")}</tbody></table>
+      </div>
+    </details>`;
+  }).join("");
 
   let rejHtml = "";
   if (rej.length) {
@@ -1435,9 +1471,9 @@ function renderAdaptBatchHtml(b, opts) {
 
   const tableHtml = adjs.length
     ? `<div class="table-wrap mt10" style="max-height:280px">
-        <table><thead><tr>
-          <th>规则ID</th><th>参数</th><th>旧值 → 新值</th><th>方向</th><th>触发样本数</th>
-          <th>本批一致率</th><th>依据样本（前5）</th>
+        <table class="adapt-summary-table"><thead><tr>
+          <th>规则</th><th>参数</th><th>旧值 → 新值</th><th>方向</th><th>依据样本总数</th>
+          <th>本批一致率</th><th>依据样本（最多5笔）</th><th>采纳理由</th>
         </tr></thead><tbody>${rows}</tbody></table></div>`
     : `<div class="muted mt10" style="font-size:12px">本批未采纳参数调整：需同时满足参考一致率提升与已知样本回归不退步。具体原因见本批说明和未采纳候选。</div>`;
 
@@ -1448,7 +1484,7 @@ function renderAdaptBatchHtml(b, opts) {
         ${b["model"] ? `<span class="muted" style="font-weight:400"> · 模型 ${esc(b["model"])}</span>` : ""}
       </div>
       <span class="tag" style="background:${adjs.length ? "#e8f5e9" : "#e3f2fd"};color:${color};border:1px solid ${adjs.length ? "#a5d6a7" : "#b3d4f2"}">
-        ${esc(b["status"] || (adjs.length ? "已优化参数" : "检查通过"))}
+        ${adjs.length ? "规则已更新" : "规则未变更"}${b.status ? ` · ${esc(b.status)}` : ""}
       </span>
     </div>
     <div class="mt10" style="display:flex;gap:8px;flex-wrap:wrap;font-size:12px">
@@ -1468,6 +1504,7 @@ function renderAdaptBatchHtml(b, opts) {
     ${b["reference_source"] ? `<div class="muted mt10">校准参照：${esc(b["reference_source"])} · 未参与校准 ${esc(b["excluded_count"] ?? 0)} 笔</div>` : ""}
     ${b["regression"] ? `<div class="muted mt10">已知样本回归：${esc(b["regression"]["sample_count"])} 笔，一致 ${esc(b["regression"]["agree_before"])} → ${esc(b["regression"]["agree_after"])}；新增退步 ${esc((b["regression"]["regressed_ids"] || []).length)} 笔；${b["regression"]["passed"] ? "通过" : "未通过"}</div>` : ""}
     ${tableHtml}
+    ${evidenceLists}
     ${rejHtml}
     ${o.showPath === false ? "" : `<div class="muted" style="font-size:12px;margin-top:6px">白盒记录：<code>rules.md → 自适配批次记录</code></div>`}
   </div>`;

@@ -115,8 +115,30 @@
     assert($("#history-status").value === "已提供历史数据", "完整样本没有识别历史状态");
     assert(field("近7日入出账比").required, "完整历史场景未标为必填");
     assert(!field("客户年龄").required && !field("近7日线上交易笔数").required, "选填字段误标为必填");
+    const contextTab = $('.tab-btn[data-tab="live-context"]');
+    const contextPanel = $("#panel-live-context");
+    assert(contextPanel.contains($("#lc-mode")) && !contextPanel.getClientRects().length, "业务页仍在展示 Live Context");
+    contextTab.click();
+    assert(contextPanel.getClientRects().length && contextTab.getAttribute("aria-current") === "page" &&
+      $("#workspace-title").textContent === "Live Context" && $("#lc-events").getClientRects().length,
+      "Live Context 未作为独立页面显示");
+    assert(document.documentElement.scrollWidth <= window.innerWidth, "Live Context 页面横向溢出");
+    $("#lc-mode").value = "observe";
+    $('[data-tab="assess"]').click();
     await submit();
     assert($("#assess-result").textContent.includes("判定结果"), "样本判定未展示");
+    assert($("#assess-result").textContent.includes("本次规则未变更"), "本地单笔判定缺少规则状态");
+    assert($("#panel-assess").classList.contains("active") && !contextPanel.getClientRects().length,
+      "发起单笔判定时应留在业务页");
+    contextTab.click();
+    await wait(() => $("#lc-dot").classList.contains("completed"), "Live Context 收到判定完成事件");
+    const singleRun = $("#lc-run").value;
+    const context = await api(`/api/context/${singleRun}`);
+    assert(context.mode === "observe" && $("#lc-events").textContent.includes("判定完成") &&
+      $("#lc-content").textContent.includes(window._samples[0]["交易ID"]), "跨页策略或执行记录未联动");
+    $("#lc-mode").value = "auto";
+    $('[data-tab="assess"]').click();
+    checks.push("Live Context 一级导航、业务页隐藏、跨页策略和判定追踪");
     checks.push("样本选择、自动载入、动态星号、完整判定");
     const srReportResponse = await fetch("/api/sr/report");
     if (srReportResponse.ok) {
@@ -165,6 +187,15 @@
       const precedingRequests = explanations.length;
       $("#btn-batch").click();
       await wait(() => !$("#btn-batch").disabled, "SR 内置样本批量评测");
+      assert($("#panel-batch").classList.contains("active") && !contextPanel.getClientRects().length,
+        "发起批量判定时应留在业务页");
+      contextTab.click();
+      await wait(() => $("#lc-dot").classList.contains("completed"), "Live Context 收到批量判定完成事件");
+      assert($("#lc-run").selectedOptions[0].textContent.includes("批量判定"), "Live Context 未选中最新批量记录");
+      $("#lc-run").value = singleRun;
+      $("#lc-run").dispatchEvent(new Event("change"));
+      assert($("#lc-content").textContent.includes(window._samples[0]["交易ID"]), "无法重新查看单笔记录");
+      $('[data-tab="batch"]').click();
       assert(!$("#sr-batch").hidden && $("#sr-batch").textContent.includes("测试集移除对照"), "批量没有 SR 排行");
       assert(!$("#sr-batch").textContent.includes("拟合目标为"), "批量排行仍显示拟合目标说明");
       await wait(() => $("#sr-batch > .sr-explain-answer")?.textContent.includes("这批 72 笔"),
@@ -240,21 +271,50 @@
     assert(!$("#assess-result").textContent && !field("交易ID").value && !$("#assess-select").value,
       "清空表单未同步清除样本选择和旧结果");
     checks.push("清空表单、样本选择和旧结果");
-    const batch = await api("/_test_batch_reference", {method:"POST"});
-    assert(batch.adapt_batch.analyzed === 200, "新批分析数应为200");
-    assert(batch.adapt_batch.regression.sample_count === 72 && batch.adapt_batch.regression.passed, "缺少72条回归保护");
-    assert(batch.adapt_batch.adjustments.length > 0, "批量集成测试应产生临时参数调整");
+    await api("/_test_batch_reference", {method:"POST"});
     document.querySelector('[data-tab="batch"]').click();
-    renderBatch(batch.results);
-    $("#batch-status").innerHTML = renderAdaptBatchHtml(batch.adapt_batch);
+    $("#btn-batch").click();
+    await wait(() => !$("#btn-batch").disabled, "200笔判定及规则自适配");
     const firstBatchRow = $("#batch-tbody").firstElementChild;
     assert(firstBatchRow.children.length === 13, "批量表头与列数不一致");
     assert(firstBatchRow.children[3].textContent === "高", "没有独立显示模型参考等级");
     assert(firstBatchRow.children[5].textContent === "中", "没有保留更新前规则等级");
     assert(firstBatchRow.children[6].textContent === "高", "最终结果未按更新后规则重算");
-    assert($("#batch-status").textContent.includes("本批参考一致率"), "没有区分本批参考一致率");
-    assert($("#batch-status").textContent.includes("已知样本回归：72 笔"), "没有单独展示已知样本回归");
-    checks.push("200条本批更新、72条回归保护、模型参考与规则前后结果分列展示");
+    const checkRuleNotice = root => {
+      const notice = root.textContent;
+      for (const expected of ["规则已更新", "P2_NIGHT", "8 → 7", "分析样本 200 笔", "本批参考一致率",
+        "已知样本回归：72 笔", "BATCH-NEW-0000 · 近7日夜间交易笔数 7", "规则等级 中 → 高 · 参考结论 电诈风险",
+        "依据样本总数", "依据样本共 200 笔，当前展示 5 笔"]) {
+        assert(notice.includes(expected), `规则变更说明缺少 ${expected}`);
+      }
+      assert(root.querySelectorAll(".adapt-summary-table .hit-list li").length === 5, "主表展示的依据样本超过 5 笔");
+      const details = root.querySelector(".adapt-evidence");
+      details.querySelector("summary").click();
+      const evidence = details.querySelectorAll("tbody tr");
+      assert(details.open && evidence.length === 200, "全部依据样本未完整展开");
+      assert(evidence[199].cells[0].textContent === "BATCH-NEW-0199" && evidence[199].cells[2].textContent === "7",
+        "未完整展示末笔依据样本和字段值");
+    };
+    checkRuleNotice($("#batch-status"));
+    contextTab.click();
+    await wait(() => $("#lc-dot").classList.contains("completed"), "Live Context 收到规则更新");
+    checkRuleNotice($("#lc-rule-update"));
+    $("#lc-view").dispatchEvent(new Event("change"));
+    assert($("#lc-rule-update .adapt-evidence").open, "切换上下文视图时依据样本清单被收起");
+    const changedRun = await api(`/api/context/${$("#lc-run").value}`);
+    const olderBatch = changedRun.batches.runtime.rule_update;
+    delete olderBatch.adjustments[0].all_evidence_details;
+    const olderNotice = document.createElement("div");
+    olderNotice.innerHTML = renderAdaptBatchHtml(olderBatch);
+    assert(olderNotice.textContent.includes("依据样本共 200 笔，当前展示 5 笔") &&
+      olderNotice.textContent.includes("历史记录仅保存了 5 笔样本明细") && !olderNotice.querySelector(".adapt-evidence"),
+      "历史批次没有正确说明已保存的依据样本范围");
+    assert($("#lc-events").textContent.includes("规则集已更新"), "执行过程未标注规则已更新");
+    $("#lc-run").value = singleRun;
+    $("#lc-run").dispatchEvent(new Event("change"));
+    assert(!$("#lc-rule-update").textContent, "切换到未变更的判定时仍显示其他判定的变更内容");
+    $('[data-tab="batch"]').click();
+    checks.push("200笔触发规则更新，批量结果及 Live Context 展示字段样本与72笔回归保护");
     const uploadRows = async rows => {
       const columns = Object.keys(rows[0]);
       const cell = value => '"' + String(value ?? "").replace(/"/g, '""') + '"';
@@ -269,6 +329,15 @@
     const uploadedOne = {...fresh, "交易ID":"BROWSER-UPLOAD/1", "交易金额":100};
     const uploadedTwo = {...fresh, "交易ID":"BROWSER-UPLOAD/2", "交易金额":200};
     await uploadRows([uploadedOne, uploadedTwo]);
+    assert($("#import-status").textContent.includes("本次规则未变更"), "导入结果缺少规则状态");
+    assert($("#panel-batch").classList.contains("active") && !contextPanel.getClientRects().length,
+      "发起导入判定时应留在业务页");
+    contextTab.click();
+    await wait(() => $("#lc-dot").classList.contains("completed"), "Live Context 收到导入判定完成事件");
+    assert($("#lc-run").selectedOptions[0].textContent.includes("导入判定") &&
+      $("#lc-content").textContent.includes(uploadedOne["交易ID"]), "导入判定记录未同步到 Live Context");
+    $('[data-tab="batch"]').click();
+    checks.push("Live Context 导入判定记录联动");
     assert($("#ov-total").textContent === "74笔" && $("#ov-nav-count").textContent === "74", "上传后统计没有自动增加到74");
     assert($("#ov-total-note").textContent.includes("上传 2 笔"), "没有标明上传交易数");
     assert($("#eval-total").textContent === "74" && $("#eval-baseline-count").textContent === "72" && $("#eval-imported-count").textContent === "2", "上传后评估数量没有自动更新");

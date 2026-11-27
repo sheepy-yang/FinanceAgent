@@ -416,6 +416,8 @@ def api_assess():
     result["llm_used"] = data["llm_used"]
     result["status"] = data["status"]
     result["模型"] = data.get("model_display")
+    result["adapt_batch"] = data.get("adapt_batch")
+    result["adapt_note"] = data.get("adapt_note", "")
     result[HISTORY_KEY] = checked.history_status
     analysis = result.get("sr_analysis")
     if analysis and analysis["status"] == "ready":
@@ -451,6 +453,7 @@ def _single_incomplete_detail(checked: SingleInput) -> dict[str, Any]:
                       for r in agent.engine.list_rules() if r.enabled and r.rule_id != "P0_DATA_QUALITY"],
         "判定笔数": 1, "缓存命中数": 0, "新判定数": 1, "大模型调用次数": 0,
         "llm_used": False, "status": "数据不完整，需补齐数据或人工核验",
+        "adapt_note": "历史数据不完整，本次仅执行数据质量检查。",
     })
     run = CURRENT_RUN.get()
     detail["sr_analysis"] = sr.explain(None, rec.fields, assessed.risk_level, unavailable=reason)
@@ -1163,9 +1166,12 @@ def _run_llm_assess(
             if _sv is not None:
                 _sv._seq, _sv._cool = sv._seq, dict(sv._cool)
         if run:
-            run.snapshot_batch("runtime", stage="decided", results=[
+            rule_update = adapt_batch if adapt_batch and adapt_batch.get("adjustments") else None
+            run.snapshot_batch("runtime", stage="decided", rule_update=rule_update, results=[
                 {key: detail.get(key) for key in ("交易ID", "模型风险分", "模拟风险等级", "判定来源", "命中规则清单")}
                 for detail in details])
+            if rule_update:
+                emit("rules_updated", f"规则集已更新 v{rule_update['version_before']} → v{rule_update['version_after']}")
             emit("decided", f"已完成 {len(details)} 笔规则判定；实时上下文保留供检查")
         return {
             "llm_used": llm_used,

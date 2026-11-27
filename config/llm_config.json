@@ -32,5 +32,5 @@
       "timeout": 180
     }
   },
-  "active_model": "modelscope-deepseek-v4.1-flash"
+  "active_model": "deepseek-chat"
 }

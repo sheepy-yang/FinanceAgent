@@ -64,6 +64,17 @@ PARAM_LIMITS: dict[str, dict[str, dict[str, Any]]] = {
     },
 }
 
+# 参数对应的判定输入。分数上限使用校准时固定的风险分。
+EVIDENCE_FIELDS = {
+    "night_7d": ("night_7d", "近7日夜间交易笔数"),
+    "night_30d": ("night_30d", "近30日夜间交易笔数"),
+    "cross_region_30d": ("cross_region_30d", "近30日跨区域笔数"),
+    "online_30d": ("online_30d", "近30日线上交易笔数"),
+    "high_risk_mcc_7d": ("high_risk_mcc_7d", "近7日高风险MCC笔数"),
+    "in_out_ratio_min": ("in_out_ratio", "近7日入出账比"),
+    "score_max": (None, "风险分"),
+}
+
 # 单次自适配最多分析多少笔新样本（超出时取本批最新的 N 笔）
 ANALYZE_LIMIT = 500
 # 单次自适配最多采纳多少项参数调整（防一次性大幅改动规则集）
@@ -638,6 +649,7 @@ class AdaptSuggestion:
     agreement_before: float = 0.0
     agreement_after: float = 0.0
     evidence_count: int = 0
+    evidence_details: list[dict[str, Any]] = field(default_factory=list)
 
 
 @dataclass
@@ -800,11 +812,20 @@ def _search_params(
         _, rule_id, param, old, new, st, down = best
         agent.update_rule_param(rule_id, param, new)
         new_agrees = [
-            evaluator.samples[i].txn_id
-            for i, lv in enumerate(st["levels"])
-            if lv != base["levels"][i]
-            and _conclusion_of(lv) == evaluator.samples[i].conclusion
+            (sample, before, after)
+            for sample, before, after in zip(evaluator.samples, base["levels"], st["levels"])
+            if _conclusion_of(before) != sample.conclusion and _conclusion_of(after) == sample.conclusion
         ]
+        feature, label = EVIDENCE_FIELDS[param]
+        evidence_details = []
+        for sample, before, after in new_agrees:
+            if feature:
+                value = getattr(sample.features, feature)
+            else:
+                value = sample.score if sample.score is not None else agent.reference_samples.estimate(sample.features)
+            evidence_details.append({"txn_id": sample.txn_id, "field": label, "value": value,
+                                     "reference_conclusion": sample.conclusion,
+                                     "rule_level_before": before, "rule_level_after": after})
         limit = PARAM_LIMITS[rule_id][param]
         direction = "收紧" if down else "放宽"
         applied.append(
@@ -814,7 +835,7 @@ def _search_params(
                 old_value=old if limit.get("int_step") else round(old, 2),
                 new_value=new,
                 direction=direction,
-                evidence=new_agrees[:5],
+                evidence=[row["txn_id"] for row in evidence_details[:5]],
                 reason=(
                     f"以 {base['total']} 笔本批参考结论为参照，"
                     f"{rule_id}.{param}（{limit.get('label', param)}）由 {old:g} {direction}至 {new:g}："
@@ -826,6 +847,7 @@ def _search_params(
                 agreement_before=base["agreement"],
                 agreement_after=st["agreement"],
                 evidence_count=len(new_agrees),
+                evidence_details=evidence_details,
             )
         )
         used.add(f"{rule_id}.{param}")
@@ -1303,12 +1325,15 @@ class SelfVerifyEngine:
                 "time": time.strftime("%Y-%m-%d %H:%M:%S"),
                 "trigger": trigger,
                 "rule_id": a.rule_id,
+                "rule_name": self.agent.engine.get_rule(a.rule_id).name,
                 "param": a.param,
                 "old_value": a.old_value,
                 "new_value": a.new_value,
                 "direction": a.direction,
                 "evidence": ", ".join(a.evidence),
                 "evidence_count": a.evidence_count,
+                "evidence_details": a.evidence_details[:5],
+                "all_evidence_details": a.evidence_details,
                 "reason": a.reason,
                 "mode": a.mode,
                 "gain": a.gain,

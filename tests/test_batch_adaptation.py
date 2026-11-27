@@ -28,6 +28,7 @@ def stage_night_adaptation(agent, path):
         if values:
             rule["params"].update(values)
             agent.update_rule_params(rule["rule_id"], values)
+    config.get("meta", {}).get("param_changes", {}).pop("P2_NIGHT.night_7d", None)
     path.write_text(json.dumps(config, ensure_ascii=False), encoding="utf-8")
 
 
@@ -96,6 +97,18 @@ class BatchAdaptationTests(unittest.TestCase):
         change=batch["adjustments"][0]
         self.assertEqual((change["rule_id"],change["param"],change["old_value"],change["new_value"]),
                          ("P2_NIGHT","night_7d",8,7))
+        self.assertEqual(change["rule_name"], self.agent.engine.get_rule("P2_NIGHT").name)
+        self.assertEqual(change["evidence_count"], 200)
+        self.assertEqual(len(change["evidence_details"]), 5)
+        self.assertEqual(change["evidence_details"], change["all_evidence_details"][:5])
+        self.assertEqual([row["txn_id"] for row in change["all_evidence_details"]],
+                         [f"BATCH-NEW-{i:04d}" for i in range(200)])
+        self.assertEqual(change["evidence_details"][0], {
+            "txn_id": "BATCH-NEW-0000", "field": "近7日夜间交易笔数", "value": 7,
+            "reference_conclusion": "电诈风险", "rule_level_before": "中", "rule_level_after": "高",
+        })
+        self.assertEqual(web._sv.log.recent_batches()[0]["adjustments"][0]["all_evidence_details"],
+                         change["all_evidence_details"])
         self.assertEqual(self.agent.engine.get_rule("P2_NIGHT").params["night_7d"],7)
         config=json.loads(self.cfg.read_text(encoding="utf-8"))
         self.assertEqual(result["rule_set_version"],config["meta"]["rule_set_version"])
@@ -150,8 +163,26 @@ class BatchAdaptationTests(unittest.TestCase):
         self.assertEqual(result["有效记录"],200)
         self.assertEqual(result["adapt_batch"]["analyzed"],200)
         self.assertEqual(result["adapt_batch"]["regression"]["sample_count"],72)
-        self.assertTrue(result["adapt_batch"]["adjustments"])
+        changes = result["adapt_batch"]["adjustments"]
+        self.assertEqual(changes[0]["evidence_details"][0]["txn_id"], "BATCH-NEW-0000")
+        context = self.client.get(f"/api/context/{response.headers['X-Context-Run-ID']}").json
+        self.assertEqual(context["batches"]["runtime"]["rule_update"]["adjustments"], changes)
+        self.assertTrue(any(event["kind"] == "rules_updated" for event in context["events"]))
         self.assertTrue(all(row["模拟风险等级"]=="高" for row in result["结果"]))
+
+    def test_single_model_assessment_explains_insufficient_samples(self):
+        with patch.object(web, "get_llm_config", return_value=self.model), \
+             patch.object(web, "llm_assess", side_effect=self.model_result):
+            response = self.client.post("/api/assess", json={"fields": self.fields(0)})
+        self.assertEqual(response.status_code, 200, response.json)
+        batch = response.json["adapt_batch"]
+        self.assertEqual(batch["status"], "样本量不足")
+        self.assertEqual(batch["adjustments"], [])
+        self.assertEqual(batch["version_before"], batch["version_after"])
+        self.assertEqual(self.cfg.read_bytes(), self.fixture_config)
+        context = self.client.get(f"/api/context/{response.headers['X-Context-Run-ID']}").json
+        self.assertIsNone(context["batches"]["runtime"]["rule_update"])
+        self.assertFalse(any(event["kind"] == "rules_updated" for event in context["events"]))
 
     def test_no_improvement_leaves_rules_unchanged(self):
         result,_=self.request([self.fields(i) for i in range(12)],
