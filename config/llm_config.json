@@ -30,7 +30,14 @@
       "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
       "api_key_env": "MODELSCOPE_API_KEY",
       "timeout": 180
+    },
+    "modelscope-qwen": {
+      "label": "魔搭 Qwen（ModelScope，Key 存于系统钥匙串）",
+      "base_url": "https://api-inference.modelscope.cn/v1",
+      "model": "Qwen/Qwen3.8-Flash-Next",
+      "api_key": "",
+      "timeout": 120
     }
   },
-  "active_model": "deepseek-chat"
+  "active_model": "modelscope-qwen"
 }

@@ -376,7 +376,7 @@
         <h3 style="margin:0">内置样本测试（<span id="batch-sample-count">72</span>笔）</h3>
         <button class="btn" id="btn-batch">开始样本测试</button>
       </div>
-      <div class="muted mt10" style="font-size:12px">所选大模型参考72条已知样本库生成风险分，实际规则决定等级、命中数和处置建议；缓存按模型、样本库与规则版本隔离。默认规则引擎使用相似已知案例的加权参考分。点击行可展开命中规则。</div>
+      <div class="muted mt10" style="font-size:12px">所选大模型参考72条已知样本库生成风险分，实际规则决定等级、命中数和处置建议；缓存按模型、样本库与规则版本隔离。默认规则引擎使用相似已知案例的加权参考分。点击行可展开引擎对照。</div>
       <div class="muted mt10" style="font-size:12px">用于重新判定项目内置样本，不包含后续上传的交易，也不会增加风险总览的监测交易总数。</div>
       <div class="muted" id="batch-model-hint" style="font-size:12px">当前使用的模型：加载中…</div>
     </div>
@@ -514,6 +514,7 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script src="{{ url_for('static', filename='live_context.js') }}"></script>
+<script src="{{ url_for('static', filename='rule_labels.js') }}"></script>
 <script src="{{ url_for('static', filename='single_form_validation.js') }}"></script>
 <script src="{{ url_for('static', filename='overview.js') }}"></script>
 <script src="{{ url_for('static', filename='sr.js') }}"></script>
@@ -887,12 +888,6 @@ function sourceTagHtml(src) {
 
 function renderAssessResult(r) {
   const box = $("#assess-result");
-  const hits = r["命中规则清单"] || [];
-  const hitList = hits.length
-    ? `<ul class="hit-list">${hits.map((h) =>
-        `<li><b>[${esc(h.priority)}] ${esc(h.name)}</b><br><span class="reason">命中原因：${esc(h.reason)}</span></li>`
-      ).join("")}</ul>`
-    : `<div class="muted mt10">未命中任何业务规则</div>`;
 
   // 样本对照（验证依据）：Excel「模型风险分」至「模拟标签」列
   const sc = r["样本对照"] || {};
@@ -920,15 +915,14 @@ function renderAssessResult(r) {
         <div class="stat"><div class="num" style="font-size:18px">${esc(r["模拟处置建议"] ?? "-")}</div><div class="lbl">模拟处置建议</div></div>
         <div class="stat"><div class="num" style="font-size:18px">${esc(r["模拟标签"] ?? "-")}</div><div class="lbl">模拟标签</div></div>
       </div>
-      <div class="muted" style="font-size:12px">结论：${conclusionTag(r["结论"])}　依据：${esc(r["依据"] || "-")}</div>
+      <div class="muted" style="font-size:12px">结论：${conclusionTag(r["结论"])}　依据：${esc(maskRuleIds(r["依据"])) || "-"}</div>
       ${r["历史数据状态"] ? `<div class="muted mt10">历史数据状态：${esc(r["历史数据状态"])}</div>` : ""}
       ${r["大模型参考结论"] ? `<div class="muted mt10">大模型独立参考：${levelTag(r["大模型参考风险等级"])} ／ ${conclusionTag(r["大模型参考结论"])}；最终结果以实际规则判定为准。</div>` : ""}
       ${r["样本学习信息"] ? `<div class="muted mt10">评分参考库：${esc(r["样本学习信息"]["已知样本总数"])}条已知样本 · ${esc(r["样本学习信息"]["评分来源"])} · 已排除当前交易自身答案</div>` : ""}
-      ${(r["未评估规则"] || []).length ? `<details class="mt10"><summary>数据不足，以下规则尚未评估（不代表未命中）</summary><ul>${r["未评估规则"].map((rule) => `<li>${esc(rule.rule_id)} ${esc(rule.name)}：${esc(rule.reason)}</li>`).join("")}</ul></details>` : ""}
+      ${(r["待补充字段"] || []).length ? `<div class="muted mt10">历史数据不足，部分风险检查项尚未评估（不代表未命中），需补齐数据后重新判定。</div>` : ""}
+      ${r["风险依据"] ? `<div class="mt10" style="font-size:13px"><b>风险依据：</b>${esc(r["风险依据"])}</div>` : ""}
       ${SRView.transaction(r.sr_analysis)}
       ${metaNote}
-      <div class="mt10"><b>命中规则清单：</b></div>
-      ${hitList}
       ${simRows}
     </div>
     ${renderAssessmentAdaptation(r)}`;
@@ -1020,20 +1014,12 @@ function renderBatch(results, summary) {
   tbody.innerHTML = "";
   for (const r of results) {
     const tr = document.createElement("tr");
-    const hits = (r["命中规则清单"] || []);
-    const hitDetail = hits.length
-      ? `<div class="hit-detail" style="display:none;background:#f7fafd;border-top:1px dashed #dbe3ec;padding:10px">
-          <ul class="hit-list" style="margin:0">${hits.map((h) =>
-            `<li><b>[${esc(h.priority)}] ${esc(h.name)}</b><br><span class="reason">${esc(h.reason)}</span></li>`
-          ).join("")}</ul>
-          ${r["引擎对照"]
-            ? `<div class="muted" style="font-size:12px;margin-top:6px">引擎对照：模型风险分 ${esc(r["引擎对照"]["模型风险分"] ?? "-")} ｜ 等级 ${esc(r["引擎对照"]["模拟风险等级"] ?? "-")} ｜ 命中 ${esc(r["引擎对照"]["规则命中数"] ?? "-")} 条</div>`
-            : ""}</div>`
-      : `<div class="hit-detail" style="display:none;background:#f7fafd;border-top:1px dashed #dbe3ec;padding:10px">
-          未命中任何业务规则
-          ${r["引擎对照"]
-            ? `<div class="muted" style="font-size:12px;margin-top:6px">引擎对照：模型风险分 ${esc(r["引擎对照"]["模型风险分"] ?? "-")} ｜ 等级 ${esc(r["引擎对照"]["模拟风险等级"] ?? "-")} ｜ 命中 ${esc(r["引擎对照"]["规则命中数"] ?? "-")} 条</div>`
-            : ""}</div>`;
+    const hitDetail = `<div class="hit-detail" style="display:none;background:#f7fafd;border-top:1px dashed #dbe3ec;padding:10px">
+        ${r["风险依据"] ? `<div style="font-size:12px;margin-bottom:6px"><b>风险依据：</b>${esc(r["风险依据"])}</div>` : ""}
+        ${r["引擎对照"]
+          ? `<div class="muted" style="font-size:12px">引擎对照：模型风险分 ${esc(r["引擎对照"]["模型风险分"] ?? "-")} ｜ 等级 ${esc(r["引擎对照"]["模拟风险等级"] ?? "-")} ｜ 命中 ${esc(r["引擎对照"]["规则命中数"] ?? "-")} 条</div>`
+          : `<div class="muted" style="font-size:12px">无引擎对照数据</div>`}
+      </div>`;
     tr.innerHTML = `
       <td>${esc(r["交易ID"])}</td>
       <td>${srcTag(r["样本来源"])}</td>
@@ -1050,7 +1036,7 @@ function renderBatch(results, summary) {
     const hitTd = document.createElement("td");
     hitTd.innerHTML = `▼`;
     hitTd.style.cssText = "cursor:pointer;text-align:center;color:#1f4e78;font-size:12px";
-    hitTd.title = "查看命中规则与字段影响";
+    hitTd.title = "查看引擎对照与字段影响";
     tr.appendChild(hitTd);
     const detailTr = document.createElement("tr");
     detailTr.innerHTML = `<td colspan="13" hidden>${hitDetail}${SRView.transaction(r.sr_analysis, {

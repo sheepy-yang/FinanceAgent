@@ -131,7 +131,9 @@ class SingleAssessTests(unittest.TestCase):
         self.assertEqual(result.json["结论"], "人工复核")
         self.assertIsNone(result.json["模型风险分"])
         self.assertTrue(result.json["待补充字段"])
-        self.assertTrue(result.json["未评估规则"])
+        self.assertNotIn("命中规则清单", result.json)
+        self.assertNotIn("未评估规则", result.json)
+        self.assertIn("关键交易信息缺失", result.json["风险依据"])
         self.assertEqual(result.json[HISTORY_KEY], UNKNOWN)
 
     def test_confirmed_no_history_does_not_fabricate_ratio(self):

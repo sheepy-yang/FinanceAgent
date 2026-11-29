@@ -99,7 +99,7 @@ class DashboardTests(DashboardFixture):
         after = self.client.get("/api/dashboard").json
         self.assertEqual(after["rules"]["enabled"], 0)
         self.assertGreater(before["rules"]["enabled"], 0)
-        self.assertTrue(all(not tx["rules"] for tx in after["transactions"]))
+        self.assertTrue(all(tx["hit_count"] == 0 for tx in after["transactions"]))
         self.assertNotEqual(before["levels"], after["levels"])
 
     def test_empty_dataset_and_missing_scores(self):

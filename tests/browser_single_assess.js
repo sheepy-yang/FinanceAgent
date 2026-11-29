@@ -52,7 +52,7 @@
     assert($("#ov-table-note").textContent.includes("9–16"), "总览分页错误");
     const overviewTransaction = document.querySelector("[data-ov-transaction]").dataset.ovTransaction;
     document.querySelector("[data-ov-transaction]").click();
-    assert($("#ov-dialog").open && $("#ov-dialog").textContent.includes("命中规则与依据"), "交易证据弹窗未打开");
+    assert($("#ov-dialog").open && $("#ov-dialog").textContent.includes("处置建议"), "交易证据弹窗未打开");
     $("[data-ov-load]").click();
     await wait(() => !$("#ov-dialog").open, "从总览载入单笔判定");
     assert(field("交易ID").value === overviewTransaction && $("#panel-assess").classList.contains("active"), "总览交易没有正确载入原有表单");
@@ -73,7 +73,7 @@
       $("#ov-export").click();
       const csv = await exportedBlob.text();
       assert(exportedName.endsWith(".csv") && csv.split("\r\n").length === 73, "CSV没有导出全部72笔交易");
-      assert(csv.includes("命中规则与原因") && csv.includes("处置建议"), "导出缺失解释依据");
+      assert(csv.includes("命中规则数") && csv.includes("处置建议"), "导出缺失解释依据");
     } finally {
       URL.createObjectURL = realBlobURL;
       HTMLAnchorElement.prototype.click = realAnchorClick;

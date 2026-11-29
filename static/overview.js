@@ -132,11 +132,10 @@
     if (!tx) return;
     const dialog = $("#ov-dialog");
     dialog.innerHTML = `<div class="ov-dialog-head"><div><h2 id="ov-dialog-title">交易风险研判</h2><span class="ov-secondary">${e(tx.id)} · ${e(tx.customer_id)}</span></div><button class="ov-close" data-ov-close aria-label="关闭详情">${icon("close")}</button></div>
-      <div class="ov-dialog-body"><dl class="ov-detail-meta"><div><dt>风险等级</dt><dd>${tag(tx.level)}</dd></div><div><dt>模型风险分</dt><dd>${score(tx.score)}</dd></div><div><dt>交易金额</dt><dd>${e(amount(tx))}</dd></div><div><dt>交易时间</dt><dd>${e(tx.time || "未提供")}</dd></div><div><dt>交易地区 / 渠道</dt><dd>${e(tx.city || "未提供")} / ${e(tx.channel || "未提供")}</dd></div><div><dt>样本来源</dt><dd>${e(tx.source)}</dd></div></dl>
-      <h3>处置建议</h3><div class="ov-detail-note">${e(tx.disposal || "暂无建议")}<br>${e(tx.summary)}</div>
-      <h3>命中规则与依据 <span class="ov-count-badge">风险命中 ${e(tx.hit_count)} 条</span></h3>
-      ${tx.rules.length ? tx.rules.map(rule => `<div class="ov-detail-rule"><strong>[${e(rule.priority)}] ${e(rule.name)}</strong><p>${e(rule.rule_id)} · ${e(rule.reason)}</p></div>`).join("") : '<p class="ov-detail-note">未命中业务规则。</p>'}
-      <p class="ov-secondary">本地规则结果，不代表已完成人工审核。低风险恢复规则如有命中，会展示依据，但不计入风险命中数。</p></div>
+      <div class="ov-dialog-body"><dl class="ov-detail-meta"><div><dt>风险等级</dt><dd>${tag(tx.level)}</dd></div><div><dt>模型风险分</dt><dd>${score(tx.score)}</dd></div><div><dt>风险命中</dt><dd>${e(tx.hit_count)} 条</dd></div><div><dt>交易金额</dt><dd>${e(amount(tx))}</dd></div><div><dt>交易时间</dt><dd>${e(tx.time || "未提供")}</dd></div><div><dt>交易地区 / 渠道</dt><dd>${e(tx.city || "未提供")} / ${e(tx.channel || "未提供")}</dd></div><div><dt>样本来源</dt><dd>${e(tx.source)}</dd></div></dl>
+      <h3>处置建议</h3><div class="ov-detail-note">${e(tx.disposal || "暂无建议")}<br>${e(maskRuleIds(tx.summary))}</div>
+      ${tx.basis ? `<h3>风险依据</h3><div class="ov-detail-note">${e(tx.basis)}</div>` : ""}
+      <p class="ov-secondary">本地规则结果，不代表已完成人工审核。命中明细仅留存后端，不在本页展示。</p></div>
       <div class="ov-dialog-foot"><button class="ov-btn" data-ov-close>关闭</button><button class="ov-btn ov-primary" data-ov-load="${e(tx.id)}">载入单笔判定${icon("arrow")}</button></div>`;
     dialog.showModal();
   }
@@ -164,8 +163,8 @@
   }
   function exportCsv() {
     if (!state.data) return;
-    const header = ["交易ID", "客户ID", "交易时间", "交易金额", "币种", "交易城市", "交易渠道", "风险等级", "模型风险分", "命中规则数", "处置建议", "输出标签", "命中规则与原因"];
-    const rows = state.data.transactions.map(t => [t.id,t.customer_id,t.time,t.amount,t.currency,t.city,t.channel,t.level,t.score,t.hit_count,t.disposal,t.label,t.rules.map(r => `${r.rule_id} ${r.name}: ${r.reason}`).join("；")]);
+    const header = ["交易ID", "客户ID", "交易时间", "交易金额", "币种", "交易城市", "交易渠道", "风险等级", "模型风险分", "命中规则数", "处置建议", "输出标签"];
+    const rows = state.data.transactions.map(t => [t.id,t.customer_id,t.time,t.amount,t.currency,t.city,t.channel,t.level,t.score,t.hit_count,t.disposal,t.label]);
     const csv = "\uFEFF" + [header, ...rows].map(row => row.map(csvCell).join(",")).join("\r\n");
     const url = URL.createObjectURL(new Blob([csv], {type:"text/csv;charset=utf-8"}));
     const link = document.createElement("a");

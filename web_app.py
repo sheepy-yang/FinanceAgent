@@ -1,7 +1,7 @@
 """web_app.py：信用卡欺诈监测 Agent 本地 Web 应用入口。
 
 复用现有规则引擎（agent/）与样本数据（data/），提供浏览器操作页面：
-- 单笔判定：从样本选择或手工输入交易字段（选项字段以下拉选择），输出命中规则清单与风险等级；
+- 单笔判定：从样本选择或手工输入交易字段（选项字段以下拉选择），输出风险等级与聚合判定结果（命中明细仅留存后端）；
 - 批量判定：对内置样本逐笔判定，或导入 Excel/CSV 文件批量判定；
 - 规则管理：在线查看/更新 P0/P1/P2/P3 规则参数与启停状态，更新后对后续判定立即生效；
 - 模型评估：以"模型风险分"至"模拟标签"列核对验证结果（标红"未选择类别"样本不参与类别验证）。
@@ -20,6 +20,7 @@ import io
 import json
 import math
 import copy
+import re
 import secrets
 import time
 import threading
@@ -59,7 +60,7 @@ from agent.llm import (
 )
 from agent.self_verify import AssessCache, SelfVerifyEngine
 from agent.single_input import (
-    HISTORY_KEY, NO_HISTORY, RULE_HISTORY, SingleInput, single_input_schema, validate_single_input,
+    HISTORY_KEY, NO_HISTORY, SingleInput, single_input_schema, validate_single_input,
 )
 from agent.decision import decide_risk_level
 from agent.rules import RuleResult
@@ -300,10 +301,10 @@ def api_dashboard():
             "level": result.risk_level,
             "score": result.model_score,
             "hit_count": result.hit_rule_count,
-            "rules": result.hit_rules,
             "disposal": result.disposal_suggestion,
             "label": result.simulated_label,
-            "summary": result.summary,
+            "summary": _public_summary(result.summary),
+            "basis": _risk_basis(result.hit_rules),
         })
     levels = {level: 0 for level in ("低", "中", "高", "数据不完整")}
     levels.update(Counter(item["level"] for item in transactions))
@@ -447,10 +448,6 @@ def _single_incomplete_detail(checked: SingleInput) -> dict[str, Any]:
     detail = _compose_detail(rec, None, assessed, source_label="本地引擎（数据质量检查）")
     detail.update({
         HISTORY_KEY: checked.history_status, "待补充字段": checked.unavailable,
-        "未评估规则": [{"rule_id": r.rule_id, "name": r.name,
-                       "reason": "历史数据不足，未启动完整风险判定",
-                       "依赖历史字段": RULE_HISTORY.get(r.rule_id, [])}
-                      for r in agent.engine.list_rules() if r.enabled and r.rule_id != "P0_DATA_QUALITY"],
         "判定笔数": 1, "缓存命中数": 0, "新判定数": 1, "大模型调用次数": 0,
         "llm_used": False, "status": "数据不完整，需补齐数据或人工核验",
         "adapt_note": "历史数据不完整，本次仅执行数据质量检查。",
@@ -470,7 +467,7 @@ def api_assess_batch():
     """批量判定：对全部样本逐笔判定（大模型优先 → 缓存复用 → 本地引擎兜底）。
 
     返回逐笔五列结果（模型风险分/模拟风险等级/规则命中数/模拟处置建议/模拟标签）、
-    结论、判定来源、引擎对照与命中规则清单；重复判定命中缓存时不再调用大模型。
+    结论、判定来源与引擎对照；重复判定命中缓存时不再调用大模型。
     """
     data = run_llm_assess([r.fields for r in _records])
     return jsonify(data)
@@ -632,6 +629,43 @@ def _strip_result_fields(fields: dict[str, Any]) -> dict[str, Any]:
     return {k: v for k, v in fields.items() if k not in excluded}
 
 
+def _public_summary(summary: str) -> str:
+    """前后端分离：对外摘要不携带命中规则枚举。
+
+    命中明细（规则编码、名称、阈值原因）仅留存后端：反馈池、rules.md
+    白盒记录与规则管理页；前端只展示风险分/等级/结论/处置建议等聚合结果。
+    """
+    return re.sub(r"，命中规则\[[^\]]*\]", "", summary or "")
+
+
+# 命中规则 -> 对外风险信号措辞：概括成一行「风险依据」，不逐条展开、不带优先级编号
+_RULE_SIGNALS = {
+    "P0_BLACKLIST": "交易主体有既往风险记录，需重点核实",
+    "P1_FUND_FLOW": "资金进出模式明显偏离平时，需核实资金来源与用途",
+    "P2_FUND_RATIO": "近期资金进出节奏偏快，值得留意",
+    "P1_RISK_COMBO": "多种用卡异常同时出现，建议尽快复核",
+    "P2_NIGHT": "近期深夜时段交易偏多，与平时活动节奏不符",
+    "P2_CROSS_REGION": "交易地点不在常活动地区，需核实用卡场景",
+    "P2_ONLINE_REGION": "线上或异地交易明显增多，建议加强认证",
+    "P2_HIGH_RISK_MCC": "多在易涉风险的商户类型交易，值得留意",
+    "P3_MID_REVIEW": "风险介于高低之间，建议人工再看一眼",
+    "P3_LOW_RECOVERY": "用卡习惯平稳、整体风险偏低，可按正常流程处理",
+}
+
+
+def _risk_basis(hit_rules: list[dict[str, Any]] | None) -> str:
+    """把命中明细概括为一行风险依据：只列信号措辞，不暴露规则名称/阈值/逐条对应。"""
+    ids = [r.get("rule_id") for r in hit_rules or []]
+    if "P0_DATA_QUALITY" in ids:
+        return "关键交易信息缺失，需补齐数据或人工核验后才能给出完整结论"
+    signals = list(dict.fromkeys(_RULE_SIGNALS[i] for i in ids if i in _RULE_SIGNALS))
+    if not signals:
+        return "本笔交易特征整体平稳，暂未发现明显异常"
+    if signals == [_RULE_SIGNALS["P3_LOW_RECOVERY"]]:
+        return "整体交易特征平稳、风险较低，可按恢复流程处理"
+    return "；".join(signals)
+
+
 def _compose_detail(
     rec: TransactionRecord,
     row: dict[str, Any] | None,
@@ -652,7 +686,7 @@ def _compose_detail(
             "模拟处置建议": engine_res.disposal_suggestion,
             "模拟标签": engine_res.simulated_label,
             "结论": conclusion_of_risk_level(engine_res.risk_level),
-            "依据": engine_res.summary + "；大模型评分依据：" + str(row.get("依据") or ""),
+            "依据": _public_summary(engine_res.summary) + "；大模型评分依据：" + str(row.get("依据") or ""),
             "判定来源": "缓存复用(大模型)" if from_cache else "大模型",
         }
     else:
@@ -667,10 +701,10 @@ def _compose_detail(
             "模拟处置建议": engine_res.disposal_suggestion,
             "模拟标签": engine_res.simulated_label,
             "结论": conclusion,
-            "依据": engine_res.summary,
+            "依据": _public_summary(engine_res.summary),
             "判定来源": source_label or f"本地引擎（{fallback_status or '大模型不可用'}）",
         }
-    detail["命中规则清单"] = engine_res.hit_rules
+    detail["风险依据"] = _risk_basis(engine_res.hit_rules)
     reference_level, reference_conclusion = reference_opinion(row)
     detail["大模型参考风险等级"] = reference_level
     detail["大模型参考结论"] = reference_conclusion
